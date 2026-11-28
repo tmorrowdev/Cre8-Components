@@ -17,11 +17,29 @@
   flex-direction: column;
   padding: var(--cre8-padding-24);
   gap: var(--cre8-padding-16);
-  border-color: var(--cre8-color-border-default);
+  border-color: var(--cre8-card-border, var(--cre8-color-border-default));
   border-style: var(--cre8-border-style-default);
   border-width: var(--cre8-border-width-default);
   border-radius: var(--cre8-border-radius-container);
-  background: var(--cre8-color-bg-default);
+  /* Surface: solid by default; a glass brand (surface.style) makes it
+     translucent with a backdrop blur, and soft elevation gives it a shadow. */
+  background: var(--cre8-card-bg, var(--cre8-color-bg-default));
+  -webkit-backdrop-filter: var(--cre8-card-backdrop, none);
+  backdrop-filter: var(--cre8-card-backdrop, none);
+  box-shadow: var(--cre8-card-shadow, none);
+  transition: var(--cre8-transition-interactive, none);
+}
+
+/**
+ * Interactive card
+ * 1) A clickable card opts in with the data-interactive attribute and lifts
+ * on hover. The lift and the bloom are 0 and the large shadow unless the
+ * brand sets motion.interaction and soft elevation.
+ */
+:host([data-interactive]:hover) .cre8-c-card:not(.cre8-c-card--bare):not(.cre8-c-card--horizontal-bare) {
+  transform: translateY(var(--cre8-hover-lift, 0px));
+  box-shadow: var(--cre8-shadow-hover, none);
+  border-color: var(--cre8-color-border-brand-subtle);
 }
 
 /**
@@ -67,9 +85,15 @@
  */
 .cre8-c-card--bare {
   border: 0;
+  border-radius: 0;
+  /* With no padding the rounded corner clipped the first glyph of the content. */
+  overflow: visible;
   padding: 0;
   gap: 0;
   box-shadow: none;
+  background: var(--cre8-color-bg-default);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
 /**
@@ -83,9 +107,14 @@
   flex-wrap: wrap;
   /* 2 */
   border: 0;
+  border-radius: 0;
+  overflow: visible;
   padding: 0;
   gap: 0;
   box-shadow: none;
+  background: var(--cre8-color-bg-default);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
   align-items: center;
   justify-content: center;
 }

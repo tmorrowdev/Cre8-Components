@@ -6,6 +6,10 @@ import '../icon/icon';
 import './tooltip';
 import svgInfoFilled from '../../icons/System/Filled/Info.svg?raw';
 
+// The trigger is a plain anchor (the tooltip describes it by id), so it takes
+// the brand's link colour and typeface here instead of the browser's defaults.
+const triggerLinkStyle = 'color: var(--cre8-color-content-link); font-family: var(--cre8-font-family-base); text-underline-offset: 0.15em;';
+
 export default {
   title: 'cre8 Components/Tooltip',
   component: 'cre8-tooltip',
@@ -21,7 +25,7 @@ export default {
     if (linkURL !== '/?path=/story/cre8-components-tooltip--position-dynamic') {
       return html`
       <div style="display:flex; flex-direction: row; padding:70px; align-items:center;">
-        <a id="whadayacallit-default-link" href="${linkURL}">${linkText}</a>
+        <a id="whadayacallit-default-link" href="${linkURL}" style="${triggerLinkStyle}">${linkText}</a>
         <cre8-tooltip ${spread(args)} ariaDescribes="whadayacallit-default-link">
           ${unsafeHTML(sanitizeInput(trigger, 'cre8-icon'))}
           ${unsafeHTML(sanitizeInput(slot))}
@@ -30,7 +34,7 @@ export default {
     } else {
       return html`
         <div style="padding: 3rem; height: 100vh; width: 100%; display: flex; flex-direction: column; justify-content: space-between; align-items: center; position: relative; overflow: hidden;">
-          <a id="whadayacallit-dynamic-link" href="/?path=/story/cre8-components-tooltip--position-dynamic">A URL-ologist</a>
+          <a id="whadayacallit-dynamic-link" href="/?path=/story/cre8-components-tooltip--position-dynamic" style="${triggerLinkStyle}">A URL-ologist</a>
           <div style="display: flex; width: 100%; align-items: center; justify-content: center;">
             <cre8-tooltip ?isDynamic=${args.isDynamic} position="top" ariaDescribes="whadayacallit-dynamic-link" svg="${svgInfoFilled}">
               A doctor who fixes websites

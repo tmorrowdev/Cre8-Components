@@ -49,7 +49,7 @@ export class Cre8Alert extends Cre8Element {
     @property({ reflect: true })
     variant: 'standalone' | 'banner' = 'standalone';
 
-    /** The alert emphasis. `strong` uses a filled background; pair contained buttons/links with their `inverted` prop. */
+    /** The alert emphasis. `strong` uses a filled background; pair contained buttons with `inverse` and links with `inverted` (not on the warning status, whose fill takes dark text). */
     @property({ reflect: true })
     emphasis: 'subtle' | 'strong' = 'subtle';
 
@@ -187,7 +187,8 @@ export class Cre8Alert extends Cre8Element {
                      aria-label="close"
                      ?hideText=${true}
                      @click=${this.onDismiss}
-                     ?inverted=${this.checkEmphasisAlert()}
+                     ?neutral=${this.checkEmphasisAlert()}
+                     ?inverse=${this.checkEmphasisAlert() && this.status !== 'warning'}
               ></cre8-button>`}
                   </div>
                   <div class="cre8-c-alert__body-container">

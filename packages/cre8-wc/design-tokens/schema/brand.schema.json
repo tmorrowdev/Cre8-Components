@@ -94,8 +94,18 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "style": { "type": "string", "enum": ["flat", "subtle", "standard", "dramatic"], "default": "standard", "description": "flat removes shadows and relies on borders." },
+        "style": { "type": "string", "enum": ["flat", "subtle", "standard", "dramatic", "soft"], "default": "standard", "description": "flat removes shadows and relies on borders. soft gives wide, diffuse shadows tinted with the primary ramp (black in inverse), a resting glow under the primary button and a hover bloom; it ignores shadowColor." },
         "shadowColor": { "$ref": "#/$defs/color", "description": "Default neutral-900." }
+      }
+    },
+    "surface": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "How surfaces are painted. The defaults leave every component as it was.",
+      "properties": {
+        "style": { "type": "string", "enum": ["solid", "glass"], "default": "solid", "description": "glass: cards and inputs become translucent with a backdrop blur and a hairline edge, so they pick up the ground behind them." },
+        "blur": { "$ref": "#/$defs/dimension", "description": "Backdrop blur behind glass surfaces. Default 16px." },
+        "gradients": { "type": "string", "enum": ["flat", "tonal"], "default": "flat", "description": "tonal: a page wash and hero glow built from the primary and info ramps, a gradient primary button, gradient headline text, status tints that fade into the surface and ringed light badges." }
       }
     },
     "motion": {
@@ -106,7 +116,8 @@
         "durationBase": { "$ref": "#/$defs/duration" },
         "durationSlow": { "$ref": "#/$defs/duration" },
         "easing": { "$ref": "#/$defs/cubicBezier" },
-        "easingEmphasized": { "$ref": "#/$defs/cubicBezier" }
+        "easingEmphasized": { "$ref": "#/$defs/cubicBezier" },
+        "interaction": { "type": "string", "enum": ["static", "lively"], "default": "static", "description": "lively: interactive elements lift 2px on hover and settle to 0.98 on press, and alerts ease in. All of it stops under prefers-reduced-motion. static changes nothing." }
       }
     },
     "focus": {

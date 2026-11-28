@@ -1,6 +1,6 @@
 import {html} from 'lit';
 import {spread} from '../../directives/spread';
-import './field.styles';
+import './field';
 
 export default {
   title: 'cre8 Components/Field',

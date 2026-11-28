@@ -667,6 +667,7 @@ cre8-icon {
  * Light Success badge
  */
 .cre8-c-badge--light.cre8-c-badge--success {
+  box-shadow: 0 0 0 1px var(--cre8-ring-success, transparent);
   background-color: var(--cre8-color-bg-success);
   color: var(--cre8-color-content-success);
 }
@@ -675,6 +676,7 @@ cre8-icon {
  * Light Warning badge
  */
 .cre8-c-badge--light.cre8-c-badge--warning {
+  box-shadow: 0 0 0 1px var(--cre8-ring-warning, transparent);
   background-color: var(--cre8-color-bg-warning);
 }
 
@@ -682,6 +684,7 @@ cre8-icon {
  * Light Error badge
  */
 .cre8-c-badge--light.cre8-c-badge--error {
+  box-shadow: 0 0 0 1px var(--cre8-ring-error, transparent);
   background-color: var(--cre8-color-bg-error);
   color: var(--cre8-color-content-error);
 }
@@ -690,6 +693,7 @@ cre8-icon {
  * Light Info badge
  */
 .cre8-c-badge--light.cre8-c-badge--info {
+  box-shadow: 0 0 0 1px var(--cre8-ring-info, transparent);
   background-color: var(--cre8-color-bg-info);
 }
 
@@ -697,6 +701,7 @@ cre8-icon {
  * Light Attention badge
  */
 .cre8-c-badge--light.cre8-c-badge--attention {
+  box-shadow: 0 0 0 1px var(--cre8-ring-attention, transparent);
   background-color: var(--cre8-color-bg-attention);
 }
 

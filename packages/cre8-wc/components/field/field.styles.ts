@@ -591,6 +591,9 @@ span.ripple {
  */
 :host {
   display: block;
+  /* The input's colour changes run on the system's motion tokens. */
+  --cre8-anim-fade-quick: var(--cre8-duration-base, 0.35s);
+  --cre8-anim-ease: var(--cre8-easing-standard, ease);
 }
 
 /** 
@@ -704,6 +707,8 @@ span.ripple {
   border-color: var(--cre8-color-border-success);
 }
 .cre8-c-field__input {
+  /* Solid by default; dense glass in a glass brand (surface.style). */
+  background-color: var(--cre8-field-bg, var(--cre8-color-bg-default));
   /**
    * Readonly input styles
    */

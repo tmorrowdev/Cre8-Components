@@ -54,9 +54,11 @@ const DEFAULTS = {
   shape: { radius: '24px', borderWidth: '0.0625rem' },
   space: { base: '0.25rem', density: 'comfortable' },
   elevation: { style: 'standard' },
+  surface: { style: 'solid', blur: '16px', gradients: 'flat' },
   motion: {
     durationFast: '100ms', durationBase: '200ms', durationSlow: '300ms',
     easing: [0.2, 0, 0, 1], easingEmphasized: [0.3, 0, 0, 1],
+    interaction: 'static',
   },
   focus: { color: '{color.primary.500}', width: '2px', offset: '2px' },
   accessibility: { contrastTarget: 'AA' },
@@ -254,6 +256,11 @@ function normalise(brand) {
     },
     space: { base: val(sp.base) ?? DEFAULTS.space.base, density: sp.density ?? DEFAULTS.space.density },
     elevation: { style: el.style ?? DEFAULTS.elevation.style, shadowColor: val(el.shadowColor) ?? null },
+    surface: {
+      style: brand.surface?.style ?? DEFAULTS.surface.style,
+      blur: val(brand.surface?.blur) ?? DEFAULTS.surface.blur,
+      gradients: brand.surface?.gradients ?? DEFAULTS.surface.gradients,
+    },
     motion: Object.fromEntries(Object.keys(DEFAULTS.motion).map((k) => [k, val(m[k]) ?? DEFAULTS.motion[k]])),
     focus: {
       color: val(f.color) ?? DEFAULTS.focus.color,
@@ -485,6 +492,12 @@ function shadowLines(cfg) {
   const style = cfg.elevation.style;
   const colour = cfg.elevation.shadowColor ? 'var(--cre8-seed-shadow)' : 'var(--cre8-neutral-900)';
   const out = [decl('--cre8-shadow-none', 'none'), decl('--cre8-shadow-button', 'none')];
+  if (style === 'soft') {
+    // Soft elevation is mode-aware (tinted in light, black in inverse), so it goes through the mode block.
+    out.unshift('  /* elevation.style: soft */');
+    for (const n of Object.keys(SOFT_SHADOWS)) out.push(decl(`--cre8-shadow-${n}`, `var(--cre8-mode-shadow-${n})`));
+    return out.join('\n');
+  }
   const spec = [['small', 1, 3, 0.06], ['default', 4, 12, 0.08], ['large', 8, 24, 0.12]];
   const k = { subtle: [1, 0.5], standard: [1, 1], dramatic: [1.5, 2] }[style];
   if (style !== 'standard') out.unshift(`  /* elevation.style: ${style} */`);
@@ -493,7 +506,135 @@ function shadowLines(cfg) {
       ? 'none'
       : `0 ${num(y * k[0])}px ${num(blur * k[0])}px 0 oklch(from ${colour} l c h / ${num(a * k[1], 3)})`));
   }
+  // The interaction shadows exist in every style so components can read them; outside soft they add nothing.
+  out.push(decl('--cre8-shadow-hover', 'var(--cre8-shadow-large)'));
+  out.push(decl('--cre8-shadow-action', 'var(--cre8-shadow-button)'));
+  out.push(decl('--cre8-shadow-action-hover', 'none'));
   return out.join('\n');
+}
+
+/* ===========================================================================
+   Atmosphere — translucent surfaces, gradients, soft elevation, interaction.
+   Every token is emitted for every brand so components can read it. With the
+   defaults (surface.style solid, surface.gradients flat, elevation.style not
+   soft, motion.interaction static) each one resolves to what the component
+   already showed, so a brand that sets none of them looks exactly as before.
+   =========================================================================== */
+/** name -> [geometry, ramp step and alpha in light, alpha in inverse (black)]. */
+const SOFT_SHADOWS = {
+  small: ['0 2px 8px -2px', 'primary-900', 0.12, 0.4],
+  default: ['0 12px 32px -12px', 'primary-900', 0.22, 0.5],
+  large: ['0 24px 64px -20px', 'primary-900', 0.32, 0.6],
+  hover: ['0 18px 40px -14px', 'primary-500', 0.4, 0.65],
+  action: ['0 6px 16px -6px', 'primary-600', 0.55, 0.5],
+  'action-hover': ['0 12px 26px -8px', 'primary-600', 0.65, 0.6],
+};
+const alpha = (step, a) => `oklch(from var(--cre8-${step}) l c h / ${a})`;
+const RING = { success: ['success-400', 'success-800'], warning: ['warning-600', 'warning-800'], error: ['error-200', 'error-800'],
+  info: ['info-300', 'info-800'], attention: ['primary-200', 'primary-800'] };
+
+/** Mode-aware atmosphere values: { name: [light, inverse] }, written into the mode blocks as --cre8-mode-<name>. */
+function atmosphereModes(cfg) {
+  const glass = cfg.surface.style === 'glass'; const tonal = cfg.surface.gradients === 'tonal';
+  const m = {
+    'tint-brand': [alpha('primary-500', 0.12), alpha('primary-300', 0.14)],
+    'tint-brand-hover': [alpha('primary-500', 0.2), alpha('primary-300', 0.22)],
+  };
+  if (glass) {
+    m['surface-glass'] = [alpha('neutral-0', 0.72), alpha('neutral-800', 0.72)];
+    m['surface-glass-strong'] = [alpha('neutral-0', 0.88), alpha('neutral-800', 0.88)];
+    m['surface-glass-border'] = [alpha('primary-900', 0.1), alpha('neutral-0', 0.12)];
+  }
+  if (tonal) {
+    // The iris end sits between primary-50 and primary-100 so link and brand text keep 4.5:1 on the wash.
+    m['surface-wash-from'] = ['oklch(from var(--cre8-primary-50) calc(l - 0.019) calc(c * 1.5) h)', refVar('primary-950')];
+    m['surface-wash-via'] = [refVar('neutral-50'), refVar('neutral-900')];
+    m['surface-wash-to'] = [refVar('info-50'), refVar('info-950')];
+    m['glow-primary'] = [alpha('primary-300', 0.6), alpha('primary-500', 0.35)];
+    m['glow-info'] = [alpha('info-300', 0.5), alpha('info-600', 0.3)];
+    m['gradient-action-hover-to'] = [refVar('primary-800'), refVar('primary-100')];
+    m['gradient-text-from'] = [refVar('primary-600'), refVar('primary-300')];
+    m['gradient-text-via'] = [refVar('primary-500'), refVar('primary-200')];
+    m['gradient-text-to'] = [refVar('info-600'), refVar('info-300')];
+    for (const [k, [l, i]] of Object.entries(RING)) m[`ring-${k}`] = [refVar(l), refVar(i)];
+    // warning-50 is close to white for a yellow, so the warning wash starts a step deeper in light.
+    m['bg-warning-wash-from'] = [refVar('warning-300'), refVar('warning-950')];
+  }
+  if (cfg.elevation.style === 'soft') {
+    for (const [n, [geo, step, a, ai]] of Object.entries(SOFT_SHADOWS)) {
+      m[`shadow-${n}`] = [`${geo} ${alpha(step, a)}`, `${geo} oklch(from var(--cre8-neutral-950) 0 0 h / ${ai})`];
+    }
+  }
+  return m;
+}
+const atmosphereModeLines = (cfg, i, indent) => Object.entries(atmosphereModes(cfg))
+  .map(([k, v]) => `${indent}--cre8-mode-${k}: ${v[i]};`).join('\n');
+
+/** Tier 2: the atmosphere tokens themselves. */
+function atmosphereLines(cfg) {
+  const modes = atmosphereModes(cfg);
+  const glass = cfg.surface.style === 'glass'; const tonal = cfg.surface.gradients === 'tonal';
+  const lively = cfg.motion.interaction === 'lively';
+  const clear = 'oklch(from var(--cre8-neutral-0) l c h / 0)';
+  const t = (name, fallback) => decl(`--cre8-${name}`, name in modes ? `var(--cre8-mode-${name})` : fallback);
+  const ease = (prop) => `${prop} var(--cre8-duration-base) var(--cre8-easing-standard)`;
+  return [
+    '',
+    `  /* Atmosphere — surface.style: ${cfg.surface.style}, surface.gradients: ${cfg.surface.gradients}, motion.interaction: ${cfg.motion.interaction} */`,
+    t('surface-glass', 'var(--cre8-bg-default)'),
+    t('surface-glass-strong', 'var(--cre8-bg-default)'),
+    t('surface-glass-border', 'var(--cre8-border-default)'),
+    decl('--cre8-surface-blur', glass ? cfg.surface.blur : '0px'),
+    t('surface-wash-from', 'var(--cre8-bg-default)'),
+    t('surface-wash-via', 'var(--cre8-bg-default)'),
+    t('surface-wash-to', 'var(--cre8-bg-default)'),
+    t('glow-primary', clear),
+    t('glow-info', clear),
+    t('tint-brand'),
+    t('tint-brand-hover'),
+    decl('--cre8-gradient-action-from', 'var(--cre8-bg-brand-strong)'),
+    decl('--cre8-gradient-action-to', tonal ? 'var(--cre8-bg-brand-strong-hover)' : 'var(--cre8-bg-brand-strong)'),
+    decl('--cre8-gradient-action-hover-from', 'var(--cre8-bg-brand-strong-hover)'),
+    t('gradient-action-hover-to', 'var(--cre8-bg-brand-strong-hover)'),
+    t('gradient-text-from', 'var(--cre8-content-default)'),
+    t('gradient-text-via', 'var(--cre8-content-default)'),
+    t('gradient-text-to', 'var(--cre8-content-default)'),
+    ...Object.keys(RING).map((k) => t(`ring-${k}`, clear)),
+    decl('--cre8-gradient-surface-wash', 'linear-gradient(115deg, var(--cre8-surface-wash-from) 0%, var(--cre8-surface-wash-via) 65%, var(--cre8-surface-wash-to) 100%)'),
+    decl('--cre8-gradient-glow', 'radial-gradient(ellipse at center, var(--cre8-glow-primary) 0%, var(--cre8-glow-info) 35%, transparent 70%)'),
+    decl('--cre8-gradient-text', 'linear-gradient(90deg, var(--cre8-gradient-text-from) 0%, var(--cre8-gradient-text-via) 50%, var(--cre8-gradient-text-to) 100%)'),
+    decl('--cre8-gradient-action', 'linear-gradient(135deg, var(--cre8-gradient-action-from) 0%, var(--cre8-gradient-action-to) 100%)'),
+    decl('--cre8-gradient-action-hover', 'linear-gradient(135deg, var(--cre8-gradient-action-hover-from) 0%, var(--cre8-gradient-action-hover-to) 100%)'),
+    t('bg-warning-wash-from', 'var(--cre8-bg-warning)'),
+    ...['success', 'warning', 'error', 'info'].map((k) => decl(`--cre8-bg-${k}-wash`, tonal
+      ? `linear-gradient(135deg, var(--cre8-bg-${k}${k === 'warning' ? '-wash-from' : ''}) 0%, var(--cre8-bg-default) 170%)` : `var(--cre8-bg-${k})`)),
+    '',
+    '  /* Interaction — stilled under prefers-reduced-motion (end of file) */',
+    decl('--cre8-hover-lift', lively ? '-2px' : '0px'),
+    decl('--cre8-press-scale', lively ? '0.98' : '1'),
+    decl('--cre8-enter-duration', lively ? 'var(--cre8-duration-slow)' : '0ms'),
+    decl('--cre8-enter-offset', lively ? '6px' : '0px'),
+    decl('--cre8-transition-interactive', ['transform', 'box-shadow', 'background-color', 'border-color', 'color'].map(ease).join(', ')),
+  ].join('\n');
+}
+
+/** Tier 3: what the restyled components read. Aliases only. */
+function atmosphereComponentLines(cfg) {
+  const glass = cfg.surface.style === 'glass'; const tonal = cfg.surface.gradients === 'tonal';
+  const soft = cfg.elevation.style === 'soft';
+  return [
+    '',
+    '  /* Atmosphere — component aliases */',
+    decl('--cre8-button-primary-bg-image', tonal ? 'var(--cre8-gradient-action)' : 'none'),
+    decl('--cre8-button-primary-bg-image-hover', tonal ? 'var(--cre8-gradient-action-hover)' : 'none'),
+    decl('--cre8-button-primary-shadow', 'var(--cre8-shadow-action)'),
+    decl('--cre8-button-primary-shadow-hover', 'var(--cre8-shadow-action-hover)'),
+    decl('--cre8-card-bg', 'var(--cre8-surface-glass)'),
+    decl('--cre8-card-border', 'var(--cre8-surface-glass-border)'),
+    decl('--cre8-card-shadow', soft ? 'var(--cre8-shadow-small)' : 'none'),
+    decl('--cre8-card-backdrop', glass ? 'blur(var(--cre8-surface-blur)) saturate(1.4)' : 'none'),
+    decl('--cre8-field-bg', 'var(--cre8-surface-glass-strong)'),
+  ].join('\n');
 }
 
 /* ===========================================================================
@@ -781,10 +922,12 @@ function buildBrandCss(cfg, plan, rampText, rampNotes, opts) {
   const modeLightText = [
     ...plan.notes.filter((n) => n.startsWith('light')).map((n) => `  /* contrast guard: ${n.slice(7)} */`),
     modeLines(plan.light, '  ', plan),
+    atmosphereModeLines(cfg, 0, '  '),
   ].join('\n');
   const modeInverseText = [
     ...plan.notes.filter((n) => n.startsWith('inverse')).map((n) => `  /* contrast guard: ${n.slice(9)} */`),
     modeLines(plan.inverse, '  ', plan),
+    atmosphereModeLines(cfg, 1, '  '),
   ].join('\n');
 
   let css = fill(TEMPLATE_BRAND, {
@@ -799,8 +942,8 @@ function buildBrandCss(cfg, plan, rampText, rampNotes, opts) {
     FONT_WEIGHT: fontWeightLines(cfg),
     PRIMITIVE_EXTRA: primitiveExtraLines(cfg),
     MODE_LIGHT: modeLightText,
-    SEMANTIC_EXTRA: semanticExtraLines(cfg),
-    SHADOWS: shadowLines(cfg),
+    SEMANTIC_EXTRA: semanticExtraLines(cfg) + '\n' + atmosphereLines(cfg),
+    SHADOWS: shadowLines(cfg) + '\n' + atmosphereComponentLines(cfg),
     OVERRIDES: overrides.length
       ? ['', '  /* Overrides — literal values from brand.json `overrides`. Each is a', '     validator warning; prefer a seed. */',
         ...overrides.map(([k, v]) => decl(k, v))].join('\n')
@@ -808,7 +951,7 @@ function buildBrandCss(cfg, plan, rampText, rampNotes, opts) {
     INVERSE_SELECTOR: sel.inverse,
     MODE_INVERSE: modeInverseText,
     AUTO_SELECTOR: sel.auto,
-    MODE_AUTO: modeLines(plan.inverse, '    ', plan),
+    MODE_AUTO: [modeLines(plan.inverse, '    ', plan), atmosphereModeLines(cfg, 1, '    ')].join('\n'),
     TAIL: [
       '',
       '/* Reduced motion — durations collapse to zero; easings are left alone. */',
@@ -817,6 +960,9 @@ function buildBrandCss(cfg, plan, rampText, rampNotes, opts) {
       '    --cre8-duration-fast: 0ms;',
       '    --cre8-duration-base: 0ms;',
       '    --cre8-duration-slow: 0ms;',
+      '    --cre8-hover-lift: 0px;',
+      '    --cre8-press-scale: 1;',
+      '    --cre8-enter-offset: 0px;',
       '  }',
       '}',
       '',

@@ -3,34 +3,34 @@
 const cre8 = `
 /* GENERATED from brand.json by tools/brand.mjs — do not edit. */
 @font-face {
-	font-family: 'Plus Jakarta Sans';
+	font-family: 'DM Sans';
 	font-style: normal;
 	font-weight: 400;
-	src: url('/assets/fonts/PlusJakartaSans-Regular.woff2') format('woff2');
+	src: url('/assets/fonts/DMSans-Regular.woff2') format('woff2');
 	font-display: fallback;
 }
 
 @font-face {
-	font-family: 'Plus Jakarta Sans';
+	font-family: 'DM Sans';
 	font-style: normal;
 	font-weight: 500;
-	src: url('/assets/fonts/PlusJakartaSans-Medium.woff2') format('woff2');
+	src: url('/assets/fonts/DMSans-Medium.woff2') format('woff2');
 	font-display: fallback;
 }
 
 @font-face {
-	font-family: 'Plus Jakarta Sans';
+	font-family: 'DM Sans';
 	font-style: normal;
 	font-weight: 600;
-	src: url('/assets/fonts/PlusJakartaSans-SemiBold.woff2') format('woff2');
+	src: url('/assets/fonts/DMSans-SemiBold.woff2') format('woff2');
 	font-display: fallback;
 }
 
 @font-face {
-	font-family: 'Plus Jakarta Sans';
+	font-family: 'DM Sans';
 	font-style: normal;
 	font-weight: 700;
-	src: url('/assets/fonts/PlusJakartaSans-Bold.woff2') format('woff2');
+	src: url('/assets/fonts/DMSans-Bold.woff2') format('woff2');
 	font-display: fallback;
 }
 
@@ -46,25 +46,30 @@ const cre8 = `
  *
  * The legacy --cre8-color-* names are still emitted, as aliases, in tier 3.
  *
- * contrast guard: inverse: bg-success success-50 (1.01:1) -> success-950 (12.75:1)
- * contrast guard: inverse: bg-error error-50 (1.04:1) -> error-950 (13.61:1)
- * contrast guard: inverse: bg-warning warning-50 (1.01:1) -> warning-950 (13.19:1)
- * contrast guard: inverse: bg-info info-50 (1.09:1) -> info-950 (13.57:1)
- * contrast guard: inverse: bg-attention neutral-0 (1.05:1) -> neutral-900 (17.06:1)
- * contrast guard: light: content-knockout on bg-brand-strong was neutral-0 on primary-500 (3.68:1); now neutral-0 on primary-600 (5.17:1)
- * contrast guard: light: content-link primary-500 (3.68:1) -> primary-600 (5.17:1) on bg-default
- * contrast guard: light: content-brand primary-500 (3.68:1) -> primary-600 (5.17:1) on bg-default
- * contrast guard: light: border-strong neutral-400 (2.56:1) -> neutral-500 (4.76:1) on bg-default
- * contrast guard: light: content-success success-600 (3.54:1) -> success-700 (5.66:1) on bg-success, bg-default
- * contrast guard: inverse: content-success success-700 (2.26:1) -> success-400 (7.38:1) on bg-success, bg-default
+ * ramp: neutral: seed L 0.587 vs template 0.554; step lightness re-anchored around the seed
+ * ramp: success: seed L 0.845 vs template 0.715; step lightness re-anchored around the seed
+ * ramp: warning: seed L 0.886 vs template 0.769; step lightness re-anchored around the seed
+ * ramp: accent: seed L 0.865 vs template 0.541; step lightness re-anchored around the seed
+ * contrast guard: inverse: bg-success success-50 (1:1) -> success-950 (12.93:1)
+ * contrast guard: inverse: bg-error error-50 (1.05:1) -> error-950 (13.65:1)
+ * contrast guard: inverse: bg-warning warning-50 (1.01:1) -> warning-950 (13.09:1)
+ * contrast guard: inverse: bg-info info-50 (1.07:1) -> info-950 (12.95:1)
+ * contrast guard: inverse: bg-attention neutral-0 (1.04:1) -> neutral-900 (16.92:1)
+ * contrast guard: light: content-knockout on bg-brand-strong was neutral-0 on primary-500 (3.92:1); now neutral-0 on primary-600 (5.23:1)
+ * contrast guard: light: content-subtle neutral-500 (4.18:1) -> neutral-600 (6.87:1) on bg-default
+ * contrast guard: light: content-link primary-500 (3.92:1) -> primary-600 (5.23:1) on bg-default
+ * contrast guard: light: content-brand primary-500 (3.92:1) -> primary-600 (5.23:1) on bg-default
+ * contrast guard: light: border-strong neutral-400 (2.38:1) -> neutral-500 (4.18:1) on bg-default
+ * contrast guard: light: content-success success-600 (2.52:1) -> success-700 (4.91:1) on bg-success, bg-default
+ * contrast guard: inverse: content-success success-700 (2.63:1) -> success-600 (5.12:1) on bg-success, bg-default
  * contrast guard: light: content-error error-600 (4.21:1) -> error-700 (5.53:1) on bg-error, bg-default
- * contrast guard: inverse: content-error error-700 (2.36:1) -> error-400 (5.38:1) on bg-error, bg-default
- * contrast guard: light: bg-success-strong success-500 (2.43:1) -> success-700 (5.89:1)
+ * contrast guard: inverse: content-error error-700 (2.34:1) -> error-400 (5.34:1) on bg-error, bg-default
+ * contrast guard: light: bg-success-strong success-500 (1.57:1) -> success-700 (5.13:1)
  * contrast guard: light: bg-error-strong error-500 (3.53:1) -> error-600 (4.6:1)
- * contrast guard: light: bg-info-strong info-500 (4.15:1) -> info-600 (5.7:1)
- * contrast guard: inverse: bg-info-strong info-500 (4.3:1) -> info-400 (6.11:1)
- * contrast guard: light: bg-attention-strong primary-400 (2.54:1) -> primary-600 (5.17:1)
- * contrast guard: inverse: bg-warning-strong warning-500 (2.05:1) -> warning-700 (6.18:1)
+ * contrast guard: light: bg-info-strong info-500 (3.05:1) -> info-700 (5.86:1)
+ * contrast guard: light: bg-attention-strong primary-400 (2.59:1) -> primary-600 (5.23:1)
+ * contrast guard: inverse: bg-warning-strong warning-500 (1.35:1) -> warning-700 (5.27:1)
+ * 5 override(s) from brand.json, applied last in the main block.
  */
 
 :root {
@@ -74,19 +79,26 @@ const cre8 = `
    Owned by the integrator. Override these and every tier below follows.
    Nothing else in this file is a literal colour.
    =========================================================================== */
-  --cre8-seed-primary: #3b82f6;
-  --cre8-seed-neutral: #64748b;
-  --cre8-seed-success: #06b6d4;
+  --cre8-seed-primary: #8075cf;
+  --cre8-seed-neutral: #777b90;
+  --cre8-seed-success: #a9d8c8;
   --cre8-seed-error: #ec4899;
-  --cre8-seed-warning: #f59e0b;
-  --cre8-seed-accent: #7c3aed;
-  --cre8-seed-font: "Plus Jakarta Sans", sans-serif;
+  --cre8-seed-warning: #f0d79e;
+  --cre8-seed-accent: #e8c7df;
+  --cre8-seed-font: "DM Sans", sans-serif;
   --cre8-seed-radius: 24px;
   --cre8-seed-space: 0.25rem;
   --cre8-seed-font-size: 1rem;
   --cre8-seed-border-width: 0.0625rem;
+  --cre8-seed-info: #5b9db0;
   --cre8-seed-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --cre8-seed-density: 1;
+  --cre8-seed-chart-1: #8075cf;
+  --cre8-seed-chart-2: #5b9db0;
+  --cre8-seed-chart-3: #a6899f;
+  --cre8-seed-chart-4: #4c7669;
+  --cre8-seed-chart-5: #7c6633;
+  --cre8-seed-chart-6: #343d63;
 }
 
 /* A custom property is substituted where it is DECLARED, not where it is
@@ -124,24 +136,26 @@ const cre8 = `
   --cre8-primary-950: oklch(from var(--cre8-seed-primary) 0.2823 calc(c * 0.4651) calc(h + 8.12));
 
   /* neutral */
+  /* neutral: seed L 0.587 vs template 0.554; step lightness re-anchored around the seed */
   --cre8-neutral-0: oklch(from var(--cre8-seed-neutral) 1 calc(c * 0) calc(h - 167.54));
-  --cre8-neutral-50: oklch(from var(--cre8-seed-neutral) 0.9842 calc(c * 0.0838) calc(h - 9.56));
-  --cre8-neutral-100: oklch(from var(--cre8-seed-neutral) 0.9683 calc(c * 0.1683) calc(h - 9.52));
-  --cre8-neutral-200: oklch(from var(--cre8-seed-neutral) 0.9288 calc(c * 0.3099) calc(h - 1.91));
-  --cre8-neutral-300: oklch(from var(--cre8-seed-neutral) 0.869 calc(c * 0.4875) calc(h - 4.52));
-  --cre8-neutral-400: oklch(from var(--cre8-seed-neutral) 0.7107 calc(c * 0.8624) calc(h - 0.63));
+  --cre8-neutral-50: oklch(from var(--cre8-seed-neutral) 0.9854 calc(c * 0.0838) calc(h - 9.56));
+  --cre8-neutral-100: oklch(from var(--cre8-seed-neutral) 0.9706 calc(c * 0.1683) calc(h - 9.52));
+  --cre8-neutral-200: oklch(from var(--cre8-seed-neutral) 0.934 calc(c * 0.3099) calc(h - 1.91));
+  --cre8-neutral-300: oklch(from var(--cre8-seed-neutral) 0.8786 calc(c * 0.4875) calc(h - 4.52));
+  --cre8-neutral-400: oklch(from var(--cre8-seed-neutral) 0.7318 calc(c * 0.8624) calc(h - 0.63));
   --cre8-neutral-500: var(--cre8-seed-neutral);
-  --cre8-neutral-600: oklch(from var(--cre8-seed-neutral) 0.4455 calc(c * 0.9197) calc(h - 0.14));
-  --cre8-neutral-700: oklch(from var(--cre8-seed-neutral) 0.3717 calc(c * 0.9617) calc(h - 0.13));
-  --cre8-neutral-800: oklch(from var(--cre8-seed-neutral) 0.2795 calc(c * 0.905) calc(h + 2.61));
-  --cre8-neutral-900: oklch(from var(--cre8-seed-neutral) 0.2077 calc(c * 0.9781) calc(h + 8.34));
+  --cre8-neutral-600: oklch(from var(--cre8-seed-neutral) 0.4697 calc(c * 0.9197) calc(h - 0.14));
+  --cre8-neutral-700: oklch(from var(--cre8-seed-neutral) 0.3903 calc(c * 0.9617) calc(h - 0.13));
+  --cre8-neutral-800: oklch(from var(--cre8-seed-neutral) 0.291 calc(c * 0.905) calc(h + 2.61));
+  --cre8-neutral-900: oklch(from var(--cre8-seed-neutral) 0.2137 calc(c * 0.9781) calc(h + 8.34));
   --cre8-neutral-950: oklch(from var(--cre8-seed-neutral) 0.1288 calc(c * 0.9972) calc(h + 7.28));
 
   /* success */
+  /* success: seed L 0.845 vs template 0.715; step lightness re-anchored around the seed */
   --cre8-success-50: oklch(from var(--cre8-seed-success) 0.9841 calc(c * 0.1502) calc(h - 14.35));
-  --cre8-success-400: oklch(from var(--cre8-seed-success) 0.7971 calc(c * 1.0648) calc(h - 3.69));
+  --cre8-success-400: oklch(from var(--cre8-seed-success) 0.8872 calc(c * 1.0648) calc(h - 3.69));
   --cre8-success-500: var(--cre8-seed-success);
-  --cre8-success-600: oklch(from var(--cre8-seed-success) 0.6089 calc(c * 0.8823) calc(h + 6.5));
+  --cre8-success-600: oklch(from var(--cre8-seed-success) 0.6977 calc(c * 0.8823) calc(h + 6.5));
 
   /* error */
   --cre8-error-50: oklch(from var(--cre8-seed-error) 0.9714 calc(c * 0.0668) calc(h - 11.11));
@@ -154,10 +168,11 @@ const cre8 = `
   --cre8-error-700: oklch(from var(--cre8-seed-error) 0.5246 calc(c * 0.9395) calc(h + 9.65));
 
   /* warning */
+  /* warning: seed L 0.886 vs template 0.769; step lightness re-anchored around the seed */
   --cre8-warning-50: oklch(from var(--cre8-seed-warning) 0.9869 calc(c * 0.13) calc(h + 25.2));
-  --cre8-warning-400: oklch(from var(--cre8-seed-warning) 0.8369 calc(c * 0.9986) calc(h + 14.35));
+  --cre8-warning-400: oklch(from var(--cre8-seed-warning) 0.9179 calc(c * 0.9986) calc(h + 14.35));
   --cre8-warning-500: var(--cre8-seed-warning);
-  --cre8-warning-600: oklch(from var(--cre8-seed-warning) 0.6658 calc(c * 0.956) calc(h - 11.76));
+  --cre8-warning-600: oklch(from var(--cre8-seed-warning) 0.7526 calc(c * 0.956) calc(h - 11.76));
 
   /* accent
      -50 and -500 added by hand (not from the original generator, which never
@@ -166,30 +181,31 @@ const cre8 = `
      identity step, not the per-hue-tuned coefficients the rest of this ramp
      uses -- close enough for a light tint and a mid-strength fill, not a
      claim of the same precision. */
+  /* accent: seed L 0.865 vs template 0.541; step lightness re-anchored around the seed */
   --cre8-accent-50: oklch(from var(--cre8-seed-accent) 0.96 calc(c * 0.15) h);
-  --cre8-accent-200: oklch(from var(--cre8-seed-accent) 0.9024 calc(c * 0.245) calc(h + 13.69));
+  --cre8-accent-200: oklch(from var(--cre8-seed-accent) 0.9469 calc(c * 0.245) calc(h + 13.69));
   --cre8-accent-500: oklch(from var(--cre8-seed-accent) calc(l + 0.08) c h);
   --cre8-accent-600: var(--cre8-seed-accent);
 
   /* Extended steps — darker status/accent steps the hand-maintained sheet
      never had. Contrast-correction candidates; nothing reads them by default. */
-  --cre8-success-700: oklch(from var(--cre8-seed-success) 0.4882 calc(c * 0.95) h);
-  --cre8-success-800: oklch(from var(--cre8-seed-success) 0.4244 calc(c * 0.8) h);
+  --cre8-success-700: oklch(from var(--cre8-seed-success) 0.5304 calc(c * 0.95) h);
+  --cre8-success-800: oklch(from var(--cre8-seed-success) 0.4419 calc(c * 0.8) h);
   --cre8-success-900: oklch(from var(--cre8-seed-success) 0.3791 calc(c * 0.65) h);
   --cre8-error-800: oklch(from var(--cre8-seed-error) 0.4244 calc(c * 0.85) calc(h + 9.65));
   --cre8-error-900: oklch(from var(--cre8-seed-error) 0.3791 calc(c * 0.7) calc(h + 9.65));
-  --cre8-warning-700: oklch(from var(--cre8-seed-warning) 0.4882 calc(c * 0.95) h);
-  --cre8-warning-800: oklch(from var(--cre8-seed-warning) 0.4244 calc(c * 0.8) h);
+  --cre8-warning-700: oklch(from var(--cre8-seed-warning) 0.5212 calc(c * 0.95) h);
+  --cre8-warning-800: oklch(from var(--cre8-seed-warning) 0.4381 calc(c * 0.8) h);
   --cre8-warning-900: oklch(from var(--cre8-seed-warning) 0.3791 calc(c * 0.65) h);
-  --cre8-accent-700: oklch(from var(--cre8-seed-accent) 0.4882 calc(c * 0.95) h);
+  --cre8-accent-700: oklch(from var(--cre8-seed-accent) 0.6646 calc(c * 0.95) h);
   --cre8-accent-800: oklch(from var(--cre8-seed-accent) 0.4244 calc(c * 0.8) h);
 
   /* info — the info status ramp. Without an info seed it is the accent ramp,
      which is what info has always read. */
-  --cre8-info-50: var(--cre8-accent-50);
-  --cre8-info-500: var(--cre8-accent-500);
-  --cre8-info-600: var(--cre8-accent-600);
-  --cre8-info-700: var(--cre8-accent-700);
+  --cre8-info-50: oklch(from var(--cre8-seed-info) 0.96 calc(c * 0.15) h);
+  --cre8-info-500: var(--cre8-seed-info);
+  --cre8-info-600: oklch(from var(--cre8-seed-info) calc(l - 0.08) c h);
+  --cre8-info-700: oklch(from var(--cre8-seed-info) calc(l - 0.16) c h);
 
   /* Status steps for the contrast guard: lighter info and success steps for
      fills under dark text in inverse mode, and a dark -950 tint per status
@@ -318,16 +334,17 @@ const cre8 = `
    =========================================================================== */
 
   /* Mode indirection — light. Overridden by [data-mode="inverse"]. */
-  /* contrast guard: content-knockout on bg-brand-strong was neutral-0 on primary-500 (3.68:1); now neutral-0 on primary-600 (5.17:1) */
-  /* contrast guard: content-link primary-500 (3.68:1) -> primary-600 (5.17:1) on bg-default */
-  /* contrast guard: content-brand primary-500 (3.68:1) -> primary-600 (5.17:1) on bg-default */
-  /* contrast guard: border-strong neutral-400 (2.56:1) -> neutral-500 (4.76:1) on bg-default */
-  /* contrast guard: content-success success-600 (3.54:1) -> success-700 (5.66:1) on bg-success, bg-default */
+  /* contrast guard: content-knockout on bg-brand-strong was neutral-0 on primary-500 (3.92:1); now neutral-0 on primary-600 (5.23:1) */
+  /* contrast guard: content-subtle neutral-500 (4.18:1) -> neutral-600 (6.87:1) on bg-default */
+  /* contrast guard: content-link primary-500 (3.92:1) -> primary-600 (5.23:1) on bg-default */
+  /* contrast guard: content-brand primary-500 (3.92:1) -> primary-600 (5.23:1) on bg-default */
+  /* contrast guard: border-strong neutral-400 (2.38:1) -> neutral-500 (4.18:1) on bg-default */
+  /* contrast guard: content-success success-600 (2.52:1) -> success-700 (4.91:1) on bg-success, bg-default */
   /* contrast guard: content-error error-600 (4.21:1) -> error-700 (5.53:1) on bg-error, bg-default */
-  /* contrast guard: bg-success-strong success-500 (2.43:1) -> success-700 (5.89:1) */
+  /* contrast guard: bg-success-strong success-500 (1.57:1) -> success-700 (5.13:1) */
   /* contrast guard: bg-error-strong error-500 (3.53:1) -> error-600 (4.6:1) */
-  /* contrast guard: bg-info-strong info-500 (4.15:1) -> info-600 (5.7:1) */
-  /* contrast guard: bg-attention-strong primary-400 (2.54:1) -> primary-600 (5.17:1) */
+  /* contrast guard: bg-info-strong info-500 (3.05:1) -> info-700 (5.86:1) */
+  /* contrast guard: bg-attention-strong primary-400 (2.59:1) -> primary-600 (5.23:1) */
   --cre8-mode-bg-default: var(--cre8-neutral-0);
   --cre8-mode-bg-default-hover: var(--cre8-neutral-50);
   --cre8-mode-bg-subtle: var(--cre8-neutral-100);
@@ -338,7 +355,7 @@ const cre8 = `
   --cre8-mode-bg-brand-strong: var(--cre8-primary-600);
   --cre8-mode-bg-brand-strong-hover: var(--cre8-primary-700);
   --cre8-mode-content-default: var(--cre8-neutral-900);
-  --cre8-mode-content-subtle: var(--cre8-neutral-500);
+  --cre8-mode-content-subtle: var(--cre8-neutral-600);
   --cre8-mode-content-disabled: var(--cre8-neutral-400);
   --cre8-mode-content-knockout: var(--cre8-neutral-0);
   --cre8-mode-content-brand: var(--cre8-primary-600);
@@ -358,9 +375,35 @@ const cre8 = `
   --cre8-mode-content-error: var(--cre8-error-700);
   --cre8-mode-bg-success-strong: var(--cre8-success-700);
   --cre8-mode-bg-error-strong: var(--cre8-error-600);
-  --cre8-mode-bg-info-strong: var(--cre8-info-600);
+  --cre8-mode-bg-info-strong: var(--cre8-info-700);
   --cre8-mode-bg-attention-strong: var(--cre8-primary-600);
   --cre8-mode-bg-warning-strong: var(--cre8-warning-500);
+  --cre8-mode-tint-brand: oklch(from var(--cre8-primary-500) l c h / 0.12);
+  --cre8-mode-tint-brand-hover: oklch(from var(--cre8-primary-500) l c h / 0.2);
+  --cre8-mode-surface-glass: oklch(from var(--cre8-neutral-0) l c h / 0.72);
+  --cre8-mode-surface-glass-strong: oklch(from var(--cre8-neutral-0) l c h / 0.88);
+  --cre8-mode-surface-glass-border: oklch(from var(--cre8-primary-900) l c h / 0.1);
+  --cre8-mode-surface-wash-from: oklch(from var(--cre8-primary-50) calc(l - 0.019) calc(c * 1.5) h);
+  --cre8-mode-surface-wash-via: var(--cre8-neutral-50);
+  --cre8-mode-surface-wash-to: var(--cre8-info-50);
+  --cre8-mode-glow-primary: oklch(from var(--cre8-primary-300) l c h / 0.6);
+  --cre8-mode-glow-info: oklch(from var(--cre8-info-300) l c h / 0.5);
+  --cre8-mode-gradient-action-hover-to: var(--cre8-primary-800);
+  --cre8-mode-gradient-text-from: var(--cre8-primary-600);
+  --cre8-mode-gradient-text-via: var(--cre8-primary-500);
+  --cre8-mode-gradient-text-to: var(--cre8-info-600);
+  --cre8-mode-ring-success: var(--cre8-success-400);
+  --cre8-mode-ring-warning: var(--cre8-warning-600);
+  --cre8-mode-ring-error: var(--cre8-error-200);
+  --cre8-mode-ring-info: var(--cre8-info-300);
+  --cre8-mode-ring-attention: var(--cre8-primary-200);
+  --cre8-mode-bg-warning-wash-from: var(--cre8-warning-300);
+  --cre8-mode-shadow-small: 0 2px 8px -2px oklch(from var(--cre8-primary-900) l c h / 0.12);
+  --cre8-mode-shadow-default: 0 12px 32px -12px oklch(from var(--cre8-primary-900) l c h / 0.22);
+  --cre8-mode-shadow-large: 0 24px 64px -20px oklch(from var(--cre8-primary-900) l c h / 0.32);
+  --cre8-mode-shadow-hover: 0 18px 40px -14px oklch(from var(--cre8-primary-500) l c h / 0.4);
+  --cre8-mode-shadow-action: 0 6px 16px -6px oklch(from var(--cre8-primary-600) l c h / 0.55);
+  --cre8-mode-shadow-action-hover: 0 12px 26px -8px oklch(from var(--cre8-primary-600) l c h / 0.65);
 
   --cre8-bg-default: var(--cre8-mode-bg-default);
   --cre8-color-bg-default: var(--cre8-bg-default);
@@ -516,19 +559,61 @@ const cre8 = `
   --cre8-focus-ring-width: 2px;
   --cre8-focus-ring-offset: 2px;
 
-  /* Chart — categorical series, in order (derived from primary and accent) */
-  --cre8-chart-1: var(--cre8-primary-500);
-  --cre8-chart-2: var(--cre8-accent-600);
-  --cre8-chart-3: var(--cre8-primary-300);
-  --cre8-chart-4: var(--cre8-accent-500);
-  --cre8-chart-5: var(--cre8-primary-700);
-  --cre8-chart-6: var(--cre8-accent-800);
+  /* Chart — categorical series, in order */
+  --cre8-chart-1: var(--cre8-seed-chart-1);
+  --cre8-chart-2: var(--cre8-seed-chart-2);
+  --cre8-chart-3: var(--cre8-seed-chart-3);
+  --cre8-chart-4: var(--cre8-seed-chart-4);
+  --cre8-chart-5: var(--cre8-seed-chart-5);
+  --cre8-chart-6: var(--cre8-seed-chart-6);
 
   /* Brand gradient — primary into accent */
   --cre8-gradient-brand-from: var(--cre8-primary-500);
   --cre8-gradient-brand-to: var(--cre8-accent-600);
   --cre8-gradient-brand: linear-gradient(135deg, var(--cre8-gradient-brand-from) 0%, var(--cre8-gradient-brand-to) 100%);
   --cre8-gradient-brand-rich: linear-gradient(150deg, var(--cre8-gradient-brand-from) 0%, var(--cre8-accent-600) 42%, var(--cre8-gradient-brand-to) 100%);
+
+  /* Atmosphere — surface.style: glass, surface.gradients: tonal, motion.interaction: lively */
+  --cre8-surface-glass: var(--cre8-mode-surface-glass);
+  --cre8-surface-glass-strong: var(--cre8-mode-surface-glass-strong);
+  --cre8-surface-glass-border: var(--cre8-mode-surface-glass-border);
+  --cre8-surface-blur: 16px;
+  --cre8-surface-wash-from: var(--cre8-mode-surface-wash-from);
+  --cre8-surface-wash-via: var(--cre8-mode-surface-wash-via);
+  --cre8-surface-wash-to: var(--cre8-mode-surface-wash-to);
+  --cre8-glow-primary: var(--cre8-mode-glow-primary);
+  --cre8-glow-info: var(--cre8-mode-glow-info);
+  --cre8-tint-brand: var(--cre8-mode-tint-brand);
+  --cre8-tint-brand-hover: var(--cre8-mode-tint-brand-hover);
+  --cre8-gradient-action-from: var(--cre8-bg-brand-strong);
+  --cre8-gradient-action-to: var(--cre8-bg-brand-strong-hover);
+  --cre8-gradient-action-hover-from: var(--cre8-bg-brand-strong-hover);
+  --cre8-gradient-action-hover-to: var(--cre8-mode-gradient-action-hover-to);
+  --cre8-gradient-text-from: var(--cre8-mode-gradient-text-from);
+  --cre8-gradient-text-via: var(--cre8-mode-gradient-text-via);
+  --cre8-gradient-text-to: var(--cre8-mode-gradient-text-to);
+  --cre8-ring-success: var(--cre8-mode-ring-success);
+  --cre8-ring-warning: var(--cre8-mode-ring-warning);
+  --cre8-ring-error: var(--cre8-mode-ring-error);
+  --cre8-ring-info: var(--cre8-mode-ring-info);
+  --cre8-ring-attention: var(--cre8-mode-ring-attention);
+  --cre8-gradient-surface-wash: linear-gradient(115deg, var(--cre8-surface-wash-from) 0%, var(--cre8-surface-wash-via) 65%, var(--cre8-surface-wash-to) 100%);
+  --cre8-gradient-glow: radial-gradient(ellipse at center, var(--cre8-glow-primary) 0%, var(--cre8-glow-info) 35%, transparent 70%);
+  --cre8-gradient-text: linear-gradient(90deg, var(--cre8-gradient-text-from) 0%, var(--cre8-gradient-text-via) 50%, var(--cre8-gradient-text-to) 100%);
+  --cre8-gradient-action: linear-gradient(135deg, var(--cre8-gradient-action-from) 0%, var(--cre8-gradient-action-to) 100%);
+  --cre8-gradient-action-hover: linear-gradient(135deg, var(--cre8-gradient-action-hover-from) 0%, var(--cre8-gradient-action-hover-to) 100%);
+  --cre8-bg-warning-wash-from: var(--cre8-mode-bg-warning-wash-from);
+  --cre8-bg-success-wash: linear-gradient(135deg, var(--cre8-bg-success) 0%, var(--cre8-bg-default) 170%);
+  --cre8-bg-warning-wash: linear-gradient(135deg, var(--cre8-bg-warning-wash-from) 0%, var(--cre8-bg-default) 170%);
+  --cre8-bg-error-wash: linear-gradient(135deg, var(--cre8-bg-error) 0%, var(--cre8-bg-default) 170%);
+  --cre8-bg-info-wash: linear-gradient(135deg, var(--cre8-bg-info) 0%, var(--cre8-bg-default) 170%);
+
+  /* Interaction — stilled under prefers-reduced-motion (end of file) */
+  --cre8-hover-lift: -2px;
+  --cre8-press-scale: 0.98;
+  --cre8-enter-duration: var(--cre8-duration-slow);
+  --cre8-enter-offset: 6px;
+  --cre8-transition-interactive: transform var(--cre8-duration-base) var(--cre8-easing-standard), box-shadow var(--cre8-duration-base) var(--cre8-easing-standard), background-color var(--cre8-duration-base) var(--cre8-easing-standard), border-color var(--cre8-duration-base) var(--cre8-easing-standard), color var(--cre8-duration-base) var(--cre8-easing-standard);
 
 /* ===========================================================================
    TIER 3 · COMPONENT — aliases only
@@ -1222,11 +1307,34 @@ const cre8 = `
   --cre8-breakpoint-xxl: 1400px;
 
   /* Elevation — neutral-tinted, driven by the overlay primitives */
+  /* elevation.style: soft */
   --cre8-shadow-none: none;
   --cre8-shadow-button: none;
-  --cre8-shadow-small: 0 1px 3px 0 oklch(from var(--cre8-neutral-900) l c h / 0.06);
-  --cre8-shadow-default: 0 4px 12px 0 oklch(from var(--cre8-neutral-900) l c h / 0.08);
-  --cre8-shadow-large: 0 8px 24px 0 oklch(from var(--cre8-neutral-900) l c h / 0.12);
+  --cre8-shadow-small: var(--cre8-mode-shadow-small);
+  --cre8-shadow-default: var(--cre8-mode-shadow-default);
+  --cre8-shadow-large: var(--cre8-mode-shadow-large);
+  --cre8-shadow-hover: var(--cre8-mode-shadow-hover);
+  --cre8-shadow-action: var(--cre8-mode-shadow-action);
+  --cre8-shadow-action-hover: var(--cre8-mode-shadow-action-hover);
+
+  /* Atmosphere — component aliases */
+  --cre8-button-primary-bg-image: var(--cre8-gradient-action);
+  --cre8-button-primary-bg-image-hover: var(--cre8-gradient-action-hover);
+  --cre8-button-primary-shadow: var(--cre8-shadow-action);
+  --cre8-button-primary-shadow-hover: var(--cre8-shadow-action-hover);
+  --cre8-card-bg: var(--cre8-surface-glass);
+  --cre8-card-border: var(--cre8-surface-glass-border);
+  --cre8-card-shadow: var(--cre8-shadow-small);
+  --cre8-card-backdrop: blur(var(--cre8-surface-blur)) saturate(1.4);
+  --cre8-field-bg: var(--cre8-surface-glass-strong);
+
+  /* Overrides — literal values from brand.json \`overrides\`. Each is a
+     validator warning; prefer a seed. */
+  --cre8-button-secondary-bg-hover: var(--cre8-tint-brand);
+  --cre8-content-link-visited: var(--cre8-accent-800);
+  --cre8-content-success-icon: var(--cre8-success-700);
+  --cre8-content-warning-icon: var(--cre8-warning-700);
+  --cre8-gradient-brand-to: var(--cre8-info-500);
 }
 
 /* ===========================================================================
@@ -1240,15 +1348,14 @@ const cre8 = `
    [data-cre8-theme] on any element to scope the mode to that subtree.
    =========================================================================== */
 [data-mode="inverse"] {
-  /* contrast guard: bg-success success-50 (1.01:1) -> success-950 (12.75:1) */
-  /* contrast guard: bg-error error-50 (1.04:1) -> error-950 (13.61:1) */
-  /* contrast guard: bg-warning warning-50 (1.01:1) -> warning-950 (13.19:1) */
-  /* contrast guard: bg-info info-50 (1.09:1) -> info-950 (13.57:1) */
-  /* contrast guard: bg-attention neutral-0 (1.05:1) -> neutral-900 (17.06:1) */
-  /* contrast guard: content-success success-700 (2.26:1) -> success-400 (7.38:1) on bg-success, bg-default */
-  /* contrast guard: content-error error-700 (2.36:1) -> error-400 (5.38:1) on bg-error, bg-default */
-  /* contrast guard: bg-info-strong info-500 (4.3:1) -> info-400 (6.11:1) */
-  /* contrast guard: bg-warning-strong warning-500 (2.05:1) -> warning-700 (6.18:1) */
+  /* contrast guard: bg-success success-50 (1:1) -> success-950 (12.93:1) */
+  /* contrast guard: bg-error error-50 (1.05:1) -> error-950 (13.65:1) */
+  /* contrast guard: bg-warning warning-50 (1.01:1) -> warning-950 (13.09:1) */
+  /* contrast guard: bg-info info-50 (1.07:1) -> info-950 (12.95:1) */
+  /* contrast guard: bg-attention neutral-0 (1.04:1) -> neutral-900 (16.92:1) */
+  /* contrast guard: content-success success-700 (2.63:1) -> success-600 (5.12:1) on bg-success, bg-default */
+  /* contrast guard: content-error error-700 (2.34:1) -> error-400 (5.34:1) on bg-error, bg-default */
+  /* contrast guard: bg-warning-strong warning-500 (1.35:1) -> warning-700 (5.27:1) */
   --cre8-mode-bg-default: var(--cre8-neutral-800);
   --cre8-mode-bg-default-hover: var(--cre8-neutral-700);
   --cre8-mode-bg-subtle: var(--cre8-neutral-900);
@@ -1275,13 +1382,39 @@ const cre8 = `
   --cre8-mode-bg-warning: var(--cre8-warning-950);
   --cre8-mode-bg-info: var(--cre8-info-950);
   --cre8-mode-bg-attention: var(--cre8-neutral-900);
-  --cre8-mode-content-success: var(--cre8-success-400);
+  --cre8-mode-content-success: var(--cre8-success-600);
   --cre8-mode-content-error: var(--cre8-error-400);
   --cre8-mode-bg-success-strong: var(--cre8-success-500);
   --cre8-mode-bg-error-strong: var(--cre8-error-500);
-  --cre8-mode-bg-info-strong: var(--cre8-info-400);
+  --cre8-mode-bg-info-strong: var(--cre8-info-500);
   --cre8-mode-bg-attention-strong: var(--cre8-primary-400);
   --cre8-mode-bg-warning-strong: var(--cre8-warning-700);
+  --cre8-mode-tint-brand: oklch(from var(--cre8-primary-300) l c h / 0.14);
+  --cre8-mode-tint-brand-hover: oklch(from var(--cre8-primary-300) l c h / 0.22);
+  --cre8-mode-surface-glass: oklch(from var(--cre8-neutral-800) l c h / 0.72);
+  --cre8-mode-surface-glass-strong: oklch(from var(--cre8-neutral-800) l c h / 0.88);
+  --cre8-mode-surface-glass-border: oklch(from var(--cre8-neutral-0) l c h / 0.12);
+  --cre8-mode-surface-wash-from: var(--cre8-primary-950);
+  --cre8-mode-surface-wash-via: var(--cre8-neutral-900);
+  --cre8-mode-surface-wash-to: var(--cre8-info-950);
+  --cre8-mode-glow-primary: oklch(from var(--cre8-primary-500) l c h / 0.35);
+  --cre8-mode-glow-info: oklch(from var(--cre8-info-600) l c h / 0.3);
+  --cre8-mode-gradient-action-hover-to: var(--cre8-primary-100);
+  --cre8-mode-gradient-text-from: var(--cre8-primary-300);
+  --cre8-mode-gradient-text-via: var(--cre8-primary-200);
+  --cre8-mode-gradient-text-to: var(--cre8-info-300);
+  --cre8-mode-ring-success: var(--cre8-success-800);
+  --cre8-mode-ring-warning: var(--cre8-warning-800);
+  --cre8-mode-ring-error: var(--cre8-error-800);
+  --cre8-mode-ring-info: var(--cre8-info-800);
+  --cre8-mode-ring-attention: var(--cre8-primary-800);
+  --cre8-mode-bg-warning-wash-from: var(--cre8-warning-950);
+  --cre8-mode-shadow-small: 0 2px 8px -2px oklch(from var(--cre8-neutral-950) 0 0 h / 0.4);
+  --cre8-mode-shadow-default: 0 12px 32px -12px oklch(from var(--cre8-neutral-950) 0 0 h / 0.5);
+  --cre8-mode-shadow-large: 0 24px 64px -20px oklch(from var(--cre8-neutral-950) 0 0 h / 0.6);
+  --cre8-mode-shadow-hover: 0 18px 40px -14px oklch(from var(--cre8-neutral-950) 0 0 h / 0.65);
+  --cre8-mode-shadow-action: 0 6px 16px -6px oklch(from var(--cre8-neutral-950) 0 0 h / 0.5);
+  --cre8-mode-shadow-action-hover: 0 12px 26px -8px oklch(from var(--cre8-neutral-950) 0 0 h / 0.6);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -1312,13 +1445,39 @@ const cre8 = `
     --cre8-mode-bg-warning: var(--cre8-warning-950);
     --cre8-mode-bg-info: var(--cre8-info-950);
     --cre8-mode-bg-attention: var(--cre8-neutral-900);
-    --cre8-mode-content-success: var(--cre8-success-400);
+    --cre8-mode-content-success: var(--cre8-success-600);
     --cre8-mode-content-error: var(--cre8-error-400);
     --cre8-mode-bg-success-strong: var(--cre8-success-500);
     --cre8-mode-bg-error-strong: var(--cre8-error-500);
-    --cre8-mode-bg-info-strong: var(--cre8-info-400);
+    --cre8-mode-bg-info-strong: var(--cre8-info-500);
     --cre8-mode-bg-attention-strong: var(--cre8-primary-400);
     --cre8-mode-bg-warning-strong: var(--cre8-warning-700);
+    --cre8-mode-tint-brand: oklch(from var(--cre8-primary-300) l c h / 0.14);
+    --cre8-mode-tint-brand-hover: oklch(from var(--cre8-primary-300) l c h / 0.22);
+    --cre8-mode-surface-glass: oklch(from var(--cre8-neutral-800) l c h / 0.72);
+    --cre8-mode-surface-glass-strong: oklch(from var(--cre8-neutral-800) l c h / 0.88);
+    --cre8-mode-surface-glass-border: oklch(from var(--cre8-neutral-0) l c h / 0.12);
+    --cre8-mode-surface-wash-from: var(--cre8-primary-950);
+    --cre8-mode-surface-wash-via: var(--cre8-neutral-900);
+    --cre8-mode-surface-wash-to: var(--cre8-info-950);
+    --cre8-mode-glow-primary: oklch(from var(--cre8-primary-500) l c h / 0.35);
+    --cre8-mode-glow-info: oklch(from var(--cre8-info-600) l c h / 0.3);
+    --cre8-mode-gradient-action-hover-to: var(--cre8-primary-100);
+    --cre8-mode-gradient-text-from: var(--cre8-primary-300);
+    --cre8-mode-gradient-text-via: var(--cre8-primary-200);
+    --cre8-mode-gradient-text-to: var(--cre8-info-300);
+    --cre8-mode-ring-success: var(--cre8-success-800);
+    --cre8-mode-ring-warning: var(--cre8-warning-800);
+    --cre8-mode-ring-error: var(--cre8-error-800);
+    --cre8-mode-ring-info: var(--cre8-info-800);
+    --cre8-mode-ring-attention: var(--cre8-primary-800);
+    --cre8-mode-bg-warning-wash-from: var(--cre8-warning-950);
+    --cre8-mode-shadow-small: 0 2px 8px -2px oklch(from var(--cre8-neutral-950) 0 0 h / 0.4);
+    --cre8-mode-shadow-default: 0 12px 32px -12px oklch(from var(--cre8-neutral-950) 0 0 h / 0.5);
+    --cre8-mode-shadow-large: 0 24px 64px -20px oklch(from var(--cre8-neutral-950) 0 0 h / 0.6);
+    --cre8-mode-shadow-hover: 0 18px 40px -14px oklch(from var(--cre8-neutral-950) 0 0 h / 0.65);
+    --cre8-mode-shadow-action: 0 6px 16px -6px oklch(from var(--cre8-neutral-950) 0 0 h / 0.5);
+    --cre8-mode-shadow-action-hover: 0 12px 26px -8px oklch(from var(--cre8-neutral-950) 0 0 h / 0.6);
   }
 }
 
@@ -1329,6 +1488,9 @@ const cre8 = `
     --cre8-duration-fast: 0ms;
     --cre8-duration-base: 0ms;
     --cre8-duration-slow: 0ms;
+    --cre8-hover-lift: 0px;
+    --cre8-press-scale: 1;
+    --cre8-enter-offset: 0px;
   }
 }
 

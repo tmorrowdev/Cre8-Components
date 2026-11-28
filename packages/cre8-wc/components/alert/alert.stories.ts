@@ -160,7 +160,7 @@ export const StrongErrorStandAlone = {
     headerText: 'Strong Error Stand Alone',
     bodyText: 'Message text',
     ctaBody:
-      '<cre8-button variant="secondary" slot="cta" text="Button" size="sm" neutral></cre8-button>',
+      '<cre8-button variant="secondary" slot="cta" text="Button" size="sm" neutral inverse></cre8-button>',
   }
 };
 
@@ -172,7 +172,7 @@ export const StrongInfoStandAlone = {
     headerText: 'Strong Info Stand Alone',
     bodyText: 'Message text',
     ctaBody:
-      '<cre8-button variant="secondary" slot="cta" text="Button" size="sm" neutral></cre8-button>',
+      '<cre8-button variant="secondary" slot="cta" text="Button" size="sm" neutral inverse></cre8-button>',
   }
 };
 
@@ -184,7 +184,7 @@ export const StrongNotificationStandAlone = {
     headerText: 'Strong Notification Stand Alone',
     bodyText: 'Message text',
     ctaBody:
-      '<cre8-button variant="secondary" slot="cta" text="Button" size="sm" neutral></cre8-button>',
+      '<cre8-button variant="secondary" slot="cta" text="Button" size="sm" neutral inverse></cre8-button>',
   }
 };
 
@@ -196,7 +196,7 @@ export const StrongNeutralStandAlone = {
     headerText: 'Strong Neutral Stand Alone',
     bodyText: 'Message text',
     ctaBody:
-      '<cre8-button variant="secondary" slot="cta" text="Button" size="sm" neutral></cre8-button>',
+      '<cre8-button variant="secondary" slot="cta" text="Button" size="sm" neutral inverse></cre8-button>',
   }
 };
 
@@ -220,7 +220,7 @@ export const StrongSuccessStandAlone = {
     headerText: 'Strong Success Stand Alone',
     bodyText: 'Message text',
     ctaBody:
-      '<cre8-button variant="secondary" slot="cta" text="Button" size="sm" neutral></cre8-button>',
+      '<cre8-button variant="secondary" slot="cta" text="Button" size="sm" neutral inverse></cre8-button>',
   }
 };
 
@@ -298,7 +298,7 @@ export const StrongErrorBanner = {
     headerText: 'Strong Error Banner',
     bodyText: 'Message text',
     ctaBody:
-      '<cre8-button variant="secondary" slot="cta" text="Button" size="sm" neutral></cre8-button>',
+      '<cre8-button variant="secondary" slot="cta" text="Button" size="sm" neutral inverse></cre8-button>',
   }
 };
 
@@ -310,7 +310,7 @@ export const StrongInfoBanner = {
     headerText: 'Strong Info Banner',
     bodyText: 'Message text',
     ctaBody:
-      '<cre8-button variant="secondary" slot="cta" text="Button" size="sm" neutral></cre8-button>',
+      '<cre8-button variant="secondary" slot="cta" text="Button" size="sm" neutral inverse></cre8-button>',
   }
 };
 
@@ -322,7 +322,7 @@ export const StrongNotificationBanner = {
     headerText: 'Strong Notification Banner',
     bodyText: 'Message text',
     ctaBody:
-      '<cre8-button variant="secondary" slot="cta" text="Button" size="sm" neutral></cre8-button>',
+      '<cre8-button variant="secondary" slot="cta" text="Button" size="sm" neutral inverse></cre8-button>',
   }
 };
 
@@ -334,7 +334,7 @@ export const StrongNeutralBanner = {
     headerText: 'Strong Neutral Banner',
     bodyText: 'Message text',
     ctaBody:
-      '<cre8-button variant="secondary" slot="cta" text="Button" size="sm" neutral></cre8-button>',
+      '<cre8-button variant="secondary" slot="cta" text="Button" size="sm" neutral inverse></cre8-button>',
   }
 };
 
@@ -358,7 +358,7 @@ export const StrongSuccessBanner = {
     headerText: 'Strong Success Banner',
     bodyText: 'Message text',
     ctaBody:
-      '<cre8-button variant="secondary" slot="cta" text="Button" size="sm" neutral></cre8-button>',
+      '<cre8-button variant="secondary" slot="cta" text="Button" size="sm" neutral inverse></cre8-button>',
   }
 };
 

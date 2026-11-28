@@ -18,6 +18,8 @@ import { contrastRatio, oklchToHex, parseColor } from './lib/color.mjs';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const FIXTURES = path.join(HERE, 'fixtures');
 const CLI = path.join(HERE, 'brand-cli.mjs');
+// cre8 as it shipped before the Aether re-seed: the seeds the ramp templates were fitted to.
+const CLASSIC = path.join(FIXTURES, 'cre8-classic');
 const hex = (v) => v.replace(/oklch\([^)]*\)/g, (m) => oklchToHex(parseColor(m)));
 
 describe('colour math', () => {
@@ -26,7 +28,7 @@ describe('colour math', () => {
     assert.equal(Number(contrastRatio('#767676', '#ffffff').toFixed(2)), 4.54);
   });
   test('relative oklch ramps reproduce the Tailwind steps they were fitted to', () => {
-    const cre8 = loadBrand('cre8');
+    const cre8 = loadBrand(CLASSIC);
     assert.equal(resolveToken(cre8, 'primary-600'), '#2563eb');
     assert.equal(resolveToken(cre8, 'neutral-900'), '#0f172a');
     assert.equal(resolveToken(cre8, 'error-600'), '#db2777');
@@ -61,8 +63,11 @@ describe('loadBrand / validateBrand', () => {
     assert.match(all, /sparkle/);
   });
   test('overrides and waivers are warnings, not errors', () => {
-    const vivid = validateBrand(loadBrand('cre8-vivid'));
-    assert.equal(vivid.warnings.filter((w) => w.startsWith('override:')).length, 3);
+    const vividBrand = loadBrand('cre8-vivid');
+    const vivid = validateBrand(vividBrand);
+    // Its own three plus the ones it inherits from cre8: one warning per merged override.
+    assert.ok(Object.keys(vividBrand.overrides).length >= 3);
+    assert.equal(vivid.warnings.filter((w) => w.startsWith('override:')).length, Object.keys(vividBrand.overrides).length);
     const waived = { ...structuredClone(loadBrand('cre8')) };
     waived.accessibility = { contrastTarget: 'AA', waive: [{ fg: 'content-link', bg: 'bg-default', mode: 'light', reason: 'test' }] };
     const r = validateBrand(waived);
@@ -85,7 +90,7 @@ describe('generate: cre8 round trip', () => {
 
   test('with the guard off, every token of the hand-maintained sheet is emitted and resolves identically', () => {
     const legacy = parseSheet(fs.readFileSync(path.join(FIXTURES, 'cre8-legacy-tokens_brand.css.fixture'), 'utf8'));
-    const generated = parseSheet(generateBrandCss(cre8, { autoCorrect: false }).brandCss);
+    const generated = parseSheet(generateBrandCss(loadBrand(CLASSIC), { autoCorrect: false }).brandCss);
     const a = createResolver(legacy); const b = createResolver(generated);
     let compared = 0;
     for (const name of legacy.base.keys()) {
@@ -99,6 +104,8 @@ describe('generate: cre8 round trip', () => {
   });
 
   test('new tokens default to values that change nothing visible', () => {
+    const cre8 = loadBrand(CLASSIC);
+    const { brandCss, themeCss } = generateBrandCss(cre8);
     assert.equal(resolveToken(cre8, 'font-family-display'), resolveToken(cre8, 'font-family-base'));
     assert.equal(resolveToken(cre8, 'focus-ring-color'), '#3b82f6');
     assert.equal(resolveToken(cre8, 'focus-ring-width'), '2px');
@@ -108,6 +115,37 @@ describe('generate: cre8 round trip', () => {
     assert.match(brandCss, /@media \(prefers-reduced-motion: reduce\)[\s\S]*--cre8-duration-base: 0ms/);
     assert.match(themeCss, /--cre8-typography-headline-large-font-family: var\(--cre8-font-family-display\)/);
     assert.match(themeCss, /--cre8-typography-body-default-font-family: var\(--cre8-font-families-inter\)/);
+  });
+
+  test('atmosphere tokens are inert by default and switch on per brand', () => {
+    const classic = loadBrand(CLASSIC);
+    for (const mode of ['light', 'inverse']) {
+      assert.equal(resolveToken(classic, 'surface-glass', mode), resolveToken(classic, 'bg-default', mode));
+      assert.equal(resolveToken(classic, 'card-bg', mode), resolveToken(classic, 'bg-default', mode));
+      assert.equal(resolveToken(classic, 'field-bg', mode), resolveToken(classic, 'bg-default', mode));
+      assert.equal(resolveToken(classic, 'surface-wash-from', mode), resolveToken(classic, 'bg-default', mode));
+      assert.equal(resolveToken(classic, 'gradient-action-to', mode), resolveToken(classic, 'bg-brand-strong', mode));
+      assert.equal(resolveToken(classic, 'bg-success-wash', mode), resolveToken(classic, 'bg-success', mode));
+    }
+    for (const [name, value] of [['surface-blur', '0px'], ['hover-lift', '0px'], ['press-scale', '1'], ['enter-duration', '0ms'],
+      ['button-primary-bg-image', 'none'], ['card-shadow', 'none'], ['card-backdrop', 'none'], ['shadow-action', 'none'], ['shadow-action-hover', 'none']]) {
+      assert.equal(resolveToken(classic, name), value, name);
+    }
+    assert.equal(resolveToken(classic, 'shadow-small'), '0 1px 3px 0 #0f172a0f', 'standard elevation is unchanged');
+
+    const aether = { ...structuredClone(classic), elevation: { style: 'soft' }, surface: { style: 'glass', gradients: 'tonal' }, motion: { interaction: 'lively' } };
+    assert.equal(validateBrand(aether).ok, true);
+    assert.equal(resolveToken(aether, 'surface-glass'), '#ffffffb8');
+    assert.equal(resolveToken(aether, 'surface-glass', 'inverse'), '#1e293bb8');
+    assert.equal(resolveToken(aether, 'surface-blur'), '16px');
+    assert.equal(resolveToken(aether, 'hover-lift'), '-2px');
+    assert.equal(resolveToken(aether, 'press-scale'), '0.98');
+    assert.match(resolveToken(aether, 'button-primary-bg-image'), /^linear-gradient\(135deg, #2563eb 0%, #1d4ed8 100%\)$/);
+    assert.match(resolveToken(aether, 'shadow-small'), /^0 2px 8px -2px #1e3a8a1f$/);
+    assert.match(resolveToken(aether, 'shadow-small', 'inverse'), /^0 2px 8px -2px #00000066$/);
+    assert.equal(checkContrast(aether).pass, true);
+    const css = generateBrandCss(aether).brandCss;
+    assert.match(css, /@media \(prefers-reduced-motion: reduce\)[\s\S]*--cre8-hover-lift: 0px;[\s\S]*--cre8-press-scale: 1;/);
   });
 
   test('listTokens reports tiers', () => {
@@ -171,7 +209,7 @@ describe('phase 2 seeds', () => {
 
 describe('contrast guard', () => {
   test('cre8 passes with no waivers: primary deepens to 600, status text darkens', () => {
-    const cre8 = loadBrand('cre8');
+    const cre8 = loadBrand(CLASSIC);
     assert.deepEqual(cre8.accessibility.waive ?? [], []);
     const r = checkContrast(cre8);
     assert.equal(r.pass, true);

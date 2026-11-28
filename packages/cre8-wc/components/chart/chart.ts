@@ -96,6 +96,51 @@ export interface Cre8ChartEventDetail {
  * @fires chart-hover - Fired when hovering over chart elements
  * @fires chart-ready - Fired when the chart is initialized
  */
+
+/**
+ * Series colours used when the token sheet defines no --cre8-chart-* tokens
+ * (the component is on a page with no brand loaded).
+ */
+const FALLBACK_COLORS = [
+    '#0066B3', // Primary blue
+    '#00A3E0', // Accent cyan
+    '#059669', // Success green
+    '#D97706', // Warning orange
+    '#DC2626', // Error red
+    '#7C3AED', // Purple
+    '#DB2777', // Pink
+    '#0891B2', // Teal
+];
+
+let colorProbe: CanvasRenderingContext2D | null | undefined;
+
+/**
+ * Read a colour token from the element's computed style and return it in a
+ * form the canvas accepts everywhere (#rrggbb, or rgba() when translucent).
+ * Tokens can be relative oklch() expressions, so the value is normalised
+ * through a canvas rather than passed on as written.
+ */
+function readColorToken(el: HTMLElement, name: string, fallback: string): string {
+    const value = getComputedStyle(el).getPropertyValue(name).trim();
+    if (!value || typeof CSS === 'undefined' || !CSS.supports('color', value)) {
+        return fallback;
+    }
+    if (colorProbe === undefined) {
+        colorProbe = document.createElement('canvas').getContext('2d');
+    }
+    if (!colorProbe) {
+        return fallback;
+    }
+    colorProbe.fillStyle = '#000000';
+    colorProbe.fillStyle = value;
+    return String(colorProbe.fillStyle);
+}
+
+/** Append a two-digit hex alpha to a #rrggbb colour; any other form is returned as it is. */
+function withAlpha(color: string, alpha: string): string {
+    return /^#[0-9a-f]{6}$/i.test(color) ? `${color}${alpha}` : color;
+}
+
 export class Cre8Chart extends Cre8Element {
     static styles = [styles];
 
@@ -193,19 +238,26 @@ export class Cre8Chart extends Cre8Element {
     animationDuration: number = 750;
 
     /**
-     * Default colors for datasets (uses cre8 design token colors).
+     * Colors for datasets. Left unset, the chart reads the brand's
+     * `--cre8-chart-1` to `--cre8-chart-6` tokens when it draws; set it to
+     * use your own series colors instead.
      */
     @property({ type: Array, attribute: false })
-    colors: string[] = [
-        '#0066B3', // Primary blue
-        '#00A3E0', // Accent cyan
-        '#059669', // Success green
-        '#D97706', // Warning orange
-        '#DC2626', // Error red
-        '#7C3AED', // Purple
-        '#DB2777', // Pink
-        '#0891B2', // Teal
-    ];
+    colors: string[] = FALLBACK_COLORS;
+
+    /**
+     * The series palette: the consumer's `colors` when set, otherwise the
+     * brand's chart tokens, otherwise the fallback list.
+     */
+    private _palette(): string[] {
+        if (this.colors !== FALLBACK_COLORS && this.colors?.length) {
+            return this.colors;
+        }
+        const tokens = [1, 2, 3, 4, 5, 6]
+            .map((n) => readColorToken(this, `--cre8-chart-${n}`, ''))
+            .filter(Boolean);
+        return tokens.length ? tokens : FALLBACK_COLORS;
+    }
 
     /**
      * Internal chart instance reference.
@@ -321,22 +373,24 @@ export class Cre8Chart extends Cre8Element {
             return { labels: [], datasets: [] };
         }
 
+        const palette = this._palette();
+        const surface = readColorToken(this, '--cre8-bg-default', '#ffffff');
         const processedDatasets = this.data.datasets.map((dataset, index) => {
-            const colorIndex = index % this.colors.length;
-            const defaultColor = this.colors[colorIndex];
+            const colorIndex = index % palette.length;
+            const defaultColor = palette[colorIndex];
 
             // For pie/doughnut/polarArea, apply colors to each segment
             if (['pie', 'doughnut', 'polarArea'].includes(this.type)) {
                 const dataLength = Array.isArray(dataset.data) ? dataset.data.length : 0;
                 const segmentColors = Array.from(
                     { length: dataLength },
-                    (_, i) => this.colors[i % this.colors.length]
+                    (_, i) => palette[i % palette.length]
                 );
 
                 return {
                     ...dataset,
                     backgroundColor: dataset.backgroundColor || segmentColors,
-                    borderColor: dataset.borderColor || '#ffffff',
+                    borderColor: dataset.borderColor || surface,
                     borderWidth: dataset.borderWidth ?? 2,
                 };
             }
@@ -345,7 +399,7 @@ export class Cre8Chart extends Cre8Element {
             if (this.type === 'line') {
                 return {
                     ...dataset,
-                    backgroundColor: dataset.backgroundColor || `${defaultColor}20`,
+                    backgroundColor: dataset.backgroundColor || withAlpha(defaultColor, '20'),
                     borderColor: dataset.borderColor || defaultColor,
                     borderWidth: dataset.borderWidth ?? 2,
                     fill: dataset.fill ?? false,
@@ -370,11 +424,11 @@ export class Cre8Chart extends Cre8Element {
             if (this.type === 'radar') {
                 return {
                     ...dataset,
-                    backgroundColor: dataset.backgroundColor || `${defaultColor}40`,
+                    backgroundColor: dataset.backgroundColor || withAlpha(defaultColor, '40'),
                     borderColor: dataset.borderColor || defaultColor,
                     borderWidth: dataset.borderWidth ?? 2,
                     pointBackgroundColor: defaultColor,
-                    pointBorderColor: '#ffffff',
+                    pointBorderColor: surface,
                 };
             }
 
@@ -396,6 +450,12 @@ export class Cre8Chart extends Cre8Element {
      * Merge user options with default options.
      */
     private _mergeOptions(): ChartOptions {
+        // Chrome colours and the typeface come from the brand's tokens.
+        const gridColor = readColorToken(this, '--cre8-border-default', '#E5E7EB');
+        const tickColor = readColorToken(this, '--cre8-content-subtle', '#6B7280');
+        const tooltipBg = readColorToken(this, '--cre8-neutral-800', '#1F2937');
+        const fontFamily = getComputedStyle(this).getPropertyValue('--cre8-font-family-base').trim()
+            || 'Inter, system-ui, sans-serif';
         const defaultOptions: ChartOptions = {
             responsive: this.responsive,
             maintainAspectRatio: this.maintainAspectRatio,
@@ -410,20 +470,20 @@ export class Cre8Chart extends Cre8Element {
                         usePointStyle: true,
                         padding: 16,
                         font: {
-                            family: 'Inter, system-ui, sans-serif',
+                            family: fontFamily,
                             size: 12,
                         },
                     },
                 },
                 tooltip: {
                     enabled: true,
-                    backgroundColor: '#1F2937',
+                    backgroundColor: tooltipBg,
                     titleFont: {
-                        family: 'Inter, system-ui, sans-serif',
+                        family: fontFamily,
                         size: 13,
                     },
                     bodyFont: {
-                        family: 'Inter, system-ui, sans-serif',
+                        family: fontFamily,
                         size: 12,
                     },
                     padding: 12,
@@ -451,27 +511,27 @@ export class Cre8Chart extends Cre8Element {
                 x: {
                     grid: {
                         display: true,
-                        color: '#E5E7EB',
+                        color: gridColor,
                     },
                     ticks: {
                         font: {
-                            family: 'Inter, system-ui, sans-serif',
+                            family: fontFamily,
                             size: 11,
                         },
-                        color: '#6B7280',
+                        color: tickColor,
                     },
                 },
                 y: {
                     grid: {
                         display: true,
-                        color: '#E5E7EB',
+                        color: gridColor,
                     },
                     ticks: {
                         font: {
-                            family: 'Inter, system-ui, sans-serif',
+                            family: fontFamily,
                             size: 11,
                         },
-                        color: '#6B7280',
+                        color: tickColor,
                     },
                     beginAtZero: true,
                 },
