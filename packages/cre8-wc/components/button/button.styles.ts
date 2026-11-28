@@ -1450,5 +1450,47 @@ cre8-icon {
 cre8-icon svg {
   height: 1rem;
   width: 1rem;
+}
+
+/**
+ * Interaction and atmosphere
+ * 1) Colour, shadow and transform changes run on the system's interactive
+ * transition. The base rules above revert transitions per state, so each
+ * state is named here.
+ * 2) The primary button layers an image over its fill and carries a shadow.
+ * Both come from the brand: with the defaults the image is none and the
+ * shadow is --cre8-shadow-button, so nothing changes. --cre8-color-button-
+ * primary-bg still sets the fill underneath.
+ * 3) Hover lifts and press settles by the brand's motion tokens (0 and 1
+ * unless motion.interaction is lively).
+ */
+.cre8-c-button,
+.cre8-c-button:hover,
+.cre8-c-button:focus,
+.cre8-c-button:active,
+.cre8-c-button:focus-visible {
+  transition: var(--cre8-transition-interactive, none); /* 1 */
+}
+
+.cre8-c-button:not(:disabled):not(.cre8-c-button--loading):active {
+  transform: scale(var(--cre8-press-scale, 1)); /* 3 */
+}
+
+.cre8-c-button.cre8-c-button--secondary:not(:disabled):not(:active):hover {
+  transform: translateY(var(--cre8-hover-lift, 0px)); /* 3 */
+}
+
+.cre8-c-button.cre8-c-button--primary:not(.cre8-c-button--inverse):not(:disabled):not(.cre8-c-button--loading) {
+  background-image: var(--cre8-button-primary-bg-image, none); /* 2 */
+  box-shadow: var(--cre8-button-primary-shadow, var(--cre8-shadow-button)); /* 2 */
+}
+.cre8-c-button.cre8-c-button--primary:not(.cre8-c-button--inverse):not(:disabled):not(.cre8-c-button--loading):hover {
+  background-image: var(--cre8-button-primary-bg-image-hover, none);
+  box-shadow: var(--cre8-button-primary-shadow-hover, none);
+  transform: translateY(var(--cre8-hover-lift, 0px)); /* 3 */
+}
+.cre8-c-button.cre8-c-button--primary:not(.cre8-c-button--inverse):not(:disabled):not(.cre8-c-button--loading):active {
+  box-shadow: var(--cre8-button-primary-shadow, none);
+  transform: scale(var(--cre8-press-scale, 1)); /* 3 */
 }`;
 export default styles;

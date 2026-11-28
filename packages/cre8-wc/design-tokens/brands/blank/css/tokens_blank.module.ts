@@ -337,6 +337,8 @@ const blank = `
   --cre8-mode-bg-info-strong: var(--cre8-info-700);
   --cre8-mode-bg-attention-strong: var(--cre8-primary-500);
   --cre8-mode-bg-warning-strong: var(--cre8-warning-500);
+  --cre8-mode-tint-brand: oklch(from var(--cre8-primary-500) l c h / 0.12);
+  --cre8-mode-tint-brand-hover: oklch(from var(--cre8-primary-500) l c h / 0.2);
 
   --cre8-bg-default: var(--cre8-mode-bg-default);
   --cre8-color-bg-default: var(--cre8-bg-default);
@@ -505,6 +507,48 @@ const blank = `
   --cre8-gradient-brand-to: var(--cre8-accent-600);
   --cre8-gradient-brand: linear-gradient(135deg, var(--cre8-gradient-brand-from) 0%, var(--cre8-gradient-brand-to) 100%);
   --cre8-gradient-brand-rich: linear-gradient(150deg, var(--cre8-gradient-brand-from) 0%, var(--cre8-accent-600) 42%, var(--cre8-gradient-brand-to) 100%);
+
+  /* Atmosphere — surface.style: solid, surface.gradients: flat, motion.interaction: static */
+  --cre8-surface-glass: var(--cre8-bg-default);
+  --cre8-surface-glass-strong: var(--cre8-bg-default);
+  --cre8-surface-glass-border: var(--cre8-border-default);
+  --cre8-surface-blur: 0px;
+  --cre8-surface-wash-from: var(--cre8-bg-default);
+  --cre8-surface-wash-via: var(--cre8-bg-default);
+  --cre8-surface-wash-to: var(--cre8-bg-default);
+  --cre8-glow-primary: oklch(from var(--cre8-neutral-0) l c h / 0);
+  --cre8-glow-info: oklch(from var(--cre8-neutral-0) l c h / 0);
+  --cre8-tint-brand: var(--cre8-mode-tint-brand);
+  --cre8-tint-brand-hover: var(--cre8-mode-tint-brand-hover);
+  --cre8-gradient-action-from: var(--cre8-bg-brand-strong);
+  --cre8-gradient-action-to: var(--cre8-bg-brand-strong);
+  --cre8-gradient-action-hover-from: var(--cre8-bg-brand-strong-hover);
+  --cre8-gradient-action-hover-to: var(--cre8-bg-brand-strong-hover);
+  --cre8-gradient-text-from: var(--cre8-content-default);
+  --cre8-gradient-text-via: var(--cre8-content-default);
+  --cre8-gradient-text-to: var(--cre8-content-default);
+  --cre8-ring-success: oklch(from var(--cre8-neutral-0) l c h / 0);
+  --cre8-ring-warning: oklch(from var(--cre8-neutral-0) l c h / 0);
+  --cre8-ring-error: oklch(from var(--cre8-neutral-0) l c h / 0);
+  --cre8-ring-info: oklch(from var(--cre8-neutral-0) l c h / 0);
+  --cre8-ring-attention: oklch(from var(--cre8-neutral-0) l c h / 0);
+  --cre8-gradient-surface-wash: linear-gradient(115deg, var(--cre8-surface-wash-from) 0%, var(--cre8-surface-wash-via) 65%, var(--cre8-surface-wash-to) 100%);
+  --cre8-gradient-glow: radial-gradient(ellipse at center, var(--cre8-glow-primary) 0%, var(--cre8-glow-info) 35%, transparent 70%);
+  --cre8-gradient-text: linear-gradient(90deg, var(--cre8-gradient-text-from) 0%, var(--cre8-gradient-text-via) 50%, var(--cre8-gradient-text-to) 100%);
+  --cre8-gradient-action: linear-gradient(135deg, var(--cre8-gradient-action-from) 0%, var(--cre8-gradient-action-to) 100%);
+  --cre8-gradient-action-hover: linear-gradient(135deg, var(--cre8-gradient-action-hover-from) 0%, var(--cre8-gradient-action-hover-to) 100%);
+  --cre8-bg-warning-wash-from: var(--cre8-bg-warning);
+  --cre8-bg-success-wash: var(--cre8-bg-success);
+  --cre8-bg-warning-wash: var(--cre8-bg-warning);
+  --cre8-bg-error-wash: var(--cre8-bg-error);
+  --cre8-bg-info-wash: var(--cre8-bg-info);
+
+  /* Interaction — stilled under prefers-reduced-motion (end of file) */
+  --cre8-hover-lift: 0px;
+  --cre8-press-scale: 1;
+  --cre8-enter-duration: 0ms;
+  --cre8-enter-offset: 0px;
+  --cre8-transition-interactive: transform var(--cre8-duration-base) var(--cre8-easing-standard), box-shadow var(--cre8-duration-base) var(--cre8-easing-standard), background-color var(--cre8-duration-base) var(--cre8-easing-standard), border-color var(--cre8-duration-base) var(--cre8-easing-standard), color var(--cre8-duration-base) var(--cre8-easing-standard);
 
 /* ===========================================================================
    TIER 3 · COMPONENT — aliases only
@@ -1203,6 +1247,20 @@ const blank = `
   --cre8-shadow-small: 0 1px 3px 0 oklch(from var(--cre8-neutral-900) l c h / 0.06);
   --cre8-shadow-default: 0 4px 12px 0 oklch(from var(--cre8-neutral-900) l c h / 0.08);
   --cre8-shadow-large: 0 8px 24px 0 oklch(from var(--cre8-neutral-900) l c h / 0.12);
+  --cre8-shadow-hover: var(--cre8-shadow-large);
+  --cre8-shadow-action: var(--cre8-shadow-button);
+  --cre8-shadow-action-hover: none;
+
+  /* Atmosphere — component aliases */
+  --cre8-button-primary-bg-image: none;
+  --cre8-button-primary-bg-image-hover: none;
+  --cre8-button-primary-shadow: var(--cre8-shadow-action);
+  --cre8-button-primary-shadow-hover: var(--cre8-shadow-action-hover);
+  --cre8-card-bg: var(--cre8-surface-glass);
+  --cre8-card-border: var(--cre8-surface-glass-border);
+  --cre8-card-shadow: none;
+  --cre8-card-backdrop: none;
+  --cre8-field-bg: var(--cre8-surface-glass-strong);
 }
 
 /* ===========================================================================
@@ -1259,6 +1317,8 @@ const blank = `
   --cre8-mode-bg-info-strong: var(--cre8-info-500);
   --cre8-mode-bg-attention-strong: var(--cre8-primary-300);
   --cre8-mode-bg-warning-strong: var(--cre8-warning-700);
+  --cre8-mode-tint-brand: oklch(from var(--cre8-primary-300) l c h / 0.14);
+  --cre8-mode-tint-brand-hover: oklch(from var(--cre8-primary-300) l c h / 0.22);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -1296,6 +1356,8 @@ const blank = `
     --cre8-mode-bg-info-strong: var(--cre8-info-500);
     --cre8-mode-bg-attention-strong: var(--cre8-primary-300);
     --cre8-mode-bg-warning-strong: var(--cre8-warning-700);
+    --cre8-mode-tint-brand: oklch(from var(--cre8-primary-300) l c h / 0.14);
+    --cre8-mode-tint-brand-hover: oklch(from var(--cre8-primary-300) l c h / 0.22);
   }
 }
 
@@ -1306,6 +1368,9 @@ const blank = `
     --cre8-duration-fast: 0ms;
     --cre8-duration-base: 0ms;
     --cre8-duration-slow: 0ms;
+    --cre8-hover-lift: 0px;
+    --cre8-press-scale: 1;
+    --cre8-enter-offset: 0px;
   }
 }
 

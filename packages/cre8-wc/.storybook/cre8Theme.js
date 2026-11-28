@@ -11,39 +11,39 @@ export default create({
   base: 'light',
 
   // Cre8 a2ui brand palette
-  colorPrimary: '#3B82F6',
-  colorSecondary: '#EC4899',
+  colorPrimary: '#8075CF',
+  colorSecondary: '#725CC2',
 
   // App chrome
   appBg: '#ffffff',
-  appContentBg: '#F8FAFC',
+  appContentBg: '#F9FAFC',
   appPreviewBg: '#ffffff',
-  appBorderColor: '#E2E8F0',
+  appBorderColor: '#E3E5EC',
   appBorderRadius: 12,
 
-  // Typography — Plus Jakarta Sans (self-hosted, see manager-head.html)
-  fontBase: '"Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+  // Typography — DM Sans (self-hosted, see manager-head.html)
+  fontBase: '"DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
   fontCode: 'ui-monospace, "JetBrains Mono", "SF Mono", Menlo, monospace',
 
   // Text colors
-  textColor: '#0F172A',
-  textMutedColor: '#64748B',
-  textInverseColor: '#F8FAFC',
+  textColor: '#181727',
+  textMutedColor: '#565A6C',
+  textInverseColor: '#F9FAFC',
 
   // Toolbar
-  barTextColor: '#475569',
-  barSelectedColor: '#3B82F6',
-  barHoverColor: '#EC4899',
+  barTextColor: '#565A6C',
+  barSelectedColor: '#725CC2',
+  barHoverColor: '#6449AE',
   barBg: '#ffffff',
 
   // Controls / forms
-  buttonBg: '#F8FAFC',
-  buttonBorder: '#E2E8F0',
-  booleanBg: '#E2E8F0',
-  booleanSelectedBg: '#3B82F6',
+  buttonBg: '#F9FAFC',
+  buttonBorder: '#E3E5EC',
+  booleanBg: '#E3E5EC',
+  booleanSelectedBg: '#725CC2',
   inputBg: '#ffffff',
-  inputBorder: '#E2E8F0',
-  inputTextColor: '#0F172A',
+  inputBorder: '#E3E5EC',
+  inputTextColor: '#181727',
   inputBorderRadius: 8,
 
   brandTitle: `<div class="cre8-brand">

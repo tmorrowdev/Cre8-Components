@@ -57,6 +57,20 @@ text) are listed in its generated sheet's header.
 - Descriptions corrected: `typography.baseSize` is font-size-2 (body), and
   unset `scaleRatio` keeps cre8's hand-tuned steps; unset `color.info` reads
   the accent ramp.
+- Atmosphere: `surface.style: 'solid' | 'glass'` (translucent cards and inputs
+  with `surface.blur` behind them), `surface.gradients: 'flat' | 'tonal'` (page
+  wash, hero glow, gradient primary button and headline text, status tints
+  that fade into the surface, ringed light badges), `elevation.style: 'soft'`
+  (wide primary-tinted shadows, black in inverse, plus `shadow-action` and
+  `shadow-hover`), and `motion.interaction: 'static' | 'lively'` (hover lift,
+  press scale, alerts ease in). The tokens (`surface-*`, `glow-*`, `tint-*`,
+  `gradient-action*`, `gradient-text*`, `ring-*`, `bg-<status>-wash`,
+  `hover-lift`, `press-scale`, `transition-interactive`, and the component
+  aliases `button-primary-bg-image*`, `button-primary-shadow*`, `card-bg`,
+  `card-border`, `card-shadow`, `card-backdrop`, `field-bg`) are emitted for
+  every brand; with the defaults each resolves to what the component already
+  showed. The mode-aware ones go through `--cre8-mode-*` like the rest.
+  Button, card, alert, badge and field read them. cre8 turns all four on.
 
 CLI wrappers (package.json scripts in packages/cre8-wc):
 - `pnpm tokens:build [brand]`  regenerate one or all brands

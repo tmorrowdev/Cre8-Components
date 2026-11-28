@@ -591,8 +591,16 @@ span.ripple {
  */
 :host {
   display: block;
+  /* Eases in when motion.interaction is lively; with the defaults the duration is 0ms. */
+  animation: cre8-alert-enter var(--cre8-enter-duration, 0ms) var(--cre8-easing-emphasized, ease) both;
 }
 
+@keyframes cre8-alert-enter {
+  from {
+    opacity: 0;
+    transform: translateY(var(--cre8-enter-offset, 0px));
+  }
+}
 dialog {
   /* The UA stylesheet gives an open <dialog> position: absolute, which
      collapses the host to 0 height and paints the alert over following
@@ -600,6 +608,11 @@ dialog {
   position: static;
   border: none;
   width: 100%;
+  /* The UA stylesheet also paints an open <dialog> with the Canvas colour
+     (white), which showed as a band around the alert on any ground that is
+     not white: inverse mode, a tinted section, a wash. */
+  background: transparent;
+  color: inherit;
 }
 
 .cre8-c-alert {
@@ -697,7 +710,7 @@ dialog {
   border-color: var(--cre8-color-border-info);
 }
 .cre8-c-alert--info.cre8-c-alert--emphasis-subtle {
-  background: var(--cre8-color-bg-info);
+  background: var(--cre8-bg-info-wash, var(--cre8-color-bg-info));
   color: var(--cre8-color-content-info-icon);
 }
 
@@ -710,7 +723,7 @@ dialog {
   color: var(--cre8-color-content-default);
 }
 .cre8-c-alert--warning.cre8-c-alert--emphasis-subtle {
-  background: var(--cre8-color-bg-warning);
+  background: var(--cre8-bg-warning-wash, var(--cre8-color-bg-warning));
 }
 
 /**
@@ -721,7 +734,7 @@ dialog {
   border-color: var(--cre8-color-border-success);
 }
 .cre8-c-alert--success.cre8-c-alert--emphasis-subtle {
-  background: var(--cre8-color-bg-success);
+  background: var(--cre8-bg-success-wash, var(--cre8-color-bg-success));
   color: var(--cre8-color-content-success-icon);
 }
 
@@ -733,7 +746,7 @@ dialog {
   border-color: var(--cre8-color-border-error);
 }
 .cre8-c-alert--error.cre8-c-alert--emphasis-subtle {
-  background: var(--cre8-color-bg-error);
+  background: var(--cre8-bg-error-wash, var(--cre8-color-bg-error));
   color: var(--cre8-color-content-error-icon);
 }
 

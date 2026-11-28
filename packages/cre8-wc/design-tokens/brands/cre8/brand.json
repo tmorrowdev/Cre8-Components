@@ -5,15 +5,24 @@
   "description": "The default brand. What a surface gets when it asks for nothing.",
   "extends": null,
   "color": {
-    "primary": { "$type": "color", "$value": "#3b82f6" },
-    "neutral": { "$type": "color", "$value": "#64748b" },
-    "accent":  { "$type": "color", "$value": "#7c3aed" },
-    "success": { "$type": "color", "$value": "#06b6d4" },
-    "warning": { "$type": "color", "$value": "#f59e0b" },
-    "error":   { "$type": "color", "$value": "#ec4899" }
+    "primary": { "$type": "color", "$value": "#8075cf", "$description": "Aether Soft iris: buttons, links, focus, selection." },
+    "neutral": { "$type": "color", "$value": "#777b90", "$description": "Aether Slate; the ramp carries Mist, Cloud, Silver and Ink." },
+    "accent":  { "$type": "color", "$value": "#e8c7df", "$description": "Aether Cloud pink: highlights, charts, visited links." },
+    "info":    { "$type": "color", "$value": "#5b9db0", "$description": "Aether Pale sky (#bde6ed, the palette's secondary) at a usable strength: the deep sky stop of the Aether headline gradient. Set so info does not read the pink accent ramp beside the pink error." },
+    "success": { "$type": "color", "$value": "#a9d8c8", "$description": "Aether Sea glass." },
+    "warning": { "$type": "color", "$value": "#f0d79e", "$description": "Aether Warm light." },
+    "error":   { "$type": "color", "$value": "#ec4899", "$description": "Unchanged: the Aether palette defines no error colour." },
+    "chart": [
+      { "$type": "color", "$value": "#8075cf", "$description": "Soft iris." },
+      { "$type": "color", "$value": "#5b9db0", "$description": "Pale sky at a usable strength (the info seed)." },
+      { "$type": "color", "$value": "#a6899f", "$description": "Cloud pink, deepened (accent-700)." },
+      { "$type": "color", "$value": "#4c7669", "$description": "Sea glass, deepened (success-700)." },
+      { "$type": "color", "$value": "#7c6633", "$description": "Warm light, deepened (warning-700)." },
+      { "$type": "color", "$value": "#343d63", "$description": "Aether Deep orbit, the palette's anchor." }
+    ]
   },
   "typography": {
-    "body": { "$type": "fontFamily", "$value": ["Plus Jakarta Sans", "sans-serif"] },
+    "body": { "$type": "fontFamily", "$value": ["DM Sans", "sans-serif"] },
     "baseSize": { "$type": "dimension", "$value": "1rem" },
     "weights": {
       "regular": { "$type": "fontWeight", "$value": 400 },
@@ -22,10 +31,10 @@
       "bold": { "$type": "fontWeight", "$value": 700 }
     },
     "fontFaces": [
-      { "family": "Plus Jakarta Sans", "src": "assets/fonts/PlusJakartaSans-Regular.woff2", "weight": 400, "display": "fallback" },
-      { "family": "Plus Jakarta Sans", "src": "assets/fonts/PlusJakartaSans-Medium.woff2", "weight": 500, "display": "fallback" },
-      { "family": "Plus Jakarta Sans", "src": "assets/fonts/PlusJakartaSans-SemiBold.woff2", "weight": 600, "display": "fallback" },
-      { "family": "Plus Jakarta Sans", "src": "assets/fonts/PlusJakartaSans-Bold.woff2", "weight": 700, "display": "fallback" }
+      { "family": "DM Sans", "src": "assets/fonts/DMSans-Regular.woff2", "weight": 400, "display": "fallback" },
+      { "family": "DM Sans", "src": "assets/fonts/DMSans-Medium.woff2", "weight": 500, "display": "fallback" },
+      { "family": "DM Sans", "src": "assets/fonts/DMSans-SemiBold.woff2", "weight": 600, "display": "fallback" },
+      { "family": "DM Sans", "src": "assets/fonts/DMSans-Bold.woff2", "weight": 700, "display": "fallback" }
     ]
   },
   "shape": {
@@ -33,7 +42,16 @@
     "borderWidth": { "$type": "dimension", "$value": "0.0625rem" }
   },
   "space": { "base": { "$type": "dimension", "$value": "0.25rem" }, "density": "comfortable" },
-  "elevation": { "style": "standard" },
+  "elevation": { "style": "soft" },
+  "surface": { "style": "glass", "blur": { "$type": "dimension", "$value": "16px" }, "gradients": "tonal" },
+  "motion": { "interaction": "lively" },
+  "overrides": {
+    "--cre8-button-secondary-bg-hover": "var(--cre8-tint-brand)",
+    "--cre8-content-link-visited": "var(--cre8-accent-800)",
+    "--cre8-content-success-icon": "var(--cre8-success-700)",
+    "--cre8-content-warning-icon": "var(--cre8-warning-700)",
+    "--cre8-gradient-brand-to": "var(--cre8-info-500)"
+  },
   "accessibility": {
     "contrastTarget": "AA",
     "waive": []
