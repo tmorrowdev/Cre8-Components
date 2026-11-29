@@ -10,7 +10,7 @@
     ],
     "catalog_id": "cre8-wc",
     "library": "@tmorrow/cre8-wc",
-    "library_version": "3.0.1",
+    "library_version": "3.0.2",
     "graphify_commit": "735ed2c2ff3caf037f8faf1b71e1ccdb85d80cae",
     "evidence": {
       "story_files": 72,
@@ -859,7 +859,7 @@
       "id": "cre8-chart",
       "type": "component",
       "category": "Data",
-      "description": "A flexible chart component built on Chart.js that supports multiple chart types including line, bar, pie, doughnut, rada…",
+      "description": "Chart component.",
       "props": {
         "type": {
           "type": "string",
@@ -970,7 +970,7 @@
           "type": "array",
           "enum": null,
           "default": null,
-          "description": "Default colors for datasets (uses cre8 design token colors).",
+          "description": "Colors for datasets. Left unset, the chart reads the brand's `--cre8-chart-1` to…",
           "x-kind": "property"
         }
       },
@@ -3500,7 +3500,7 @@
             "strong"
           ],
           "default": "subtle",
-          "description": "The alert emphasis. `strong` uses a filled background; pair contained buttons/li…",
+          "description": "The alert emphasis. `strong` uses a filled background; pair contained buttons wi…",
           "x-kind": "attribute"
         },
         "dismissed": {
@@ -3624,7 +3624,7 @@
         "subtle",
         "strong"
       ],
-      "description": "The alert emphasis. `strong` uses a filled background; pair contained buttons/li…"
+      "description": "The alert emphasis. `strong` uses a filled background; pair contained buttons wi…"
     },
     {
       "id": "cre8-badge",

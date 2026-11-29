@@ -1,5 +1,5 @@
 {
-  "version": "3.0.1",
+  "version": "3.0.2",
   "library": "@tmorrow/cre8-react",
   "componentPrefix": "Cre8",
   "description": "React wrappers for cre8 Web Components (@tmorrow/cre8-wc)",
@@ -383,7 +383,7 @@
       "name": "Cre8Chart",
       "tagName": "cre8-chart",
       "category": "Data",
-      "description": "A flexible chart component built on Chart.js that supports multiple chart types\nincluding line, bar, pie, doughnut, radar, polar area, bubble, and scatter charts.\n\n## Features\n- Supports all major Chart.js chart types\n- Reactive updates when data or options change\n- Customizable colors that integrate with cre8 design tokens\n- Responsive sizing\n- Loading state indicator\n- Event callbacks for click and hover interactions\n- Accessible with ARIA labels\n\n## Usage\n\n```html\n<cre8-chart\n  type=\"bar\"\n  .data=${{ labels: ['A', 'B', 'C'], datasets: [{ label: 'Sales', data: [10, 20, 30] }] }}\n  .options=${{ responsive: true }}\n></cre8-chart>\n```",
+      "description": "Chart component.",
       "props": {
         "type": {
           "type": "Cre8ChartType",
@@ -455,19 +455,7 @@
         },
         "colors": {
           "type": "string[]",
-          "description": "Default colors for datasets (uses cre8 design token colors)."
-        },
-        "onChartClick": {
-          "type": "(event: CustomEvent) => void",
-          "description": "Fired when a chart element is clicked"
-        },
-        "onChartHover": {
-          "type": "(event: CustomEvent) => void",
-          "description": "Fired when hovering over chart elements"
-        },
-        "onChartReady": {
-          "type": "(event: CustomEvent) => void",
-          "description": "Fired when the chart is initialized"
+          "description": "Colors for datasets. Left unset, the chart reads the brand's\n`--cre8-chart-1` to `--cre8-chart-6` tokens when it draws; set it to\nuse your own series colors instead."
         }
       },
       "examples": []
@@ -1227,7 +1215,7 @@
             "strong"
           ],
           "default": "subtle",
-          "description": "The alert emphasis. `strong` uses a filled background; pair contained buttons/links with their `inverted` prop."
+          "description": "The alert emphasis. `strong` uses a filled background; pair contained buttons with `inverse` and links with `inverted` (not on the warning status, whose fill takes dark text)."
         },
         "dismissed": {
           "type": "boolean",
@@ -2896,8 +2884,7 @@
         },
         "iconUrl": {
           "type": "string",
-          "default": "iconSprite",
-          "description": "Icon path\n1) This points to the file where the icon sprite lives\n2) This method of pathing will soon be depricated"
+          "description": "URL of an external icon sprite. When set (or when `window.Cre8_ICON_URL` is set)\nthe icon renders `<use href=\"{iconUrl}#{name}\">`, which only works for a\nsame-origin sprite. Leave unset to inline the symbol from the bundled sprite."
         },
         "iconTitle": {
           "type": "string",
@@ -3818,7 +3805,7 @@
   },
   "dependencies": {
     "@lit/react": "^1.0.8",
-    "@tmorrow/cre8-wc": "^3.0.1",
+    "@tmorrow/cre8-wc": "^3.0.2",
     "react": ">=18",
     "react-dom": ">=18"
   }

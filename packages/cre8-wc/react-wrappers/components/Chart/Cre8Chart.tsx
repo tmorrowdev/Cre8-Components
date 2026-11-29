@@ -25,23 +25,16 @@ export interface Cre8ChartProps {
   enableAnimation?: boolean;
   /** Animation duration in milliseconds. */
   animationDuration?: number;
-  onChartClick?: (event: CustomEvent) => void;
-  onChartHover?: (event: CustomEvent) => void;
-  onChartReady?: (event: CustomEvent) => void;
 }
 
 /**
- * A flexible chart component built on Chart.js that supports multiple chart types
+ * Cre8Chart component
  */
 export const Cre8Chart = createComponent({
   react: React,
   tagName: 'cre8-chart',
   elementClass: Cre8ChartElement,
-  events: {
-    onChartClick: 'chart-click',
-    onChartHover: 'chart-hover',
-    onChartReady: 'chart-ready'
-  }
+
 });
 
 export default Cre8Chart;

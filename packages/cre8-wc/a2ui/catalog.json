@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://cre8.dev/a2ui/catalogs/cre8-wc/3.0.1",
+  "$id": "https://cre8.dev/a2ui/catalogs/cre8-wc/3.0.2",
   "title": "cre8-wc A2UI Catalog",
   "description": "cre8 Web Components is a library of presentational UI web components to be consumed by # web applications.",
   "x-native-events": [
@@ -54,7 +54,7 @@
   "x-a2ui": {
     "catalogId": "cre8-wc",
     "library": "@tmorrow/cre8-wc",
-    "libraryVersion": "3.0.1",
+    "libraryVersion": "3.0.2",
     "tagPrefix": "cre8",
     "framework": "Lit 3.3.1"
   },
@@ -1053,7 +1053,7 @@
         "type": "object",
         "title": "cre8-chart",
         "x-category": "Data",
-        "description": "A flexible chart component built on Chart.js that supports multiple chart types\nincluding line, bar, pie, doughnut, radar, polar area, bubble, and scatter charts.\n\n## Features\n- Supports all major Chart.js chart types\n- Reactive updates when data or options change\n- Customizable colors that integrate with cre8 design tokens\n- Responsive sizing\n- Loading state indicator\n- Event callbacks for click and hover interactions\n- Accessible with ARIA labels\n\n## Usage\n\n```html\n<cre8-chart\n  type=\"bar\"\n  .data=${{ labels: ['A', 'B', 'C'], datasets: [{ label: 'Sales', data: [10, 20, 30] }] }}\n  .options=${{ responsive: true }}\n></cre8-chart>\n```",
+        "description": "Chart component.",
         "required": [
           "component"
         ],
@@ -1158,7 +1158,7 @@
                 "x-kind": "property"
               },
               "colors": {
-                "description": "Default colors for datasets (uses cre8 design token colors).",
+                "description": "Colors for datasets. Left unset, the chart reads the brand's\n`--cre8-chart-1` to `--cre8-chart-6` tokens when it draws; set it to\nuse your own series colors instead.",
                 "type": "array",
                 "items": {
                   "type": "string"
@@ -1171,36 +1171,14 @@
             "type": "object",
             "description": "Event bindings. Each key is an event name; the value names the handler to emit.",
             "propertyNames": {
-              "anyOf": [
-                {
-                  "$ref": "#/$defs/NativeEventName"
-                },
-                {
-                  "enum": [
-                    "chart-click",
-                    "chart-hover",
-                    "chart-ready"
-                  ]
-                }
-              ]
+              "$ref": "#/$defs/NativeEventName"
             },
             "additionalProperties": {
               "$ref": "#/$defs/EventBinding"
             }
           }
         },
-        "additionalProperties": false,
-        "x-events": {
-          "chart-click": {
-            "detail": {}
-          },
-          "chart-hover": {
-            "detail": {}
-          },
-          "chart-ready": {
-            "detail": {}
-          }
-        }
+        "additionalProperties": false
       },
       "cre8-list": {
         "type": "object",
@@ -3978,7 +3956,7 @@
                 "x-kind": "attribute"
               },
               "emphasis": {
-                "description": "The alert emphasis. `strong` uses a filled background; pair contained buttons/links with their `inverted` prop.",
+                "description": "The alert emphasis. `strong` uses a filled background; pair contained buttons with `inverse` and links with `inverted` (not on the warning status, whose fill takes dark text).",
                 "default": "subtle",
                 "type": "string",
                 "enum": [

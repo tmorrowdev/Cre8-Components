@@ -1,5 +1,5 @@
 {
-  "version": "3.0.1",
+  "version": "3.0.2",
   "library": "@tmorrow/cre8-wc",
   "tagPrefix": "cre8",
   "description": "cre8 Web Components is a library of presentational UI web components to be consumed by # web applications.",
@@ -409,7 +409,7 @@
     {
       "name": "cre8-chart",
       "category": "Data",
-      "description": "A flexible chart component built on Chart.js that supports multiple chart types\nincluding line, bar, pie, doughnut, radar, polar area, bubble, and scatter charts.\n\n## Features\n- Supports all major Chart.js chart types\n- Reactive updates when data or options change\n- Customizable colors that integrate with cre8 design tokens\n- Responsive sizing\n- Loading state indicator\n- Event callbacks for click and hover interactions\n- Accessible with ARIA labels\n\n## Usage\n\n```html\n<cre8-chart\n  type=\"bar\"\n  .data=${{ labels: ['A', 'B', 'C'], datasets: [{ label: 'Sales', data: [10, 20, 30] }] }}\n  .options=${{ responsive: true }}\n></cre8-chart>\n```",
+      "description": "Chart component.",
       "attributes": {
         "type": {
           "type": "Cre8ChartType",
@@ -483,24 +483,11 @@
         },
         "colors": {
           "type": "string[]",
-          "description": "Default colors for datasets (uses cre8 design token colors)."
+          "description": "Colors for datasets. Left unset, the chart reads the brand's\n`--cre8-chart-1` to `--cre8-chart-6` tokens when it draws; set it to\nuse your own series colors instead."
         }
       },
       "slots": {},
-      "events": {
-        "chart-click": {
-          "detail": {},
-          "description": "Fired when a chart element is clicked"
-        },
-        "chart-hover": {
-          "detail": {},
-          "description": "Fired when hovering over chart elements"
-        },
-        "chart-ready": {
-          "detail": {},
-          "description": "Fired when the chart is initialized"
-        }
-      },
+      "events": {},
       "cssProperties": {},
       "examples": []
     },
@@ -1363,7 +1350,7 @@
             "strong"
           ],
           "default": "subtle",
-          "description": "The alert emphasis. `strong` uses a filled background; pair contained buttons/links with their `inverted` prop."
+          "description": "The alert emphasis. `strong` uses a filled background; pair contained buttons with `inverse` and links with `inverted` (not on the warning status, whose fill takes dark text)."
         },
         "dismissed": {
           "type": "boolean",
