@@ -13,7 +13,7 @@ export interface Cre8GridProps {
 }
 
 /**
- * Cre8Grid component
+ * A responsive CSS grid for laying out repeated items, such as cards or features, in columns. Put
  */
 export const Cre8Grid = createComponent({
   react: React,

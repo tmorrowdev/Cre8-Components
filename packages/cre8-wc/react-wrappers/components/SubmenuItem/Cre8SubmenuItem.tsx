@@ -9,7 +9,7 @@ export interface Cre8SubmenuItemProps {
 }
 
 /**
- * Cre8SubmenuItem component
+ * One entry in a `cre8-submenu`: rendered as a link when `href` is set, otherwise as a button. Put
  */
 export const Cre8SubmenuItem = createComponent({
   react: React,

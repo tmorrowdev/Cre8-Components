@@ -7,7 +7,7 @@ export interface Cre8TableObjectProps {
 }
 
 /**
- * Cre8TableObject component
+ * A frame around a `cre8-table` that adds a toolbar above it and a footer below it. Put the
  */
 export const Cre8TableObject = createComponent({
   react: React,

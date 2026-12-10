@@ -7,7 +7,7 @@ export interface Cre8ListItemProps {
 }
 
 /**
- * Cre8ListItem component
+ * One item in a `cre8-list`; it takes the `listitem` role itself, so it must be a direct child of
  */
 export const Cre8ListItem = createComponent({
   react: React,

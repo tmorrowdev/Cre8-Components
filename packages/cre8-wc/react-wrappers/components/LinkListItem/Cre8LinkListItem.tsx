@@ -13,7 +13,7 @@ export interface Cre8LinkListItemProps {
 }
 
 /**
- * Cre8LinkListItem component
+ * One link in a `cre8-link-list`, rendered as a list item containing an anchor to `href`. Put the
  */
 export const Cre8LinkListItem = createComponent({
   react: React,

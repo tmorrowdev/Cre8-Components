@@ -1,0 +1,279 @@
+{
+  "$comment": "Hand-written HTML examples merged into mcp-manifest.json by scripts/generate-mcp-manifest.ts (group A: actions, data display, disclosure, overlays, progress, form fields). Keyed by tag; each value is [{description, html}], most common use first. Attributes match the manifest; camelCase names (buttonText, isActive, fieldNote...) are Lit properties whose lowercased attribute HTML accepts as written. Object/array properties that have no attribute (cre8-chart data/options) are set from script.",
+  "cre8-button-group": [
+    {
+      "description": "Primary and tertiary actions side by side",
+      "html": "<cre8-button-group>\n  <cre8-button variant=\"primary\" text=\"Save changes\"></cre8-button>\n  <cre8-button variant=\"tertiary\" text=\"Cancel\"></cre8-button>\n</cre8-button-group>"
+    },
+    {
+      "description": "Responsive full-width group that stacks on small screens (modal footers)",
+      "html": "<cre8-button-group orientation=\"responsive-full-width\">\n  <cre8-button variant=\"primary\" text=\"Confirm order\"></cre8-button>\n  <cre8-button variant=\"secondary\" text=\"Back to cart\"></cre8-button>\n</cre8-button-group>"
+    }
+  ],
+  "cre8-split-button": [
+    {
+      "description": "Split button: main action plus a caret that reveals the slotted cre8-dropdown (give it buttonText so its toggle has a label). Listen for split-button-text-click (main) and dropdown-item-select (menu)",
+      "html": "<cre8-split-button buttonText=\"Save\">\n  <cre8-dropdown buttonText=\"More save options\">\n    <cre8-dropdown-item>Save as draft</cre8-dropdown-item>\n    <cre8-dropdown-item>Save and publish</cre8-dropdown-item>\n    <cre8-dropdown-item>Save as template</cre8-dropdown-item>\n  </cre8-dropdown>\n</cre8-split-button>"
+    }
+  ],
+  "cre8-chart": [
+    {
+      "description": "Bar chart; `data` has no attribute, so set it from script (Chart.js {labels, datasets} shape; colours come from the theme)",
+      "html": "<cre8-chart id=\"revenue-chart\" type=\"bar\" height=\"320\" aria-label=\"Monthly revenue, January to June\" legend-position=\"bottom\"></cre8-chart>\n<script>\n  document.getElementById('revenue-chart').data = {\n    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],\n    datasets: [{ label: 'Revenue ($k)', data: [42, 48, 51, 47, 58, 63] }]\n  };\n</script>"
+    },
+    {
+      "description": "Doughnut chart of a share breakdown, data set from script",
+      "html": "<cre8-chart id=\"traffic-chart\" type=\"doughnut\" height=\"300\" aria-label=\"Traffic by channel\"></cre8-chart>\n<script>\n  document.getElementById('traffic-chart').data = {\n    labels: ['Organic search', 'Direct', 'Referral', 'Social'],\n    datasets: [{ label: 'Sessions', data: [5400, 3100, 1800, 900] }]\n  };\n</script>"
+    }
+  ],
+  "cre8-list": [
+    {
+      "description": "Bulleted list of plain-text items",
+      "html": "<cre8-list>\n  <cre8-list-item>Free shipping on orders over $50</cre8-list-item>\n  <cre8-list-item>30-day returns, no questions asked</cre8-list-item>\n  <cre8-list-item>Two-year limited warranty</cre8-list-item>\n</cre8-list>"
+    },
+    {
+      "description": "Bare list (no bullets) with padded spacing",
+      "html": "<cre8-list variant=\"bare\" spacing=\"padded\">\n  <cre8-list-item>Order placed: March 3</cre8-list-item>\n  <cre8-list-item>Shipped: March 4</cre8-list-item>\n  <cre8-list-item>Delivered: March 6</cre8-list-item>\n</cre8-list>"
+    }
+  ],
+  "cre8-list-item": [
+    {
+      "description": "List items inside cre8-list, holding text and links",
+      "html": "<cre8-list>\n  <cre8-list-item>Reset your password from the sign-in page</cre8-list-item>\n  <cre8-list-item><cre8-text-link href=\"/help/billing\">Billing and payments</cre8-text-link></cre8-list-item>\n  <cre8-list-item><cre8-text-link href=\"/help/shipping\">Shipping and delivery</cre8-text-link></cre8-list-item>\n</cre8-list>"
+    }
+  ],
+  "cre8-table": [
+    {
+      "description": "Composed table with a caption, striped and hoverable rows",
+      "html": "<cre8-table caption=\"Open invoices\" variant=\"striped\" isHoverable>\n  <cre8-table-header>\n    <cre8-table-row>\n      <cre8-table-header-cell>Invoice</cre8-table-header-cell>\n      <cre8-table-header-cell>Customer</cre8-table-header-cell>\n      <cre8-table-header-cell>Due</cre8-table-header-cell>\n      <cre8-table-header-cell>Amount</cre8-table-header-cell>\n    </cre8-table-row>\n  </cre8-table-header>\n  <cre8-table-body>\n    <cre8-table-row>\n      <cre8-table-cell>INV-1042</cre8-table-cell>\n      <cre8-table-cell>Northwind Traders</cre8-table-cell>\n      <cre8-table-cell>Apr 12</cre8-table-cell>\n      <cre8-table-cell>$1,250.00</cre8-table-cell>\n    </cre8-table-row>\n    <cre8-table-row>\n      <cre8-table-cell>INV-1043</cre8-table-cell>\n      <cre8-table-cell>Contoso Ltd</cre8-table-cell>\n      <cre8-table-cell>Apr 18</cre8-table-cell>\n      <cre8-table-cell>$860.00</cre8-table-cell>\n    </cre8-table-row>\n  </cre8-table-body>\n</cre8-table>"
+    },
+    {
+      "description": "Data-driven table: columns and rows as JSON attributes; the table builds its own header, rows and cells",
+      "html": "<cre8-table caption=\"Team members\"\n  columns='[{\"label\":\"Name\",\"key\":\"name\"},{\"label\":\"Role\",\"key\":\"role\"},{\"label\":\"Location\",\"key\":\"location\"}]'\n  rows='[{\"name\":\"Ana Torres\",\"role\":\"Designer\",\"location\":\"Lisbon\"},{\"name\":\"Sam Lee\",\"role\":\"Engineer\",\"location\":\"Toronto\"}]'>\n</cre8-table>"
+    }
+  ],
+  "cre8-table-header": [
+    {
+      "description": "Table header holding the column header row",
+      "html": "<cre8-table>\n  <cre8-table-header>\n    <cre8-table-row>\n      <cre8-table-header-cell>Plan</cre8-table-header-cell>\n      <cre8-table-header-cell>Monthly price</cre8-table-header-cell>\n    </cre8-table-row>\n  </cre8-table-header>\n  <cre8-table-body>\n    <cre8-table-row>\n      <cre8-table-cell>Starter</cre8-table-cell>\n      <cre8-table-cell>$9</cre8-table-cell>\n    </cre8-table-row>\n  </cre8-table-body>\n</cre8-table>"
+    }
+  ],
+  "cre8-table-header-cell": [
+    {
+      "description": "Header cells with fixed column widths",
+      "html": "<cre8-table>\n  <cre8-table-header>\n    <cre8-table-row>\n      <cre8-table-header-cell width=\"60%\">Product</cre8-table-header-cell>\n      <cre8-table-header-cell width=\"20%\">Qty</cre8-table-header-cell>\n      <cre8-table-header-cell width=\"20%\">Price</cre8-table-header-cell>\n    </cre8-table-row>\n  </cre8-table-header>\n  <cre8-table-body>\n    <cre8-table-row>\n      <cre8-table-cell>Wireless keyboard</cre8-table-cell>\n      <cre8-table-cell>1</cre8-table-cell>\n      <cre8-table-cell>$79.00</cre8-table-cell>\n    </cre8-table-row>\n  </cre8-table-body>\n</cre8-table>"
+    }
+  ],
+  "cre8-table-body": [
+    {
+      "description": "Table body holding the data rows",
+      "html": "<cre8-table>\n  <cre8-table-header>\n    <cre8-table-row>\n      <cre8-table-header-cell>City</cre8-table-header-cell>\n      <cre8-table-header-cell>Orders</cre8-table-header-cell>\n    </cre8-table-row>\n  </cre8-table-header>\n  <cre8-table-body>\n    <cre8-table-row>\n      <cre8-table-cell>Chicago</cre8-table-cell>\n      <cre8-table-cell>1,204</cre8-table-cell>\n    </cre8-table-row>\n    <cre8-table-row>\n      <cre8-table-cell>Denver</cre8-table-cell>\n      <cre8-table-cell>687</cre8-table-cell>\n    </cre8-table-row>\n  </cre8-table-body>\n</cre8-table>"
+    }
+  ],
+  "cre8-table-row": [
+    {
+      "description": "Rows of header cells and data cells; a row holds cells, never text directly",
+      "html": "<cre8-table>\n  <cre8-table-header>\n    <cre8-table-row>\n      <cre8-table-header-cell>Order</cre8-table-header-cell>\n      <cre8-table-header-cell>Status</cre8-table-header-cell>\n    </cre8-table-row>\n  </cre8-table-header>\n  <cre8-table-body>\n    <cre8-table-row>\n      <cre8-table-cell>#10432</cre8-table-cell>\n      <cre8-table-cell><cre8-badge status=\"success\" text=\"Shipped\"></cre8-badge></cre8-table-cell>\n    </cre8-table-row>\n    <cre8-table-row variant=\"bare\">\n      <cre8-table-cell>#10433</cre8-table-cell>\n      <cre8-table-cell><cre8-badge status=\"warning\" text=\"Pending\"></cre8-badge></cre8-table-cell>\n    </cre8-table-row>\n  </cre8-table-body>\n</cre8-table>"
+    }
+  ],
+  "cre8-table-cell": [
+    {
+      "description": "Responsive table: each cell repeats its column header via dataHeader so it stacks on small screens",
+      "html": "<cre8-table behavior=\"responsive\">\n  <cre8-table-header>\n    <cre8-table-row>\n      <cre8-table-header-cell>Product</cre8-table-header-cell>\n      <cre8-table-header-cell>Price</cre8-table-header-cell>\n    </cre8-table-row>\n  </cre8-table-header>\n  <cre8-table-body>\n    <cre8-table-row>\n      <cre8-table-cell dataHeader=\"Product\">Noise-cancelling headphones</cre8-table-cell>\n      <cre8-table-cell dataHeader=\"Price\">$249.00</cre8-table-cell>\n    </cre8-table-row>\n  </cre8-table-body>\n</cre8-table>"
+    },
+    {
+      "description": "Cell spanning columns for a totals row",
+      "html": "<cre8-table>\n  <cre8-table-body>\n    <cre8-table-row>\n      <cre8-table-cell>Desk lamp</cre8-table-cell>\n      <cre8-table-cell>2</cre8-table-cell>\n      <cre8-table-cell>$58.00</cre8-table-cell>\n    </cre8-table-row>\n    <cre8-table-row>\n      <cre8-table-cell colspan=\"2\">Total</cre8-table-cell>\n      <cre8-table-cell>$58.00</cre8-table-cell>\n    </cre8-table-row>\n  </cre8-table-body>\n</cre8-table>"
+    }
+  ],
+  "cre8-table-object": [
+    {
+      "description": "Table object: heading and actions in the header slot, the table in the default slot, summary in the footer slot",
+      "html": "<cre8-table-object>\n  <cre8-heading slot=\"header\" type=\"title-large\" tagVariant=\"h2\">Recent orders</cre8-heading>\n  <cre8-table>\n    <cre8-table-header>\n      <cre8-table-row>\n        <cre8-table-header-cell>Order</cre8-table-header-cell>\n        <cre8-table-header-cell>Customer</cre8-table-header-cell>\n        <cre8-table-header-cell>Total</cre8-table-header-cell>\n      </cre8-table-row>\n    </cre8-table-header>\n    <cre8-table-body>\n      <cre8-table-row>\n        <cre8-table-cell>#10432</cre8-table-cell>\n        <cre8-table-cell>Priya Patel</cre8-table-cell>\n        <cre8-table-cell>$184.20</cre8-table-cell>\n      </cre8-table-row>\n      <cre8-table-row>\n        <cre8-table-cell>#10431</cre8-table-cell>\n        <cre8-table-cell>Marcus Chen</cre8-table-cell>\n        <cre8-table-cell>$92.75</cre8-table-cell>\n      </cre8-table-row>\n    </cre8-table-body>\n  </cre8-table>\n  <cre8-text-link slot=\"footer\" href=\"/orders\">View all orders</cre8-text-link>\n</cre8-table-object>"
+    }
+  ],
+  "cre8-tag-list": [
+    {
+      "description": "Multi-select filter: checkbox tags (neutral variant, round shape) inside a labelled tag list",
+      "html": "<cre8-tag-list label=\"Cuisine\">\n  <cre8-tag type=\"checkbox\" variant=\"neutral\" shape=\"round\" text=\"Thai\" name=\"cuisine\" value=\"thai\"></cre8-tag>\n  <cre8-tag type=\"checkbox\" variant=\"neutral\" shape=\"round\" text=\"Italian\" name=\"cuisine\" value=\"italian\"></cre8-tag>\n  <cre8-tag type=\"checkbox\" variant=\"neutral\" shape=\"round\" text=\"Mexican\" name=\"cuisine\" value=\"mexican\"></cre8-tag>\n</cre8-tag-list>"
+    },
+    {
+      "description": "Single choice: radio tags, only one can be selected",
+      "html": "<cre8-tag-list label=\"Delivery window\">\n  <cre8-tag type=\"radio\" variant=\"neutral\" shape=\"round\" text=\"Morning\" name=\"delivery\" value=\"am\"></cre8-tag>\n  <cre8-tag type=\"radio\" variant=\"neutral\" shape=\"round\" text=\"Afternoon\" name=\"delivery\" value=\"pm\"></cre8-tag>\n  <cre8-tag type=\"radio\" variant=\"neutral\" shape=\"round\" text=\"Evening\" name=\"delivery\" value=\"eve\"></cre8-tag>\n</cre8-tag-list>"
+    }
+  ],
+  "cre8-accordion": [
+    {
+      "description": "FAQ accordion; the first item starts open",
+      "html": "<cre8-accordion>\n  <cre8-accordion-item heading=\"What is your return policy?\" isActive>\n    <cre8-text-passage><p>Return any unused item within 30 days for a full refund. Start a return from your order history.</p></cre8-text-passage>\n  </cre8-accordion-item>\n  <cre8-accordion-item heading=\"How long does shipping take?\">\n    <cre8-text-passage><p>Standard shipping arrives in 3 to 5 business days. Express arrives in 1 to 2.</p></cre8-text-passage>\n  </cre8-accordion-item>\n  <cre8-accordion-item heading=\"Do you ship internationally?\">\n    <cre8-text-passage><p>We ship to 40 countries. Duties are calculated at checkout.</p></cre8-text-passage>\n  </cre8-accordion-item>\n</cre8-accordion>"
+    },
+    {
+      "description": "Rounded border with dividers between items",
+      "html": "<cre8-accordion borderType=\"rounded\" hasDivider>\n  <cre8-accordion-item heading=\"Account settings\">\n    <cre8-text-passage><p>Change your name, email address and password.</p></cre8-text-passage>\n  </cre8-accordion-item>\n  <cre8-accordion-item heading=\"Notifications\">\n    <cre8-text-passage><p>Choose which emails and push notifications you receive.</p></cre8-text-passage>\n  </cre8-accordion-item>\n</cre8-accordion>"
+    }
+  ],
+  "cre8-accordion-item": [
+    {
+      "description": "Accordion items inside cre8-accordion: heading prop, body in the default slot",
+      "html": "<cre8-accordion>\n  <cre8-accordion-item heading=\"Shipping address\" headingTagVariant=\"h2\" isActive>\n    <cre8-text-passage><p>1200 Market Street, Suite 400, San Francisco, CA 94102</p></cre8-text-passage>\n  </cre8-accordion-item>\n  <cre8-accordion-item heading=\"Payment method\" headingTagVariant=\"h2\">\n    <cre8-text-passage><p>Visa ending in 4242, expires 08/27</p></cre8-text-passage>\n  </cre8-accordion-item>\n</cre8-accordion>"
+    },
+    {
+      "description": "Large item with a custom heading slot (used when the heading prop is not set)",
+      "html": "<cre8-accordion>\n  <cre8-accordion-item size=\"lg\">\n    <span slot=\"heading\">Order #10432 <cre8-badge status=\"success\" text=\"Delivered\"></cre8-badge></span>\n    <cre8-text-passage><p>Delivered March 6 to the front desk.</p></cre8-text-passage>\n  </cre8-accordion-item>\n</cre8-accordion>"
+    }
+  ],
+  "cre8-dropdown": [
+    {
+      "description": "Action menu: buttonText labels the toggle, items are cre8-dropdown-item children",
+      "html": "<cre8-dropdown buttonText=\"Actions\">\n  <cre8-dropdown-item>Edit</cre8-dropdown-item>\n  <cre8-dropdown-item>Duplicate</cre8-dropdown-item>\n  <cre8-dropdown-item>Archive</cre8-dropdown-item>\n</cre8-dropdown>"
+    },
+    {
+      "description": "Long menu that scrolls past maxHeight",
+      "html": "<cre8-dropdown buttonText=\"Time zone\" maxHeight=\"160px\">\n  <cre8-dropdown-item>Pacific (UTC-8)</cre8-dropdown-item>\n  <cre8-dropdown-item>Mountain (UTC-7)</cre8-dropdown-item>\n  <cre8-dropdown-item>Central (UTC-6)</cre8-dropdown-item>\n  <cre8-dropdown-item>Eastern (UTC-5)</cre8-dropdown-item>\n  <cre8-dropdown-item>Atlantic (UTC-4)</cre8-dropdown-item>\n  <cre8-dropdown-item>Greenwich (UTC+0)</cre8-dropdown-item>\n</cre8-dropdown>"
+    }
+  ],
+  "cre8-dropdown-item": [
+    {
+      "description": "Dropdown items with accessible labels, handled via the bubbling dropdown-item-select event",
+      "html": "<cre8-dropdown id=\"sort-menu\" buttonText=\"Sort by\">\n  <cre8-dropdown-item ariaLabel=\"Sort by newest first\">Newest</cre8-dropdown-item>\n  <cre8-dropdown-item ariaLabel=\"Sort by price, low to high\">Price: low to high</cre8-dropdown-item>\n  <cre8-dropdown-item ariaLabel=\"Sort by price, high to low\">Price: high to low</cre8-dropdown-item>\n</cre8-dropdown>\n<script>\n  document.getElementById('sort-menu').addEventListener('dropdown-item-select', (e) => {\n    console.log('Sort:', e.target.textContent.trim());\n  });\n</script>"
+    }
+  ],
+  "cre8-modal": [
+    {
+      "description": "Dialog opened by a button: set isActive to show it; header, body and footer slots; the close button fires modal-close",
+      "html": "<cre8-button id=\"open-delete\" variant=\"secondary\" text=\"Delete project\"></cre8-button>\n<cre8-modal id=\"delete-modal\" ariaLabel=\"Confirm project deletion\">\n  <cre8-heading slot=\"header\" type=\"title-large\" tagVariant=\"h2\">Delete this project?</cre8-heading>\n  <cre8-text-passage><p>This permanently removes the project and its 12 files. This cannot be undone.</p></cre8-text-passage>\n  <cre8-button-group slot=\"footer\" orientation=\"responsive-full-width\">\n    <cre8-danger-button variant=\"primary\" text=\"Delete project\"></cre8-danger-button>\n    <cre8-button id=\"cancel-delete\" variant=\"tertiary\" text=\"Cancel\"></cre8-button>\n  </cre8-button-group>\n</cre8-modal>\n<script>\n  const modal = document.getElementById('delete-modal');\n  document.getElementById('open-delete').addEventListener('click', () => { modal.isActive = true; });\n  document.getElementById('cancel-delete').addEventListener('click', () => { modal.isActive = false; });\n</script>"
+    },
+    {
+      "description": "Utility (status) modal: status sets the icon and utilityModalTitle the heading; shown open with isActive",
+      "html": "<cre8-modal status=\"warning\" utilityModalTitle=\"Your session is about to expire\" ariaLabel=\"Session timeout warning\" isActive>\n  <cre8-text-passage><p>You will be signed out in 2 minutes. Save your work to keep it.</p></cre8-text-passage>\n  <cre8-button-group slot=\"footer\">\n    <cre8-button variant=\"primary\" text=\"Stay signed in\"></cre8-button>\n  </cre8-button-group>\n</cre8-modal>"
+    }
+  ],
+  "cre8-popover": [
+    {
+      "description": "Popover toggled by a slotted trigger button, with heading, body text and a footer action",
+      "html": "<cre8-popover heading=\"Why we ask for your phone\" position=\"right\">\n  <cre8-button slot=\"trigger\" variant=\"tertiary\" text=\"Why?\"></cre8-button>\n  We only use your number to send delivery updates. You can turn off texts at any time.\n  <cre8-text-link slot=\"footer\" href=\"/privacy\">Read our privacy policy</cre8-text-link>\n</cre8-popover>"
+    }
+  ],
+  "cre8-tooltip": [
+    {
+      "description": "Hint on an info icon: the icon goes in the trigger slot, the tooltip text in the default slot",
+      "html": "<cre8-tooltip position=\"top\">\n  <cre8-icon slot=\"trigger\" name=\"info\"></cre8-icon>\n  Annual percentage yield, including compound interest.\n</cre8-tooltip>"
+    },
+    {
+      "description": "Knockout (light) tooltip with a text trigger",
+      "html": "<cre8-tooltip position=\"right\" knockout>\n  <cre8-text-link slot=\"trigger\" href=\"#\">What is CVV?</cre8-text-link>\n  The 3-digit code on the back of your card.\n</cre8-tooltip>"
+    }
+  ],
+  "cre8-submenu": [
+    {
+      "description": "Submenu of navigation links (items with href render as links)",
+      "html": "<cre8-submenu>\n  <cre8-submenu-item href=\"/account/profile\">Profile</cre8-submenu-item>\n  <cre8-submenu-item href=\"/account/security\">Security</cre8-submenu-item>\n  <cre8-submenu-item href=\"/account/billing\">Billing</cre8-submenu-item>\n</cre8-submenu>"
+    }
+  ],
+  "cre8-submenu-item": [
+    {
+      "description": "Submenu items: with href they render a link, without href a button",
+      "html": "<cre8-submenu>\n  <cre8-submenu-item href=\"/reports/sales\">Sales report</cre8-submenu-item>\n  <cre8-submenu-item href=\"/reports/inventory\">Inventory report</cre8-submenu-item>\n  <cre8-submenu-item>Export as CSV</cre8-submenu-item>\n</cre8-submenu>"
+    }
+  ],
+  "cre8-loading-spinner": [
+    {
+      "description": "Indeterminate spinner with a visible label (label is required for accessibility)",
+      "html": "<cre8-loading-spinner label=\"Loading your orders\"></cre8-loading-spinner>"
+    },
+    {
+      "description": "Small determinate spinner showing upload progress (0-100)",
+      "html": "<cre8-loading-spinner size=\"small\" determinate progress=\"65\" label=\"Uploading 65%\"></cre8-loading-spinner>"
+    }
+  ],
+  "cre8-percent-bar": [
+    {
+      "description": "Step 3 of 5 in a multistep flow; shows the percentage and, past step 1, a back button that fires percent-bar-left-action-click",
+      "html": "<cre8-percent-bar value=\"3\" max=\"5\"></cre8-percent-bar>"
+    }
+  ],
+  "cre8-progress-meter": [
+    {
+      "description": "Labelled progress meter, value out of max (max defaults to 100)",
+      "html": "<cre8-progress-meter label=\"Profile 70% complete\" value=\"70\" max=\"100\"></cre8-progress-meter>"
+    },
+    {
+      "description": "Storage meter in a warning state",
+      "html": "<cre8-progress-meter label=\"Storage: 9.2 GB of 10 GB used\" value=\"9.2\" max=\"10\" status=\"warning\"></cre8-progress-meter>"
+    }
+  ],
+  "cre8-progress-steps": [
+    {
+      "description": "Checkout steps; each item takes its label from the name attribute (it renders no children). Pass raw SVG markup in an item's svg attribute to show a step icon",
+      "html": "<cre8-progress-steps>\n  <cre8-progress-steps-item name=\"Cart\" message=\"3 items\" state=\"complete\"></cre8-progress-steps-item>\n  <cre8-progress-steps-item name=\"Shipping\" message=\"Choose a delivery option\" state=\"current\"></cre8-progress-steps-item>\n  <cre8-progress-steps-item name=\"Payment\" state=\"incomplete\"></cre8-progress-steps-item>\n</cre8-progress-steps>"
+    }
+  ],
+  "cre8-progress-steps-item": [
+    {
+      "description": "Step items inside cre8-progress-steps, including an error state",
+      "html": "<cre8-progress-steps>\n  <cre8-progress-steps-item name=\"Account\" message=\"Verified\" state=\"complete\"></cre8-progress-steps-item>\n  <cre8-progress-steps-item name=\"Identity\" message=\"Document could not be read\" state=\"error\"></cre8-progress-steps-item>\n  <cre8-progress-steps-item name=\"Review\" state=\"incomplete\"></cre8-progress-steps-item>\n</cre8-progress-steps>"
+    }
+  ],
+  "cre8-checkbox-field": [
+    {
+      "description": "Checkbox group in a form: legend from label; each item needs a name to submit",
+      "html": "<form>\n  <cre8-checkbox-field label=\"Email me about\" fieldNote=\"You can change this later in settings.\">\n    <cre8-checkbox-field-item label=\"Order updates\" name=\"notify\" value=\"orders\" checked></cre8-checkbox-field-item>\n    <cre8-checkbox-field-item label=\"Product news\" name=\"notify\" value=\"news\"></cre8-checkbox-field-item>\n    <cre8-checkbox-field-item label=\"Special offers\" name=\"notify\" value=\"offers\"></cre8-checkbox-field-item>\n  </cre8-checkbox-field>\n  <cre8-button type=\"submit\" variant=\"primary\" text=\"Save preferences\"></cre8-button>\n</form>"
+    }
+  ],
+  "cre8-checkbox-field-item": [
+    {
+      "description": "Single required consent checkbox with an error note",
+      "html": "<cre8-checkbox-field label=\"Terms\">\n  <cre8-checkbox-field-item label=\"I agree to the terms of service\" name=\"terms\" value=\"accepted\" required isError errorNote=\"You must accept the terms to continue.\"></cre8-checkbox-field-item>\n</cre8-checkbox-field>"
+    },
+    {
+      "description": "Checkbox items with a disabled option and a slotted field note",
+      "html": "<cre8-checkbox-field label=\"Add-ons\">\n  <cre8-checkbox-field-item label=\"Gift wrap (+$5)\" name=\"addons\" value=\"gift-wrap\"></cre8-checkbox-field-item>\n  <cre8-checkbox-field-item label=\"Extended warranty\" name=\"addons\" value=\"warranty\" disabled>\n    <cre8-field-note slot=\"fieldNote\">Not available for refurbished items.</cre8-field-note>\n  </cre8-checkbox-field-item>\n</cre8-checkbox-field>"
+    }
+  ],
+  "cre8-date-picker": [
+    {
+      "description": "Date picker in a form with min/max (YYYY-MM-DD) and a field note; submits under its name",
+      "html": "<form>\n  <cre8-date-picker label=\"Appointment date\" name=\"appointment\" min=\"2027-01-04\" max=\"2027-03-31\" fieldNote=\"Choose a weekday between January 4 and March 31, 2027.\" required></cre8-date-picker>\n  <cre8-button type=\"submit\" variant=\"primary\" text=\"Book\"></cre8-button>\n</form>"
+    },
+    {
+      "description": "Date picker with quick shortcuts in its calendar, prefilled value",
+      "html": "<cre8-date-picker label=\"Report start date\" name=\"start\" value=\"2027-01-01\" hasShortcuts></cre8-date-picker>"
+    }
+  ],
+  "cre8-field": [
+    {
+      "description": "Email field with autocomplete and help text, inside a real form",
+      "html": "<form>\n  <cre8-field label=\"Email\" name=\"email\" type=\"email\" autocomplete=\"email\" placeholder=\"name@example.com\" fieldNote=\"We'll send your receipt here.\" required></cre8-field>\n  <cre8-button type=\"submit\" variant=\"primary\" text=\"Continue\"></cre8-button>\n</form>"
+    },
+    {
+      "description": "Field in an error state: isError plus errorNote",
+      "html": "<cre8-field label=\"ZIP code\" name=\"zip\" type=\"text\" maxlength=\"5\" pattern=\"[0-9]{5}\" value=\"9410\" isError errorNote=\"Enter a 5-digit ZIP code.\"></cre8-field>"
+    }
+  ],
+  "cre8-field-note": [
+    {
+      "description": "Field note slotted under a field (it is never used on its own)",
+      "html": "<cre8-field label=\"Username\" name=\"username\">\n  <cre8-field-note slot=\"fieldNote\">3 to 20 characters: letters, numbers and underscores.</cre8-field-note>\n</cre8-field>"
+    },
+    {
+      "description": "Success field note with an icon",
+      "html": "<cre8-field label=\"Promo code\" name=\"promo\" value=\"SPRING25\">\n  <cre8-field-note slot=\"fieldNote\" isSuccess iconName=\"success\">Code applied: 25% off.</cre8-field-note>\n</cre8-field>"
+    }
+  ],
+  "cre8-form": [
+    {
+      "description": "cre8-form wraps its own <form>: required fields are validated on submit, and form-submit carries the FormData",
+      "html": "<cre8-form id=\"contact-form\">\n  <cre8-field label=\"Full name\" name=\"name\" autocomplete=\"name\" required></cre8-field>\n  <cre8-field label=\"Email\" name=\"email\" type=\"email\" autocomplete=\"email\" required></cre8-field>\n  <cre8-button-group>\n    <cre8-button type=\"submit\" variant=\"primary\" text=\"Send\"></cre8-button>\n    <cre8-button type=\"reset\" variant=\"tertiary\" text=\"Clear\"></cre8-button>\n  </cre8-button-group>\n</cre8-form>\n<script>\n  document.getElementById('contact-form').addEventListener('form-submit', (e) => {\n    console.log(Object.fromEntries(e.detail.data));\n  });\n</script>"
+    },
+    {
+      "description": "Disabled form while a submission is in flight",
+      "html": "<cre8-form disabled>\n  <cre8-field label=\"Company\" name=\"company\"></cre8-field>\n  <cre8-button type=\"submit\" variant=\"primary\" text=\"Saving...\"></cre8-button>\n</cre8-form>"
+    }
+  ],
+  "cre8-multi-select": [
+    {
+      "description": "Multi-select with options as a JSON items attribute; listen for multi-select-change (event.detail.selectedItems). It is not form-associated, so copy the selection into your form yourself",
+      "html": "<cre8-multi-select id=\"topics\" label=\"Topics you follow\" items='[\"Design\",\"Engineering\",\"Product\",\"Research\",\"Marketing\"]' preselectedItems='[\"Design\"]'></cre8-multi-select>\n<script>\n  document.getElementById('topics').addEventListener('multi-select-change', (e) => {\n    console.log(e.detail.selectedItems);\n  });\n</script>"
+    }
+  ]
+}

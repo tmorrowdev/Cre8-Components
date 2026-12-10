@@ -7,7 +7,7 @@ export interface Cre8TableHeaderProps {
 }
 
 /**
- * Cre8TableHeader component
+ * The header row group (`<thead>`) of a `cre8-table`. Place it first inside `cre8-table` and put a
  */
 export const Cre8TableHeader = createComponent({
   react: React,

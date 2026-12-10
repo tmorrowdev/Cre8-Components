@@ -13,7 +13,7 @@ export interface Cre8ButtonGroupProps {
 }
 
 /**
- * Cre8ButtonGroup component
+ * Lays out a set of related actions side by side with consistent spacing. Use it whenever two or
  */
 export const Cre8ButtonGroup = createComponent({
   react: React,

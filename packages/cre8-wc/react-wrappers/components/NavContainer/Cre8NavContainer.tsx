@@ -7,7 +7,7 @@ export interface Cre8NavContainerProps {
 }
 
 /**
- * Cre8NavContainer component
+ * Holds the header navigation that collapses into the small-screen menu: below the large
  */
 export const Cre8NavContainer = createComponent({
   react: React,

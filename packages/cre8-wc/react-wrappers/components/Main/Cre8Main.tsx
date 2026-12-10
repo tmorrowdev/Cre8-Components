@@ -9,7 +9,7 @@ export interface Cre8MainProps {
 }
 
 /**
- * Cre8Main component
+ * The page's main content region, rendered as a `<main>` landmark; use one per page, between
  */
 export const Cre8Main = createComponent({
   react: React,

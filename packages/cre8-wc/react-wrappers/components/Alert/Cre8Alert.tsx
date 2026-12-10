@@ -7,7 +7,7 @@ export interface Cre8AlertProps {
   status?: any;
   /** The alert variant. */
   variant?: any;
-  /** The alert emphasis. `strong` uses a filled background; pair contained buttons/links with their `inverted` prop. */
+  /** The alert emphasis. `strong` uses a filled background; pair contained buttons with `inverse` and links with `inverted` (not on the warning status, whose fill takes dark text). */
   emphasis?: any;
   /** Overrides the default status icon. Accepts a cre8 icon name. */
   iconAlert?: string;

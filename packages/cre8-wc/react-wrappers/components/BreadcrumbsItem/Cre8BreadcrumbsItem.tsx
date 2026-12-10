@@ -7,7 +7,7 @@ export interface Cre8BreadcrumbsItemProps {
 }
 
 /**
- * Cre8BreadcrumbsItem component
+ * One step in a `cre8-breadcrumbs` trail; it takes the `listitem` role and draws the separator
  */
 export const Cre8BreadcrumbsItem = createComponent({
   react: React,

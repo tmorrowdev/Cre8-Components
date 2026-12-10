@@ -13,7 +13,7 @@ export interface Cre8TabPanelProps {
 }
 
 /**
- * Cre8TabPanel component
+ * The content panel for one tab in a `cre8-tabs` set; place it in the tabs' `panel` slot, in the
  */
 export const Cre8TabPanel = createComponent({
   react: React,

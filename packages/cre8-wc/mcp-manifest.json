@@ -418,8 +418,8 @@
       "cssProperties": {},
       "examples": [
         {
-          "description": "Split button: main action plus a caret that reveals a dropdown of related actions. Listen for split-button-text-click (main) and dropdown-item-select (menu)",
-          "html": "<cre8-split-button buttonText=\"Save\">\n  <cre8-dropdown>\n    <cre8-dropdown-item>Save as draft</cre8-dropdown-item>\n    <cre8-dropdown-item>Save and publish</cre8-dropdown-item>\n    <cre8-dropdown-item>Save as template</cre8-dropdown-item>\n  </cre8-dropdown>\n</cre8-split-button>"
+          "description": "Split button: main action plus a caret that reveals the slotted cre8-dropdown (give it buttonText so its toggle has a label). Listen for split-button-text-click (main) and dropdown-item-select (menu)",
+          "html": "<cre8-split-button buttonText=\"Save\">\n  <cre8-dropdown buttonText=\"More save options\">\n    <cre8-dropdown-item>Save as draft</cre8-dropdown-item>\n    <cre8-dropdown-item>Save and publish</cre8-dropdown-item>\n    <cre8-dropdown-item>Save as template</cre8-dropdown-item>\n  </cre8-dropdown>\n</cre8-split-button>"
         }
       ]
     },
@@ -4372,7 +4372,7 @@
           "html": "<cre8-tabs activeIndex=\"0\">\n  <cre8-tab>Directory</cre8-tab>\n  <cre8-tab>Time off</cre8-tab>\n  <cre8-tab>Onboarding</cre8-tab>\n  <cre8-tab-panel slot=\"panel\"><cre8-text-passage><p>142 people across 9 teams.</p></cre8-text-passage></cre8-tab-panel>\n  <cre8-tab-panel slot=\"panel\"><cre8-text-passage><p>3 requests awaiting approval.</p></cre8-text-passage></cre8-tab-panel>\n  <cre8-tab-panel slot=\"panel\"><cre8-text-passage><p>2 new hires start Monday.</p></cre8-text-passage></cre8-tab-panel>\n</cre8-tabs>"
         },
         {
-          "description": "Data-driven full-width tabs via a JSON items attribute (or the `items` JS property); content is plain text",
+          "description": "Data-driven tabs with a full-width rule, via a JSON items attribute (or the `items` JS property); content is plain text",
           "html": "<cre8-tabs fullWidth items='[{\"label\":\"Monthly\",\"content\":\"Billed every month. Cancel any time.\"},{\"label\":\"Annual\",\"content\":\"Billed once a year. Two months free.\"}]'></cre8-tabs>"
         }
       ]
@@ -4517,7 +4517,24 @@
       "description": "HTML headings are titles or subtitles that you want to display on a webpage. The H1 is the most important and H6\nis the least important in the content hierarchy.\n\n# How to Use\n1. The cre8-heading tag wraps around one of the six native HTML \"h\" tags, depending on your chosen variation.\n2. There are two main use cases for using this component:\n  text passage headings and Components with a title (i.e. modal, card or alert)\n3. There will be instances when the design requires the heading text to have the brand color applied\n  in which case you should set the [brandColor](?path=/story/cre8-components-heading--brand-color)\n  attribute to true on the cre8-heading tag.\n4. For dark backgrounds, add the [inverted](?path=/story/cre8-components-heading--inverted)\n  attribute to the tag for white text.",
       "attributes": {
         "type": {
-          "type": "\"display-default\" | \"display-small\" | \"headline-large\" | \"headline-default\" | \"headline-small\" | \"title-xlarge\" | \"title-large\" | \"title-default\" | \"title-small\" | \"label-large\" | ... 5 more ...",
+          "type": "string",
+          "values": [
+            "display-default",
+            "display-small",
+            "headline-large",
+            "headline-default",
+            "headline-small",
+            "title-xlarge",
+            "title-large",
+            "title-default",
+            "title-small",
+            "label-large",
+            "label-default",
+            "label-small",
+            "meta-large",
+            "meta-default",
+            "meta-small"
+          ],
           "description": "Heading type\n<cre8-text-passage size=\"small\">\n<ul>\n<li>**display-default** renders a heading with the heading display-default preset treatment</li>\n<li>**display-small** renders a heading with the heading display-small preset treatment</li>\n<li>**headline-large** renders a heading with the heading headline-large preset treatment</li>\n<li>**headline-default** renders a heading with the heading headline-default preset treatment</li>\n<li>**headline-small** renders a heading with the heading headline-small preset treatment</li>\n<li>**title-xlarge** renders a heading with the heading title-xlarge preset treatment</li>\n<li>**title-large** renders a heading with the heading title-large preset treatment</li>\n<li>**title-default** renders a heading with the heading title-default preset treatment</li>\n<li>**title-small** renders a heading with the heading title-small preset treatment</li>\n<li>**label-large** renders a heading with the label-large preset treatment</li>\n<li>**label-default** renders a heading with the label-default preset treatment</li>\n<li>**label-small** renders a heading with the label-small preset treatment</li>\n<li>**meta-large** renders a heading with the meta-large preset treatment</li>\n<li>**meta-default** renders a heading with the meta-default preset treatment</li>\n<li>**meta-small** renders a heading with the meta-small preset treatment</li>\n</ul>\n</cre8-text-passage>"
         },
         "inverted": {

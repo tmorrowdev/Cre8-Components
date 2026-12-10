@@ -46,19 +46,19 @@ know the tag.
 
 | Tag | React | A2UI | What it is for |
 |---|---|---|---|
-| `<cre8-band>` | `Cre8Band` | yes | Band component. |
+| `<cre8-band>` | `Cre8Band` | yes | A horizontal section with a subtle background and vertical padding that groups a run of page content. |
 | `<cre8-card>` | `Cre8Card` | yes | A general container sectioned by slots: `header`, `footer`, and the default slot for body content. (Its JSDoc names a `body` slot; there is none — see 02-composition-patterns.) |
 | `<cre8-container>` | `Cre8Container` | yes | `cre8-container` establishes a CSS containment context so anything slotted inside it - a `cre8-container-grid`, a `cre8-card`, plain markup - can be styled with `@container` queries against *this e... |
 | `<cre8-container-grid>` | `Cre8ContainerGrid` | yes | `cre8-container-grid` is `cre8-grid`'s layout vocabulary - stacked to N-across patterns - keyed to this element's own rendered width via `@container` instead of the viewport via `@media`. |
 | `<cre8-divider>` | `Cre8Divider` | yes | The divider component is a separator between sections of content or groups of items. |
-| `<cre8-grid>` | `Cre8Grid` | yes | Grid component. |
-| `<cre8-grid-item>` | `Cre8GridItem` | yes | Grid Item component. |
-| `<cre8-hero>` | `Cre8Hero` | yes | Hero component. |
-| `<cre8-layout>` | `Cre8Layout` | yes | Layout component. |
-| `<cre8-layout-container>` | `Cre8LayoutContainer` | yes | Layout Container component. |
-| `<cre8-layout-section>` | `Cre8LayoutSection` | yes | Layout Section component. |
-| `<cre8-linelength-container>` | `Cre8LinelengthContainer` | yes | Linelength Container component. |
-| `<cre8-main>` | `Cre8Main` | yes | Main component. |
+| `<cre8-grid>` | `Cre8Grid` | yes | A responsive CSS grid for laying out repeated items, such as cards or features, in columns. |
+| `<cre8-grid-item>` | `Cre8GridItem` | yes | One cell of a `cre8-grid`; it must be a direct child of `cre8-grid`. |
+| `<cre8-hero>` | `Cre8Hero` | yes | A large banner for the top of a page: a background image (`imgSrc`, `imgAlt`) with a heading, text and calls to action laid over it. |
+| `<cre8-layout>` | `Cre8Layout` | yes | A page layout grid that arranges `cre8-layout-section` columns: stacked on small screens, and a main column with a right-hand sidebar on large screens (`variant="left-sidebar"` puts the sidebar on ... |
+| `<cre8-layout-container>` | `Cre8LayoutContainer` | yes | Constrains content to the site's maximum width, centers it and adds side padding. |
+| `<cre8-layout-section>` | `Cre8LayoutSection` | yes | One column of a `cre8-layout`, such as the main column or the sidebar. |
+| `<cre8-linelength-container>` | `Cre8LinelengthContainer` | yes | Limits its content to a comfortable reading line length (the `--cre8-l-linelength-width` token). |
+| `<cre8-main>` | `Cre8Main` | yes | The page's main content region, rendered as a `<main>` landmark; use one per page, between `cre8-header` and `cre8-footer`. |
 | `<cre8-section>` | `Cre8Section` | yes | The section component acts as a block level HTML element that takes a 'headline' property that renders the section's heading which wraps around any HTML template that is found under this heading in... |
 
 ## Typography
@@ -68,7 +68,7 @@ know the tag.
 | Tag | React | A2UI | What it is for |
 |---|---|---|---|
 | `<cre8-heading>` | `Cre8Heading` | yes | HTML headings are titles or subtitles that you want to display on a webpage. |
-| `<cre8-text-link>` | `Cre8TextLink` | yes | Text Link component. |
+| `<cre8-text-link>` | `Cre8TextLink` | yes | An inline text link (an anchor to `href`) for use within or beside running text, such as in a paragraph, list item, breadcrumb or table cell. |
 | `<cre8-text-passage>` | `Cre8TextPassage` | yes | The text-passage component acts a general wrapper element for any text content that needs to be used in your project. |
 
 ## Actions
@@ -78,9 +78,9 @@ know the tag.
 | Tag | React | A2UI | What it is for |
 |---|---|---|---|
 | `<cre8-button>` | `Cre8Button` | yes | The size and state of buttons on the screen serve as visual cues for the user about what they can do and what they should do next. |
-| `<cre8-button-group>` | `Cre8ButtonGroup` | yes | Button Group component. |
+| `<cre8-button-group>` | `Cre8ButtonGroup` | yes | Lays out a set of related actions side by side with consistent spacing. |
 | `<cre8-danger-button>` | `Cre8DangerButton` | yes | The size and state of buttons on the screen serve as visual cues for the user about what they can do and what they should do next. |
-| `<cre8-split-button>` | `Cre8SplitButton` | yes | Split Button component. |
+| `<cre8-split-button>` | `Cre8SplitButton` | yes | A secondary button joined to a caret toggle: the main button (labelled by `buttonText`) runs the default action, and the caret reveals related actions. |
 
 ## Forms
 
@@ -108,16 +108,16 @@ know the tag.
 | Tag | React | A2UI | What it is for |
 |---|---|---|---|
 | `<cre8-chart>` | `Cre8Chart` | yes | A flexible chart component built on Chart.js that supports multiple chart types including line, bar, pie, doughnut, radar, polar area, bubble, and scatter charts. |
-| `<cre8-list>` | `Cre8List` | yes | List component. |
-| `<cre8-list-item>` | `Cre8ListItem` | yes | List Item component. |
+| `<cre8-list>` | `Cre8List` | yes | A styled list (`<ul>`) for groups of related text or inline content. |
+| `<cre8-list-item>` | `Cre8ListItem` | yes | One item in a `cre8-list`; it takes the `listitem` role itself, so it must be a direct child of `cre8-list`. |
 | `<cre8-remove-tag>` | `Cre8RemoveTag` | yes | Clicking a Remove Tag causes it to disappear from the page or field (in the case of Multi-Select). |
-| `<cre8-table>` | `Cre8Table` | yes | Table component. |
-| `<cre8-table-body>` | `Cre8TableBody` | yes | Table Body component. |
-| `<cre8-table-cell>` | `Cre8TableCell` | yes | Table Cell component. |
-| `<cre8-table-header>` | `Cre8TableHeader` | yes | Table Header component. |
-| `<cre8-table-header-cell>` | `Cre8TableHeaderCell` | yes | Table Header Cell component. |
-| `<cre8-table-object>` | `Cre8TableObject` | yes | Table Object component. |
-| `<cre8-table-row>` | `Cre8TableRow` | yes | Table Row component. |
+| `<cre8-table>` | `Cre8Table` | yes | A data table rendered as a native `<table>`, with an optional `caption`, striped or hoverable rows, and a `responsive` behavior that stacks each cell under its column header on small screens. |
+| `<cre8-table-body>` | `Cre8TableBody` | yes | The body row group (`<tbody>`) of a `cre8-table`. |
+| `<cre8-table-cell>` | `Cre8TableCell` | yes | A data cell (`<td>`) in a `cre8-table-row`. |
+| `<cre8-table-header>` | `Cre8TableHeader` | yes | The header row group (`<thead>`) of a `cre8-table`. |
+| `<cre8-table-header-cell>` | `Cre8TableHeaderCell` | yes | A column heading cell (`<th>` with the `columnheader` role) in the header row of a `cre8-table`. |
+| `<cre8-table-object>` | `Cre8TableObject` | yes | A frame around a `cre8-table` that adds a toolbar above it and a footer below it. |
+| `<cre8-table-row>` | `Cre8TableRow` | yes | A row (`<tr>`) in a `cre8-table-header` or `cre8-table-body`. |
 | `<cre8-tag>` | `Cre8Tag` | yes | The tag component allows you to make selections, filter content, or trigger actions. |
 | `<cre8-tag-list>` | `Cre8TagList` | yes | Tag List must have children which are Tag components that are of type `checkbox` or `radio`. |
 
@@ -128,25 +128,25 @@ know the tag.
 | Tag | React | A2UI | What it is for |
 |---|---|---|---|
 | `<cre8-breadcrumbs>` | `Cre8Breadcrumbs` | yes | The breadcrumbs component is a secondary navigation pattern that helps a user understand where the user is located. |
-| `<cre8-breadcrumbs-item>` | `Cre8BreadcrumbsItem` | yes | Breadcrumbs Item component. |
-| `<cre8-footer>` | `Cre8Footer` | yes | Footer component. |
-| `<cre8-global-nav>` | `Cre8GlobalNav` | yes | Global Nav component. |
-| `<cre8-global-nav-item>` | `Cre8GlobalNavItem` | yes | Global Nav Item component. |
-| `<cre8-header>` | `Cre8Header` | yes | Header component. |
+| `<cre8-breadcrumbs-item>` | `Cre8BreadcrumbsItem` | yes | One step in a `cre8-breadcrumbs` trail; it takes the `listitem` role and draws the separator caret after its content. |
+| `<cre8-footer>` | `Cre8Footer` | yes | The page footer, rendered as a `<footer>` with the `contentinfo` role; use one per page, at the bottom. |
+| `<cre8-global-nav>` | `Cre8GlobalNav` | yes | A global navigation bar, rendered as a `<nav>` landmark (labelled by `navAriaLabel`, default "global") around a list of links. |
+| `<cre8-global-nav-item>` | `Cre8GlobalNavItem` | yes | One link in a `cre8-global-nav`. |
+| `<cre8-header>` | `Cre8Header` | yes | The page header (`<header>`); use one per page, at the top. |
 | `<cre8-link>` | `Cre8Link` | yes | Link Component are strictly used in the case where the component will take the user away from the current page to a new url. |
-| `<cre8-link-list>` | `Cre8LinkList` | yes | Link List component. |
-| `<cre8-link-list-item>` | `Cre8LinkListItem` | yes | Link List Item component. |
-| `<cre8-nav-container>` | `Cre8NavContainer` | yes | Nav Container component. |
+| `<cre8-link-list>` | `Cre8LinkList` | yes | A list of navigation links, such as related links, a footer column or a sidebar menu. |
+| `<cre8-link-list-item>` | `Cre8LinkListItem` | yes | One link in a `cre8-link-list`, rendered as a list item containing an anchor to `href`. |
+| `<cre8-nav-container>` | `Cre8NavContainer` | yes | Holds the header navigation that collapses into the small-screen menu: below the large breakpoint it is a full-width panel under the header, and from that breakpoint up it lays its children out in ... |
 | `<cre8-pagination>` | `Cre8Pagination` | yes | The Pagination component is used to split up a large amount of results by showing only a certain amount on each page. |
-| `<cre8-primary-nav>` | `Cre8PrimaryNav` | yes | Primary Nav component. |
-| `<cre8-primary-nav-item>` | `Cre8PrimaryNavItem` | yes | Primary Nav Item component. |
-| `<cre8-tab>` | `Cre8Tab` | yes | Tab component. |
-| `<cre8-tab-panel>` | `Cre8TabPanel` | yes | Tab Panel component. |
+| `<cre8-primary-nav>` | `Cre8PrimaryNav` | yes | The site's main navigation, rendered as a `<nav>` landmark (labelled by `navAriaLabel`, default "main") around a list of links. |
+| `<cre8-primary-nav-item>` | `Cre8PrimaryNavItem` | yes | One entry in a `cre8-primary-nav`. |
+| `<cre8-tab>` | `Cre8Tab` | yes | One tab button in a `cre8-tabs` set; place it in the tabs' default slot, paired by order with a `cre8-tab-panel` in the `panel` slot. |
+| `<cre8-tab-panel>` | `Cre8TabPanel` | yes | The content panel for one tab in a `cre8-tabs` set; place it in the tabs' `panel` slot, in the same order as its `cre8-tab`. |
 | `<cre8-tabs>` | `Cre8Tabs` | yes | Tabs are used to quickly navigate back and forth between views. |
-| `<cre8-tertiary-nav>` | `Cre8TertiaryNav` | yes | Tertiary Nav component. |
-| `<cre8-tertiary-nav-item>` | `Cre8TertiaryNavItem` | yes | Tertiary Nav Item component. |
-| `<cre8-utility-nav>` | `Cre8UtilityNav` | yes | Utility Nav component. |
-| `<cre8-utility-nav-item>` | `Cre8UtilityNavItem` | yes | Utility Nav Item component. |
+| `<cre8-tertiary-nav>` | `Cre8TertiaryNav` | yes | A local navigation list for moving between sibling pages or sections, rendered as a `<nav>` landmark (labelled by `navAriaLabel`, default "tertiary"). |
+| `<cre8-tertiary-nav-item>` | `Cre8TertiaryNavItem` | yes | One link in a `cre8-tertiary-nav`, pointing at `href`. |
+| `<cre8-utility-nav>` | `Cre8UtilityNav` | yes | A compact navigation list for secondary utility links such as sign in or help, rendered as a `<nav>` landmark (labelled by `navAriaLabel`, default "utility"). |
+| `<cre8-utility-nav-item>` | `Cre8UtilityNavItem` | yes | One link or action in a `cre8-utility-nav`: an anchor when `href` is set, otherwise a button. |
 
 ## Disclosure
 
@@ -160,8 +160,8 @@ know the tag.
 | `<cre8-dropdown-item>` | `Cre8DropdownItem` | yes | The Dropdown item component is designed to be used with Dropdown component, each item represents a selectable option or action within the dropdown menu. |
 | `<cre8-modal>` | `Cre8Modal` | yes | Modal component should be used in all modal situations. |
 | `<cre8-popover>` | `Cre8Popover` | yes | The Popover is for progressive disclosure of relevant content often hidden behind a help or info icon. |
-| `<cre8-submenu>` | `Cre8Submenu` | yes | Submenu component. |
-| `<cre8-submenu-item>` | `Cre8SubmenuItem` | yes | Submenu Item component. |
+| `<cre8-submenu>` | `Cre8Submenu` | yes | A vertical list of secondary navigation links or actions, typically shown in a `cre8-primary- nav-item` mega-menu panel or a `cre8-nav-container`. |
+| `<cre8-submenu-item>` | `Cre8SubmenuItem` | yes | One entry in a `cre8-submenu`: rendered as a link when `href` is set, otherwise as a button. |
 | `<cre8-tooltip>` | `Cre8Tooltip` | yes | The purpose of tooltips is to provide a tip or hint about what a tool, icon, link, or other interaction does. |
 
 ## Feedback
@@ -187,7 +187,7 @@ know the tag.
 | Tag | React | A2UI | What it is for |
 |---|---|---|---|
 | `<cre8-icon>` | `Cre8Icon` | yes | <svg> is a web component, which can be used with any frontend framework and use any svg. |
-| `<cre8-logo>` | `Cre8Logo` | yes | Logo component. |
+| `<cre8-logo>` | `Cre8Logo` | yes | The brand logo, rendered as a link to `href` (typically the home page); place it in `cre8-header`, `cre8-footer` or `cre8-nav-container`. |
 
 ## Marketing
 
@@ -195,8 +195,8 @@ know the tag.
 
 | Tag | React | A2UI | What it is for |
 |---|---|---|---|
-| `<cre8-feature>` | `Cre8Feature` | yes | Feature component. |
-| `<cre8-page-header>` | `Cre8PageHeader` | yes | Page Header component. |
+| `<cre8-feature>` | `Cre8Feature` | yes | A marketing block that pairs body content with an optional image: a heading, text and calls to action next to an image set with `imgSrc` and `imgAlt` (the image renders only when `imgAlt` is set). |
+| `<cre8-page-header>` | `Cre8PageHeader` | yes | The title block at the top of a page: renders `heading` as the page's `<h1>`, with a description area below it. |
 
 ## Counts
 

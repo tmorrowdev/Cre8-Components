@@ -9,7 +9,7 @@ export interface Cre8PageHeaderProps {
 }
 
 /**
- * Cre8PageHeader component
+ * The title block at the top of a page: renders `heading` as the page's `<h1>`, with a description
  */
 export const Cre8PageHeader = createComponent({
   react: React,

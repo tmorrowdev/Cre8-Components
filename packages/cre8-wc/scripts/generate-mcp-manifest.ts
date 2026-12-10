@@ -231,10 +231,45 @@ interface McpComponent {
  * Parse a WCA type string into a base type and optional values array.
  * e.g. '"primary" | "secondary" | "tertiary"' → { type: 'string', values: ['primary', 'secondary', 'tertiary'] }
  */
+/**
+ * web-component-analyzer truncates long unions ("a" | "b" | ... 5 more ...).
+ * custom-elements.json (built before this script) keeps the full text, so
+ * look the type up there when WCA cut it short.
+ */
+const CEM_TYPES: Map<string, string> = (() => {
+  const out = new Map<string, string>();
+  const cemPath = join(ROOT, 'custom-elements.json');
+  if (!existsSync(cemPath)) return out;
+  const cem = JSON.parse(readFileSync(cemPath, 'utf-8'));
+  for (const mod of cem.modules || []) {
+    for (const decl of mod.declarations || []) {
+      if (!decl.tagName) continue;
+      for (const m of [...(decl.attributes || []), ...(decl.members || [])]) {
+        const name = m.name || m.fieldName;
+        if (name && m.type?.text) out.set(`${decl.tagName}:${name}`, m.type.text);
+        if (m.fieldName && m.type?.text) out.set(`${decl.tagName}:${m.fieldName}`, m.type.text);
+      }
+    }
+  }
+  return out;
+})();
+
+function fullType(tagName: string, name: string, typeStr?: string): string | undefined {
+  if (!typeStr || !/\.\.\. \d+ more \.\.\./.test(typeStr)) return typeStr;
+  const full = CEM_TYPES.get(`${tagName}:${name}`);
+  if (!full) throw new Error(`${tagName}.${name}: WCA truncated its type and custom-elements.json has no full type`);
+  return full;
+}
+
 function parseType(rawType?: string): { type: string; values?: string[] } {
   if (!rawType) return { type: 'string' };
   // A union written one member per line arrives with newlines and a leading `|`.
-  const typeStr = rawType.replace(/\s+/g, ' ').trim().replace(/^\|\s*/, '');
+  // TypeScript source text may quote literals with single quotes; normalise to double.
+  const typeStr = rawType
+    .replace(/\s+/g, ' ')
+    .trim()
+    .replace(/^\|\s*/, '')
+    .replace(/'([^'"]*)'/g, '"$1"');
 
   // A single string literal ("sm") is an enum of one value, not a type named "sm".
   const single = typeStr.match(/^"([^"]*)"$/);
@@ -336,7 +371,7 @@ function derivedExamples(tag: WcaTag): Array<{ description: string; html: string
   const textAttr = tag.attributes?.find(a => a.name === 'text');
 
   if (variantAttr) {
-    const { values } = parseType(variantAttr.type);
+    const { values } = parseType(fullType(tag.name, variantAttr.name, variantAttr.type));
     if (values && values.length > 0) {
       const primaryVariant = values[0];
       let attrs = `variant="${primaryVariant}"`;
@@ -375,7 +410,7 @@ function transformTag(tag: WcaTag): McpComponent {
 
 
   for (const attr of tag.attributes || []) {
-    const { type, values } = parseType(attr.type);
+    const { type, values } = parseType(fullType(tag.name, attr.name, attr.type));
     const defaultValue = parseDefault(attr.default, type);
     const isCamelCase = /[A-Z]/.test(attr.name);
 
@@ -403,7 +438,7 @@ function transformTag(tag: WcaTag): McpComponent {
   for (const prop of tag.properties || []) {
     if (prop.attribute) continue; // Already handled above
     if (SKIP_PROPERTIES.has(prop.name)) continue;
-    const { type } = parseType(prop.type);
+    const { type } = parseType(fullType(tag.name, prop.name, prop.type));
     const entry: { type: string; description?: string } = { type };
     if (prop.description) entry.description = prop.description;
     properties[prop.name] = entry;
