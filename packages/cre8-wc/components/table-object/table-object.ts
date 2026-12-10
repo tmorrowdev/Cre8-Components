@@ -3,11 +3,15 @@ import { Cre8Element } from '../cre8-element';
 import styles from './table-object.styles.js';
 
 /**
+ * A frame around a `cre8-table` that adds a toolbar above it and a footer below it. Put the
+ * `cre8-table` in the default slot, controls such as a heading, filters or buttons in the `header`
+ * slot, and `cre8-pagination` or related links in the `footer` slot; the header and footer regions
+ * render only when their slots have content.
+ *
  * @slot - The component content
  * @slot header - Content rendered in the table object header
  * @slot footer - Content rendered in the table object footer
  */
-
 export class Cre8TableObject extends Cre8Element {
     static styles = [styles];
 

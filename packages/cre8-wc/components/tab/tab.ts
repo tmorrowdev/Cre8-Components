@@ -4,11 +4,14 @@ import { Cre8Element } from '../cre8-element';
 import styles from './tab.styles.js';
 
 /**
+ * One tab button in a `cre8-tabs` set; place it in the tabs' default slot, paired by order with a
+ * `cre8-tab-panel` in the `panel` slot. Put the tab label, optionally with an icon, badge or tag,
+ * in it as children; `cre8-tabs` sets `isActive`, `index` and `ariaLabelledBy` for you.
+ *
  * @slot - The component content
  *
  * @fires tab-select - Fires when the tab is clicked. `event.detail.index` is the tab's index.
  */
-
 export class Cre8Tab extends Cre8Element {
     static styles = [styles];
 

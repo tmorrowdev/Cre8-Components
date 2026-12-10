@@ -5,6 +5,11 @@ import { Cre8Element } from '../cre8-element';
 import styles from './text-link.styles.js';
 
 /**
+ * An inline text link (an anchor to `href`) for use within or beside running text, such as in a
+ * paragraph, list item, breadcrumb or table cell. Put the link text in the default slot and an
+ * optional icon or badge in `linkAfter`. Use `cre8-link` for a standalone or call-to-action link,
+ * and `cre8-button` for an action that does not navigate.
+ *
  * @slot - The component content
  * @slot linkAfter - Content rendered after the link text, such as an icon
  */

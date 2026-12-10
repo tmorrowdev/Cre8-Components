@@ -4,6 +4,10 @@ import { Cre8Element } from '../cre8-element';
 import styles from './logo.styles.js';
 
 /**
+ * The brand logo, rendered as a link to `href` (typically the home page); place it in
+ * `cre8-header`, `cre8-footer` or `cre8-nav-container`. Note that the current template renders an
+ * empty anchor with no slot, so child content is not displayed.
+ *
  * @slot - The logo element
  */
 export class Cre8Logo extends Cre8Element {

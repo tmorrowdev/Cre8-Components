@@ -74,6 +74,7 @@ import styles from './pagination.styles.js';
 export class Cre8Pagination extends Cre8Element {
     static styles = [styles];
 
+    /** @private Scoped element registry for the internal `cre8-button` instances. */
     static elementDefinitions = {
         'cre8-button': Cre8Button,
     };
@@ -135,15 +136,16 @@ export class Cre8Pagination extends Cre8Element {
      *@state watches the width of the window and responds to show the accessibility approved variant.
      */
     @state()
-    windowWidth!: number;
+    private windowWidth!: number;
 
     @queryAll('cre8-button')
-    buttons: typeof Cre8Button[];
+    private buttons: typeof Cre8Button[];
 
     /**
-    *
-    * @optional
-    */
+     * Hides the First Page and Last Page buttons, leaving only the Previous and
+     * Next buttons around the page numbers.
+     * @optional
+     */
     @property({ type: Boolean, reflect: true })
     hideLastAndFirstButtons?: boolean;
 
@@ -165,7 +167,7 @@ export class Cre8Pagination extends Cre8Element {
         super.connectedCallback();
     }
 
-    get maxVisiblePages() {
+    private get maxVisiblePages() {
         const allowedVisiblePages = {
             md: 5,
         };

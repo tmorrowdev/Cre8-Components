@@ -4,11 +4,16 @@ import { property, state } from 'lit/decorators.js';
 import { Cre8Element } from '../cre8-element';
 import styles from './primary-nav-item.styles.js';
 
-    /**
-     * @slot - The label for the navigation item
-     * @slot itemBefore - Content rendered before the item label, such as an icon
-     * @slot itemAfter - Content rendered after the item label, such as an icon
-     */
+/**
+ * One entry in a `cre8-primary-nav`. By default it is a link labelled by the `text` prop and
+ * pointing at `href`; with `megaMenu` set it becomes a toggle button that opens a panel showing
+ * its default-slot content, such as a `cre8-submenu`. `itemBefore` and `itemAfter` hold an icon,
+ * badge or tag beside the label.
+ *
+ * @slot - Mega-menu panel content, shown when `megaMenu` is set and the item is open
+ * @slot itemBefore - Content rendered before the item label, such as an icon
+ * @slot itemAfter - Content rendered after the item label, such as an icon
+ */
 export class Cre8PrimaryNavItem extends Cre8Element {
     /**
      * Primary nav item text

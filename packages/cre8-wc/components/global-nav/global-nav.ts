@@ -4,6 +4,12 @@ import { Cre8Element } from '../cre8-element';
 import styles from './global-nav.styles.js';
 
 /**
+ * A global navigation bar, rendered as a `<nav>` landmark (labelled by `navAriaLabel`, default
+ * "global") around a list of links. Put `cre8-global-nav-item` elements in it as children and
+ * place it in `cre8-header` or a `cre8-nav-container`; `behavior` and `inverted` adjust its layout
+ * and colors. Use `cre8-primary-nav` for the site's main section navigation and `cre8-utility-nav`
+ * for small utility links.
+ *
  * @slot - The primary navigation items
  */
 export class Cre8GlobalNav extends Cre8Element {
