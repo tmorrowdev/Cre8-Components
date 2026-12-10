@@ -3,6 +3,11 @@ import { Cre8Element } from '../cre8-element';
 import styles from './nav-container.styles.js';
 
 /**
+ * Holds the header navigation that collapses into the small-screen menu: below the large
+ * breakpoint it is a full-width panel under the header, and from that breakpoint up it lays its
+ * children out in a row. Place it in `cre8-header` and put `cre8-primary-nav`, `cre8-utility-nav`,
+ * `cre8-global-nav`, a search field or buttons in it as children.
+ *
  * @slot - The navigation container content
  */
 export class Cre8NavContainer extends Cre8Element {

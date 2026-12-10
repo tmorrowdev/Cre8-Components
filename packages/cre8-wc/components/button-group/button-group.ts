@@ -4,9 +4,14 @@ import { Cre8Element } from '../cre8-element';
 import styles from './button-group.styles.js';
 
 /**
+ * Lays out a set of related actions side by side with consistent spacing. Use it whenever two or
+ * more actions sit together, such as a form's or a modal's buttons, and put them in as children
+ * (`cre8-button`, `cre8-danger-button`, `cre8-split-button`, `cre8-link`, `cre8-text-link`,
+ * `cre8-dropdown`, `cre8-popover`, `cre8-tooltip`). `fullWidth` stretches the group to its
+ * container, and `orientation="responsive-full-width"` is the variant for modals.
+ *
  * @slot - The component content
  */
-
 export class Cre8ButtonGroup extends Cre8Element {
     static styles = [styles];
 

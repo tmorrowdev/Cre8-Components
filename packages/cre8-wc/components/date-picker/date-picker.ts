@@ -16,18 +16,19 @@ import { Cre8Field } from '../field/field';
  */
 export class Cre8DatePicker extends Cre8Field {
   field!: HTMLInputElement;
-  override type: 'text' | 'email' | 'number' | 'url' | 'tel' | 'password' | 'date' = 'date';
-
-  @consume({ context: formInternalsContext })
-  _internals: Cre8ElementInternals;
 
   /**
    * The type of the form field.
    * For Date Picker, this is always 'date'.
    */
+  override type: 'text' | 'email' | 'number' | 'url' | 'tel' | 'password' | 'date' = 'date';
+
+  @consume({ context: formInternalsContext })
+  _internals: Cre8ElementInternals;
+
   static styles = [styles];
 
-  @state() showCalendar = false;
+  @state() private showCalendar = false;
 
   /**
    * Quick Shortcuts Variant

@@ -4,6 +4,11 @@ import { Cre8Element } from '../cre8-element';
 import styles from './utility-nav.styles.js';
 
 /**
+ * A compact navigation list for secondary utility links such as sign in or help, rendered as a
+ * `<nav>` landmark (labelled by `navAriaLabel`, default "utility"). Put `cre8-utility-nav-item`
+ * elements in it as children and place it in `cre8-header` (often its `top` slot), a `cre8-nav-
+ * container` or `cre8-footer`.
+ *
  * @slot - The utility nav items
  */
 export class Cre8UtilityNav extends Cre8Element {

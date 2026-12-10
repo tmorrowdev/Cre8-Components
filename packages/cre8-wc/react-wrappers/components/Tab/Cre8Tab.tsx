@@ -16,7 +16,7 @@ export interface Cre8TabProps {
 }
 
 /**
- * Cre8Tab component
+ * One tab button in a `cre8-tabs` set; place it in the tabs' default slot, paired by order with a
  */
 export const Cre8Tab = createComponent({
   react: React,

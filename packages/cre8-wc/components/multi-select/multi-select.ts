@@ -46,6 +46,10 @@ export class Cre8MultiSelect extends Cre8Element {
   @property({ type: Array })
   items: string[] = [];
 
+  /**
+   * The items currently selected as tags. Internal state, seeded from `preselectedItems`.
+   * @private
+   */
   @state()
   selectedTagItems: string[] = [];
 
@@ -63,6 +67,10 @@ export class Cre8MultiSelect extends Cre8Element {
   @property({ type: Array })
   preselectedItems: string[];
 
+  /**
+   * Whether the options dropdown is open. Internal state.
+   * @private
+   */
   @state()
   dropdownOpen: boolean = false;
 

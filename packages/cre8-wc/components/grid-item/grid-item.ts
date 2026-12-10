@@ -4,6 +4,10 @@ import { Cre8Element } from '../cre8-element';
 import styles from './grid-item.styles.js';
 
 /**
+ * One cell of a `cre8-grid`; it must be a direct child of `cre8-grid`. Put any content (cards,
+ * features, text, forms, charts, and so on) in it as children; `fullHeight` stretches it to the
+ * height of its row.
+ *
  * @slot - The content of the grid item
  */
 export class Cre8GridItem extends Cre8Element {

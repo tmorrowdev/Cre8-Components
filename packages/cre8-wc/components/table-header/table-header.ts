@@ -3,9 +3,11 @@ import { Cre8Element } from '../cre8-element';
 import styles from './table-header.styles.js';
 
 /**
+ * The header row group (`<thead>`) of a `cre8-table`. Place it first inside `cre8-table` and put a
+ * `cre8-table-row` of `cre8-table-header-cell` elements in it as children.
+ *
  * @slot - The component content
  */
-
 export class Cre8TableHeader extends Cre8Element {
     static styles = [styles];
 

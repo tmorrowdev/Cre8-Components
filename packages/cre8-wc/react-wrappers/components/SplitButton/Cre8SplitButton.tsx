@@ -15,7 +15,7 @@ export interface Cre8SplitButtonProps {
 }
 
 /**
- * Cre8SplitButton component
+ * A secondary button joined to a caret toggle: the main button (labelled by `buttonText`) runs the
  */
 export const Cre8SplitButton = createComponent({
   react: React,

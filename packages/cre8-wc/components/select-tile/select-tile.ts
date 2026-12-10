@@ -47,6 +47,7 @@ import { SelectTileCheckboxController } from './select-tile-checkbox-controller'
  *
 */
 export class Cre8SelectTile extends Cre8FormElement {
+    /** @private Lit shadow root configuration (delegates focus to the input). */
     static shadowRootOptions = { ...LitElement.shadowRootOptions, delegatesFocus: true };
 
     private _controller: SelectTileRadioController | SelectTileCheckboxController | undefined = undefined;

@@ -11,7 +11,7 @@ export interface Cre8UtilityNavProps {
 }
 
 /**
- * Cre8UtilityNav component
+ * A compact navigation list for secondary utility links such as sign in or help, rendered as a
  */
 export const Cre8UtilityNav = createComponent({
   react: React,

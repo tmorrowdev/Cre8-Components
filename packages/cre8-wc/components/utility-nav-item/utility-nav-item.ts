@@ -4,6 +4,11 @@ import { property } from 'lit/decorators.js';
 import { Cre8Element } from '../cre8-element';
 import styles from './utility-nav-item.styles.js';
 
+/**
+ * One link or action in a `cre8-utility-nav`: an anchor when `href` is set, otherwise a button. It
+ * takes no content: the label is the `text` prop, with an optional icon (`iconName`,
+ * `iconPosition`), and `hideText` shows only the icon while keeping the label for screen readers.
+ */
 export class Cre8UtilityNavItem extends Cre8Element {
     static styles = [styles];
 

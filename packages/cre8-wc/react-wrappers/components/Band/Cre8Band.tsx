@@ -11,7 +11,7 @@ export interface Cre8BandProps {
 }
 
 /**
- * Cre8Band component
+ * A horizontal section with a subtle background and vertical padding that groups a run of page
  */
 export const Cre8Band = createComponent({
   react: React,

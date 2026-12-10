@@ -10,9 +10,13 @@ export interface Cre8ListItemData {
 }
 
 /**
+ * A styled list (`<ul>`) for groups of related text or inline content. Compose it from `cre8-list-
+ * item` children, or set `items` to have the list build those children itself; for a list of
+ * navigation links use `cre8-link-list` instead. `variant="bare"` removes the lines between items
+ * and `spacing` adjusts the gap.
+ *
  * @slot - The list items
  */
-
 export class Cre8List extends Cre8Element {
     static styles = [styles];
 

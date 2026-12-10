@@ -11,7 +11,7 @@ export interface Cre8TertiaryNavItemProps {
 }
 
 /**
- * Cre8TertiaryNavItem component
+ * One link in a `cre8-tertiary-nav`, pointing at `href`. Put the label, optionally with an icon or
  */
 export const Cre8TertiaryNavItem = createComponent({
   react: React,

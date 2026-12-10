@@ -13,7 +13,7 @@ export interface Cre8TableCellProps {
 }
 
 /**
- * Cre8TableCell component
+ * A data cell (`<td>`) in a `cre8-table-row`. Put the cell's text or a small inline component
  */
 export const Cre8TableCell = createComponent({
   react: React,

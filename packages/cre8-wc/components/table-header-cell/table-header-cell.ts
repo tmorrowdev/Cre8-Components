@@ -5,9 +5,12 @@ import { Cre8Element } from '../cre8-element';
 import styles from './table-header-cell.styles.js';
 
 /**
+ * A column heading cell (`<th>` with the `columnheader` role) in the header row of a `cre8-table`.
+ * Put the heading text, optionally with an icon, badge or tooltip, in it as children; `width` sets
+ * the width of the whole column. Use `cre8-table-cell` for data cells.
+ *
  * @slot - The component content
  */
-
 export class Cre8TableHeaderCell extends Cre8Element {
     static styles = [styles];
 

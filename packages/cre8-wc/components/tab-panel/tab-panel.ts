@@ -4,9 +4,12 @@ import { Cre8Element } from '../cre8-element';
 import styles from './tab-panel.styles.js';
 
 /**
+ * The content panel for one tab in a `cre8-tabs` set; place it in the tabs' `panel` slot, in the
+ * same order as its `cre8-tab`. Put any content in it as children; only the active panel is shown,
+ * and `cre8-tabs` manages `isActive` and `index`.
+ *
  * @slot - The component content
  */
-
 export class Cre8TabPanel extends Cre8Element {
     static styles = [styles];
 

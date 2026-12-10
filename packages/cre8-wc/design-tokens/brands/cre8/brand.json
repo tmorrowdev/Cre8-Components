@@ -22,13 +22,13 @@
     ]
   },
   "typography": {
-    "body": { "$type": "fontFamily", "$value": ["DM Sans", "sans-serif"] },
-    "baseSize": { "$type": "dimension", "$value": "1rem" },
+    "body": { "$type": "fontFamily", "$value": ["DM Sans", "sans-serif"], "$description": "Text face for body copy, controls and, with no display face set, headings. Becomes --cre8-seed-font." },
+    "baseSize": { "$type": "dimension", "$value": "1rem", "$description": "Body font size; every step of the font-size scale is a multiple of it. Becomes --cre8-seed-font-size." },
     "weights": {
-      "regular": { "$type": "fontWeight", "$value": 400 },
-      "medium": { "$type": "fontWeight", "$value": 500 },
-      "semibold": { "$type": "fontWeight", "$value": 600 },
-      "bold": { "$type": "fontWeight", "$value": 700 }
+      "regular": { "$type": "fontWeight", "$value": 400, "$description": "Body text weight (--cre8-font-weight-regular)." },
+      "medium": { "$type": "fontWeight", "$value": 500, "$description": "Emphasis, labels and button text (--cre8-font-weight-medium)." },
+      "semibold": { "$type": "fontWeight", "$value": 600, "$description": "Titles and strong labels (--cre8-font-weight-semibold)." },
+      "bold": { "$type": "fontWeight", "$value": 700, "$description": "Display and headline text (--cre8-font-weight-bold)." }
     },
     "fontFaces": [
       { "family": "DM Sans", "src": "assets/fonts/DMSans-Regular.woff2", "weight": 400, "display": "fallback" },
@@ -38,12 +38,12 @@
     ]
   },
   "shape": {
-    "radius": { "$type": "dimension", "$value": "24px" },
-    "borderWidth": { "$type": "dimension", "$value": "0.0625rem" }
+    "radius": { "$type": "dimension", "$value": "24px", "$description": "Corner radius seed; the radius scale for cards, fields and buttons is multiples of it. Becomes --cre8-seed-radius." },
+    "borderWidth": { "$type": "dimension", "$value": "0.0625rem", "$description": "Hairline border width (1px at a 16px root); thicker borders are multiples of it. Becomes --cre8-seed-border-width." }
   },
-  "space": { "base": { "$type": "dimension", "$value": "0.25rem" }, "density": "comfortable" },
+  "space": { "base": { "$type": "dimension", "$value": "0.25rem", "$description": "Spacing unit; the spacing and padding scales are multiples of it, scaled by density. Becomes --cre8-seed-space." }, "density": "comfortable" },
   "elevation": { "style": "soft" },
-  "surface": { "style": "glass", "blur": { "$type": "dimension", "$value": "16px" }, "gradients": "tonal" },
+  "surface": { "style": "glass", "blur": { "$type": "dimension", "$value": "16px", "$description": "Backdrop blur for glass surfaces (--cre8-surface-blur); 0px unless surface.style is glass." }, "gradients": "tonal" },
   "motion": { "interaction": "lively" },
   "overrides": {
     "--cre8-button-secondary-bg-hover": "var(--cre8-tint-brand)",

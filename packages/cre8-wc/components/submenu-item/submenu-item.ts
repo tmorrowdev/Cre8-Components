@@ -4,6 +4,9 @@ import { Cre8Element } from '../cre8-element';
 import styles from './submenu-item.styles.js';
 
 /**
+ * One entry in a `cre8-submenu`: rendered as a link when `href` is set, otherwise as a button. Put
+ * the label text, optionally with an icon or badge, in it as children.
+ *
  * @slot - The component content
  */
 export class Cre8SubmenuItem extends Cre8Element {

@@ -174,14 +174,20 @@
       "name": "Cre8ButtonGroup",
       "tagName": "cre8-button-group",
       "category": "Actions",
-      "description": "Button Group component.",
+      "description": "Lays out a set of related actions side by side with consistent spacing. Use it whenever two or\nmore actions sit together, such as a form's or a modal's buttons, and put them in as children\n(`cre8-button`, `cre8-danger-button`, `cre8-split-button`, `cre8-link`, `cre8-text-link`,\n`cre8-dropdown`, `cre8-popover`, `cre8-tooltip`). `fullWidth` stretches the group to its\ncontainer, and `orientation=\"responsive-full-width\"` is the variant for modals.",
       "props": {
         "orientation": {
-          "type": "\"responsive-full-width\"",
+          "type": "string",
+          "values": [
+            "responsive-full-width"
+          ],
           "description": "Responsive Button Group (for modals)"
         },
         "gap": {
-          "type": "\"sm\"",
+          "type": "string",
+          "values": [
+            "sm"
+          ],
           "description": "Gap between buttons\n- **sm** reduces gap to 8px (useful in compact contexts)"
         },
         "fullWidth": {
@@ -193,7 +199,16 @@
           "description": "Slotted content."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "description": "Primary and tertiary actions side by side",
+          "jsx": "<Cre8ButtonGroup>\n  <Cre8Button variant=\"primary\" text=\"Save changes\" />\n  <Cre8Button variant=\"tertiary\" text=\"Cancel\" />\n</Cre8ButtonGroup>"
+        },
+        {
+          "description": "Responsive full-width group that stacks on small screens (modal footers)",
+          "jsx": "<Cre8ButtonGroup orientation=\"responsive-full-width\">\n  <Cre8Button variant=\"primary\" text=\"Confirm order\" />\n  <Cre8Button variant=\"secondary\" text=\"Back to cart\" />\n</Cre8ButtonGroup>"
+        }
+      ]
     },
     {
       "name": "Cre8DangerButton",
@@ -343,7 +358,7 @@
       "name": "Cre8SplitButton",
       "tagName": "cre8-split-button",
       "category": "Actions",
-      "description": "Split Button component.",
+      "description": "A secondary button joined to a caret toggle: the main button (labelled by `buttonText`) runs the\ndefault action, and the caret reveals related actions. Use it when one action is the default and\na few alternatives belong with it; use `cre8-button` for a single action, or `cre8-dropdown` for\na menu with no default. Put one `cre8-dropdown` in as its child; it is rendered only while the\ncaret toggle is open.",
       "props": {
         "disabled": {
           "type": "boolean",
@@ -361,9 +376,6 @@
           "type": "string",
           "description": "Display text on the button"
         },
-        "dropdownOpen": {
-          "type": "boolean"
-        },
         "children": {
           "type": "React.ReactNode",
           "description": "Slotted content."
@@ -377,7 +389,12 @@
           "description": "Fires when the dropdown toggle is clicked."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "description": "Split button: main action plus a caret that reveals the slotted cre8-dropdown (give it buttonText so its toggle has a label). Listen for split-button-text-click (main) and dropdown-item-select (menu)",
+          "jsx": "<Cre8SplitButton buttonText=\"Save\">\n  <Cre8Dropdown buttonText=\"More save options\">\n    <Cre8DropdownItem>Save as draft</Cre8DropdownItem>\n    <Cre8DropdownItem>Save and publish</Cre8DropdownItem>\n    <Cre8DropdownItem>Save as template</Cre8DropdownItem>\n  </Cre8Dropdown>\n</Cre8SplitButton>"
+        }
+      ]
     },
     {
       "name": "Cre8Chart",
@@ -455,7 +472,7 @@
         },
         "colors": {
           "type": "string[]",
-          "description": "Default colors for datasets (uses cre8 design token colors)."
+          "description": "Colors for datasets. Left unset, the chart reads the brand's\n`--cre8-chart-1` to `--cre8-chart-6` tokens when it draws; set it to\nuse your own series colors instead."
         },
         "onChartClick": {
           "type": "(event: CustomEvent) => void",
@@ -470,16 +487,28 @@
           "description": "Fired when the chart is initialized"
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "description": "Bar chart; `data` has no attribute, so set it from script (Chart.js {labels, datasets} shape; colours come from the theme)",
+          "jsx": "<Cre8Chart id=\"revenue-chart\" type=\"bar\" height=\"320\" ariaLabel=\"Monthly revenue, January to June\" legendPosition=\"bottom\" />\n<script>\n  document.getElementById('revenue-chart').data = {\n    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],\n    datasets: [{ label: 'Revenue ($k)', data: [42, 48, 51, 47, 58, 63] }]\n  };\n</script>"
+        },
+        {
+          "description": "Doughnut chart of a share breakdown, data set from script",
+          "jsx": "<Cre8Chart id=\"traffic-chart\" type=\"doughnut\" height=\"300\" ariaLabel=\"Traffic by channel\" />\n<script>\n  document.getElementById('traffic-chart').data = {\n    labels: ['Organic search', 'Direct', 'Referral', 'Social'],\n    datasets: [{ label: 'Sessions', data: [5400, 3100, 1800, 900] }]\n  };\n</script>"
+        }
+      ]
     },
     {
       "name": "Cre8List",
       "tagName": "cre8-list",
       "category": "Data",
-      "description": "List component.",
+      "description": "A styled list (`<ul>`) for groups of related text or inline content. Compose it from `cre8-list-\nitem` children, or set `items` to have the list build those children itself; for a list of\nnavigation links use `cre8-link-list` instead. `variant=\"bare\"` removes the lines between items\nand `spacing` adjusts the gap.",
       "props": {
         "variant": {
-          "type": "\"bare\"",
+          "type": "string",
+          "values": [
+            "bare"
+          ],
           "description": "Style variants\n<cre8-text-passage size=\"sm\">\n<ul>\n<li>**bare** removes any lines from in between list items</li>\n</ul>\n</cre8-text-passage>"
         },
         "spacing": {
@@ -499,20 +528,38 @@
           "description": "Slotted content."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "description": "Bulleted list of plain-text items",
+          "jsx": "<Cre8List>\n  <Cre8ListItem>Free shipping on orders over $50</Cre8ListItem>\n  <Cre8ListItem>30-day returns, no questions asked</Cre8ListItem>\n  <Cre8ListItem>Two-year limited warranty</Cre8ListItem>\n</Cre8List>"
+        },
+        {
+          "description": "Bare list (no bullets) with padded spacing",
+          "jsx": "<Cre8List variant=\"bare\" spacing=\"padded\">\n  <Cre8ListItem>Order placed: March 3</Cre8ListItem>\n  <Cre8ListItem>Shipped: March 4</Cre8ListItem>\n  <Cre8ListItem>Delivered: March 6</Cre8ListItem>\n</Cre8List>"
+        },
+        {
+          "description": "Bare list",
+          "jsx": "<Cre8List variant=\"bare\" />"
+        }
+      ]
     },
     {
       "name": "Cre8ListItem",
       "tagName": "cre8-list-item",
       "category": "Data",
-      "description": "List Item component.",
+      "description": "One item in a `cre8-list`; it takes the `listitem` role itself, so it must be a direct child of\n`cre8-list`. Put text or inline content in it as children: text passages, links, badges, tags,\nicons, tooltips, or a nested `cre8-list`.",
       "props": {
         "children": {
           "type": "React.ReactNode",
           "description": "Slotted content."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "description": "List items inside cre8-list, holding text and links",
+          "jsx": "<Cre8List>\n  <Cre8ListItem>Reset your password from the sign-in page</Cre8ListItem>\n  <Cre8ListItem><Cre8TextLink href=\"/help/billing\">Billing and payments</Cre8TextLink></Cre8ListItem>\n  <Cre8ListItem><Cre8TextLink href=\"/help/shipping\">Shipping and delivery</Cre8TextLink></Cre8ListItem>\n</Cre8List>"
+        }
+      ]
     },
     {
       "name": "Cre8RemoveTag",
@@ -554,7 +601,7 @@
       "name": "Cre8Table",
       "tagName": "cre8-table",
       "category": "Data",
-      "description": "Table component.",
+      "description": "A data table rendered as a native `<table>`, with an optional `caption`, striped or hoverable\nrows, and a `responsive` behavior that stacks each cell under its column header on small\nscreens. Either compose it from a `cre8-table-header` and a `cre8-table-body` (each holding\n`cre8-table-row`s), or set `columns` and `rows` and let it generate that structure; never both.\nWrap it in `cre8-table-object` to add a toolbar above or pagination below.",
       "props": {
         "columns": {
           "type": "Cre8TableColumn[]",
@@ -569,11 +616,17 @@
           "description": "Specifies the caption/title of the table, visible to all users.\nIncreases accessibility of table."
         },
         "behavior": {
-          "type": "\"responsive\"",
+          "type": "string",
+          "values": [
+            "responsive"
+          ],
           "description": "Behavior variants\n<cre8-text-passage size=\"sm\">\n<ul>\n<li>**responsive** stacks column headers with respective table cells on small screens</li>\n</ul>\n</cre8-text-passage>"
         },
         "variant": {
-          "type": "\"striped\"",
+          "type": "string",
+          "values": [
+            "striped"
+          ],
           "description": "Style variants\n<cre8-text-passage size=\"sm\">\n<ul>\n<li>**striped** add zebra-striping to table rows within the `<tbody>`</li>\n</ul>\n</cre8-text-passage>"
         },
         "isHoverable": {
@@ -585,33 +638,54 @@
           "description": "Slotted content."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "description": "Composed table with a caption, striped and hoverable rows",
+          "jsx": "<Cre8Table caption=\"Open invoices\" variant=\"striped\" isHoverable>\n  <Cre8TableHeader>\n    <Cre8TableRow>\n      <Cre8TableHeaderCell>Invoice</Cre8TableHeaderCell>\n      <Cre8TableHeaderCell>Customer</Cre8TableHeaderCell>\n      <Cre8TableHeaderCell>Due</Cre8TableHeaderCell>\n      <Cre8TableHeaderCell>Amount</Cre8TableHeaderCell>\n    </Cre8TableRow>\n  </Cre8TableHeader>\n  <Cre8TableBody>\n    <Cre8TableRow>\n      <Cre8TableCell>INV-1042</Cre8TableCell>\n      <Cre8TableCell>Northwind Traders</Cre8TableCell>\n      <Cre8TableCell>Apr 12</Cre8TableCell>\n      <Cre8TableCell>$1,250.00</Cre8TableCell>\n    </Cre8TableRow>\n    <Cre8TableRow>\n      <Cre8TableCell>INV-1043</Cre8TableCell>\n      <Cre8TableCell>Contoso Ltd</Cre8TableCell>\n      <Cre8TableCell>Apr 18</Cre8TableCell>\n      <Cre8TableCell>$860.00</Cre8TableCell>\n    </Cre8TableRow>\n  </Cre8TableBody>\n</Cre8Table>"
+        },
+        {
+          "description": "Data-driven table: columns and rows as JSON attributes; the table builds its own header, rows and cells",
+          "jsx": "<Cre8Table caption=\"Team members\"\n  columns='[{\"label\":\"Name\",\"key\":\"name\"},{\"label\":\"Role\",\"key\":\"role\"},{\"label\":\"Location\",\"key\":\"location\"}]'\n  rows='[{\"name\":\"Ana Torres\",\"role\":\"Designer\",\"location\":\"Lisbon\"},{\"name\":\"Sam Lee\",\"role\":\"Engineer\",\"location\":\"Toronto\"}]'>\n</Cre8Table>"
+        },
+        {
+          "description": "Striped table",
+          "jsx": "<Cre8Table variant=\"striped\" />"
+        }
+      ]
     },
     {
       "name": "Cre8TableBody",
       "tagName": "cre8-table-body",
       "category": "Data",
-      "description": "Table Body component.",
+      "description": "The body row group (`<tbody>`) of a `cre8-table`. Place it inside `cre8-table`, after any\n`cre8-table-header`, and put `cre8-table-row` elements in it as children.",
       "props": {
         "children": {
           "type": "React.ReactNode",
           "description": "Slotted content."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "description": "Table body holding the data rows",
+          "jsx": "<Cre8Table>\n  <Cre8TableHeader>\n    <Cre8TableRow>\n      <Cre8TableHeaderCell>City</Cre8TableHeaderCell>\n      <Cre8TableHeaderCell>Orders</Cre8TableHeaderCell>\n    </Cre8TableRow>\n  </Cre8TableHeader>\n  <Cre8TableBody>\n    <Cre8TableRow>\n      <Cre8TableCell>Chicago</Cre8TableCell>\n      <Cre8TableCell>1,204</Cre8TableCell>\n    </Cre8TableRow>\n    <Cre8TableRow>\n      <Cre8TableCell>Denver</Cre8TableCell>\n      <Cre8TableCell>687</Cre8TableCell>\n    </Cre8TableRow>\n  </Cre8TableBody>\n</Cre8Table>"
+        }
+      ]
     },
     {
       "name": "Cre8TableCell",
       "tagName": "cre8-table-cell",
       "category": "Data",
-      "description": "Table Cell component.",
+      "description": "A data cell (`<td>`) in a `cre8-table-row`. Put the cell's text or a small inline component\n(badge, tag, link, button, field, progress meter, and so on) in it as children, and set\n`dataHeader` to the column label when the table uses `behavior=\"responsive\"`. Use `cre8-table-\nheader-cell` for column headings.",
       "props": {
         "colspan": {
           "type": "number",
           "description": "Colspan attribute on td"
         },
         "variant": {
-          "type": "\"bare\"",
+          "type": "string",
+          "values": [
+            "bare"
+          ],
           "description": "Style variants\n<cre8-text-passage size=\"sm\">\n<ul>\n<li>**bare** renders a table cell without a border</li>\n</ul>\n</cre8-text-passage>"
         },
         "dataHeader": {
@@ -623,26 +697,44 @@
           "description": "Slotted content."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "description": "Responsive table: each cell repeats its column header via dataHeader so it stacks on small screens",
+          "jsx": "<Cre8Table behavior=\"responsive\">\n  <Cre8TableHeader>\n    <Cre8TableRow>\n      <Cre8TableHeaderCell>Product</Cre8TableHeaderCell>\n      <Cre8TableHeaderCell>Price</Cre8TableHeaderCell>\n    </Cre8TableRow>\n  </Cre8TableHeader>\n  <Cre8TableBody>\n    <Cre8TableRow>\n      <Cre8TableCell dataHeader=\"Product\">Noise-cancelling headphones</Cre8TableCell>\n      <Cre8TableCell dataHeader=\"Price\">$249.00</Cre8TableCell>\n    </Cre8TableRow>\n  </Cre8TableBody>\n</Cre8Table>"
+        },
+        {
+          "description": "Cell spanning columns for a totals row",
+          "jsx": "<Cre8Table>\n  <Cre8TableBody>\n    <Cre8TableRow>\n      <Cre8TableCell>Desk lamp</Cre8TableCell>\n      <Cre8TableCell>2</Cre8TableCell>\n      <Cre8TableCell>$58.00</Cre8TableCell>\n    </Cre8TableRow>\n    <Cre8TableRow>\n      <Cre8TableCell colspan=\"2\">Total</Cre8TableCell>\n      <Cre8TableCell>$58.00</Cre8TableCell>\n    </Cre8TableRow>\n  </Cre8TableBody>\n</Cre8Table>"
+        },
+        {
+          "description": "Bare table-cell",
+          "jsx": "<Cre8TableCell variant=\"bare\" />"
+        }
+      ]
     },
     {
       "name": "Cre8TableHeader",
       "tagName": "cre8-table-header",
       "category": "Data",
-      "description": "Table Header component.",
+      "description": "The header row group (`<thead>`) of a `cre8-table`. Place it first inside `cre8-table` and put a\n`cre8-table-row` of `cre8-table-header-cell` elements in it as children.",
       "props": {
         "children": {
           "type": "React.ReactNode",
           "description": "Slotted content."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "description": "Table header holding the column header row",
+          "jsx": "<Cre8Table>\n  <Cre8TableHeader>\n    <Cre8TableRow>\n      <Cre8TableHeaderCell>Plan</Cre8TableHeaderCell>\n      <Cre8TableHeaderCell>Monthly price</Cre8TableHeaderCell>\n    </Cre8TableRow>\n  </Cre8TableHeader>\n  <Cre8TableBody>\n    <Cre8TableRow>\n      <Cre8TableCell>Starter</Cre8TableCell>\n      <Cre8TableCell>$9</Cre8TableCell>\n    </Cre8TableRow>\n  </Cre8TableBody>\n</Cre8Table>"
+        }
+      ]
     },
     {
       "name": "Cre8TableHeaderCell",
       "tagName": "cre8-table-header-cell",
       "category": "Data",
-      "description": "Table Header Cell component.",
+      "description": "A column heading cell (`<th>` with the `columnheader` role) in the header row of a `cre8-table`.\nPut the heading text, optionally with an icon, badge or tooltip, in it as children; `width` sets\nthe width of the whole column. Use `cre8-table-cell` for data cells.",
       "props": {
         "colspan": {
           "type": "number",
@@ -657,29 +749,42 @@
           "description": "Slotted content."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "description": "Header cells with fixed column widths",
+          "jsx": "<Cre8Table>\n  <Cre8TableHeader>\n    <Cre8TableRow>\n      <Cre8TableHeaderCell width=\"60%\">Product</Cre8TableHeaderCell>\n      <Cre8TableHeaderCell width=\"20%\">Qty</Cre8TableHeaderCell>\n      <Cre8TableHeaderCell width=\"20%\">Price</Cre8TableHeaderCell>\n    </Cre8TableRow>\n  </Cre8TableHeader>\n  <Cre8TableBody>\n    <Cre8TableRow>\n      <Cre8TableCell>Wireless keyboard</Cre8TableCell>\n      <Cre8TableCell>1</Cre8TableCell>\n      <Cre8TableCell>$79.00</Cre8TableCell>\n    </Cre8TableRow>\n  </Cre8TableBody>\n</Cre8Table>"
+        }
+      ]
     },
     {
       "name": "Cre8TableObject",
       "tagName": "cre8-table-object",
       "category": "Data",
-      "description": "Table Object component.",
+      "description": "A frame around a `cre8-table` that adds a toolbar above it and a footer below it. Put the\n`cre8-table` in the default slot, controls such as a heading, filters or buttons in the `header`\nslot, and `cre8-pagination` or related links in the `footer` slot; the header and footer regions\nrender only when their slots have content.",
       "props": {
         "children": {
           "type": "React.ReactNode",
           "description": "Slotted content. Named slots (set slot=\"...\" on the child): header, footer"
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "description": "Table object: heading and actions in the header slot, the table in the default slot, summary in the footer slot",
+          "jsx": "<Cre8TableObject>\n  <Cre8Heading slot=\"header\" type=\"title-large\" tagVariant=\"h2\">Recent orders</Cre8Heading>\n  <Cre8Table>\n    <Cre8TableHeader>\n      <Cre8TableRow>\n        <Cre8TableHeaderCell>Order</Cre8TableHeaderCell>\n        <Cre8TableHeaderCell>Customer</Cre8TableHeaderCell>\n        <Cre8TableHeaderCell>Total</Cre8TableHeaderCell>\n      </Cre8TableRow>\n    </Cre8TableHeader>\n    <Cre8TableBody>\n      <Cre8TableRow>\n        <Cre8TableCell>#10432</Cre8TableCell>\n        <Cre8TableCell>Priya Patel</Cre8TableCell>\n        <Cre8TableCell>$184.20</Cre8TableCell>\n      </Cre8TableRow>\n      <Cre8TableRow>\n        <Cre8TableCell>#10431</Cre8TableCell>\n        <Cre8TableCell>Marcus Chen</Cre8TableCell>\n        <Cre8TableCell>$92.75</Cre8TableCell>\n      </Cre8TableRow>\n    </Cre8TableBody>\n  </Cre8Table>\n  <Cre8TextLink slot=\"footer\" href=\"/orders\">View all orders</Cre8TextLink>\n</Cre8TableObject>"
+        }
+      ]
     },
     {
       "name": "Cre8TableRow",
       "tagName": "cre8-table-row",
       "category": "Data",
-      "description": "Table Row component.",
+      "description": "A row (`<tr>`) in a `cre8-table-header` or `cre8-table-body`. Put `cre8-table-cell` or\n`cre8-table-header-cell` elements in its default slot. Set `isExpandable` to add a toggle button\nthat reveals the content placed in the `expandableContent` slot.",
       "props": {
         "variant": {
-          "type": "\"bare\"",
+          "type": "string",
+          "values": [
+            "bare"
+          ],
           "description": "Style variants\n<cre8-text-passage size=\"sm\">\n<ul>\n<li>**bare** renders a table row without a border</li>\n</ul>\n</cre8-text-passage>"
         },
         "isExpanded": {
@@ -705,7 +810,16 @@
           "description": "Slotted content. Named slots (set slot=\"...\" on the child): expandableContent"
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "description": "Rows of header cells and data cells; a row holds cells, never text directly",
+          "jsx": "<Cre8Table>\n  <Cre8TableHeader>\n    <Cre8TableRow>\n      <Cre8TableHeaderCell>Order</Cre8TableHeaderCell>\n      <Cre8TableHeaderCell>Status</Cre8TableHeaderCell>\n    </Cre8TableRow>\n  </Cre8TableHeader>\n  <Cre8TableBody>\n    <Cre8TableRow>\n      <Cre8TableCell>#10432</Cre8TableCell>\n      <Cre8TableCell><Cre8Badge status=\"success\" text=\"Shipped\" /></Cre8TableCell>\n    </Cre8TableRow>\n    <Cre8TableRow variant=\"bare\">\n      <Cre8TableCell>#10433</Cre8TableCell>\n      <Cre8TableCell><Cre8Badge status=\"warning\" text=\"Pending\" /></Cre8TableCell>\n    </Cre8TableRow>\n  </Cre8TableBody>\n</Cre8Table>"
+        },
+        {
+          "description": "Bare table-row",
+          "jsx": "<Cre8TableRow variant=\"bare\" />"
+        }
+      ]
     },
     {
       "name": "Cre8Tag",
@@ -815,7 +929,16 @@
           "description": "Slotted content."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "description": "Multi-select filter: checkbox tags (neutral variant, round shape) inside a labelled tag list",
+          "jsx": "<Cre8TagList label=\"Cuisine\">\n  <Cre8Tag type=\"checkbox\" variant=\"neutral\" shape=\"round\" text=\"Thai\" name=\"cuisine\" value=\"thai\" />\n  <Cre8Tag type=\"checkbox\" variant=\"neutral\" shape=\"round\" text=\"Italian\" name=\"cuisine\" value=\"italian\" />\n  <Cre8Tag type=\"checkbox\" variant=\"neutral\" shape=\"round\" text=\"Mexican\" name=\"cuisine\" value=\"mexican\" />\n</Cre8TagList>"
+        },
+        {
+          "description": "Single choice: radio tags, only one can be selected",
+          "jsx": "<Cre8TagList label=\"Delivery window\">\n  <Cre8Tag type=\"radio\" variant=\"neutral\" shape=\"round\" text=\"Morning\" name=\"delivery\" value=\"am\" />\n  <Cre8Tag type=\"radio\" variant=\"neutral\" shape=\"round\" text=\"Afternoon\" name=\"delivery\" value=\"pm\" />\n  <Cre8Tag type=\"radio\" variant=\"neutral\" shape=\"round\" text=\"Evening\" name=\"delivery\" value=\"eve\" />\n</Cre8TagList>"
+        }
+      ]
     },
     {
       "name": "Cre8Accordion",
@@ -847,7 +970,16 @@
           "description": "Slotted content."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "description": "FAQ accordion; the first item starts open",
+          "jsx": "<Cre8Accordion>\n  <Cre8AccordionItem heading=\"What is your return policy?\" isActive>\n    <Cre8TextPassage><p>Return any unused item within 30 days for a full refund. Start a return from your order history.</p></Cre8TextPassage>\n  </Cre8AccordionItem>\n  <Cre8AccordionItem heading=\"How long does shipping take?\">\n    <Cre8TextPassage><p>Standard shipping arrives in 3 to 5 business days. Express arrives in 1 to 2.</p></Cre8TextPassage>\n  </Cre8AccordionItem>\n  <Cre8AccordionItem heading=\"Do you ship internationally?\">\n    <Cre8TextPassage><p>We ship to 40 countries. Duties are calculated at checkout.</p></Cre8TextPassage>\n  </Cre8AccordionItem>\n</Cre8Accordion>"
+        },
+        {
+          "description": "Rounded border with dividers between items",
+          "jsx": "<Cre8Accordion borderType=\"rounded\" hasDivider>\n  <Cre8AccordionItem heading=\"Account settings\">\n    <Cre8TextPassage><p>Change your name, email address and password.</p></Cre8TextPassage>\n  </Cre8AccordionItem>\n  <Cre8AccordionItem heading=\"Notifications\">\n    <Cre8TextPassage><p>Choose which emails and push notifications you receive.</p></Cre8TextPassage>\n  </Cre8AccordionItem>\n</Cre8Accordion>"
+        }
+      ]
     },
     {
       "name": "Cre8AccordionItem",
@@ -907,7 +1039,16 @@
           "description": "Slotted content. Named slots (set slot=\"...\" on the child): heading"
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "description": "Accordion items inside cre8-accordion: heading prop, body in the default slot",
+          "jsx": "<Cre8Accordion>\n  <Cre8AccordionItem heading=\"Shipping address\" headingTagVariant=\"h2\" isActive>\n    <Cre8TextPassage><p>1200 Market Street, Suite 400, San Francisco, CA 94102</p></Cre8TextPassage>\n  </Cre8AccordionItem>\n  <Cre8AccordionItem heading=\"Payment method\" headingTagVariant=\"h2\">\n    <Cre8TextPassage><p>Visa ending in 4242, expires 08/27</p></Cre8TextPassage>\n  </Cre8AccordionItem>\n</Cre8Accordion>"
+        },
+        {
+          "description": "Large item with a custom heading slot (used when the heading prop is not set)",
+          "jsx": "<Cre8Accordion>\n  <Cre8AccordionItem size=\"lg\">\n    <span slot=\"heading\">Order #10432 <Cre8Badge status=\"success\" text=\"Delivered\" /></span>\n    <Cre8TextPassage><p>Delivered March 6 to the front desk.</p></Cre8TextPassage>\n  </Cre8AccordionItem>\n</Cre8Accordion>"
+        }
+      ]
     },
     {
       "name": "Cre8Dropdown",
@@ -932,18 +1073,21 @@
           "default": false,
           "description": "button text represents as a link"
         },
-        "open": {
-          "type": "boolean"
-        },
-        "dropdownContent": {
-          "type": "HTMLElement"
-        },
         "children": {
           "type": "React.ReactNode",
           "description": "Slotted content."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "description": "Action menu: buttonText labels the toggle, items are cre8-dropdown-item children",
+          "jsx": "<Cre8Dropdown buttonText=\"Actions\">\n  <Cre8DropdownItem>Edit</Cre8DropdownItem>\n  <Cre8DropdownItem>Duplicate</Cre8DropdownItem>\n  <Cre8DropdownItem>Archive</Cre8DropdownItem>\n</Cre8Dropdown>"
+        },
+        {
+          "description": "Long menu that scrolls past maxHeight",
+          "jsx": "<Cre8Dropdown buttonText=\"Time zone\" maxHeight=\"160px\">\n  <Cre8DropdownItem>Pacific (UTC-8)</Cre8DropdownItem>\n  <Cre8DropdownItem>Mountain (UTC-7)</Cre8DropdownItem>\n  <Cre8DropdownItem>Central (UTC-6)</Cre8DropdownItem>\n  <Cre8DropdownItem>Eastern (UTC-5)</Cre8DropdownItem>\n  <Cre8DropdownItem>Atlantic (UTC-4)</Cre8DropdownItem>\n  <Cre8DropdownItem>Greenwich (UTC+0)</Cre8DropdownItem>\n</Cre8Dropdown>"
+        }
+      ]
     },
     {
       "name": "Cre8DropdownItem",
@@ -964,7 +1108,12 @@
           "description": "Fires when the item is clicked. `event.detail.originalEvent` holds the source `MouseEvent`."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "description": "Dropdown items with accessible labels, handled via the bubbling dropdown-item-select event",
+          "jsx": "<Cre8Dropdown id=\"sort-menu\" buttonText=\"Sort by\">\n  <Cre8DropdownItem ariaLabel=\"Sort by newest first\">Newest</Cre8DropdownItem>\n  <Cre8DropdownItem ariaLabel=\"Sort by price, low to high\">Price: low to high</Cre8DropdownItem>\n  <Cre8DropdownItem ariaLabel=\"Sort by price, high to low\">Price: high to low</Cre8DropdownItem>\n</Cre8Dropdown>\n<script>\n  document.getElementById('sort-menu').addEventListener('dropdown-item-select', (e) => {\n    console.log('Sort:', e.target.textContent.trim());\n  });\n</script>"
+        }
+      ]
     },
     {
       "name": "Cre8Modal",
@@ -1022,7 +1171,16 @@
           "description": "Fires when the modal is dismissed via the close button, overlay click, or Escape key."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "description": "Dialog opened by a button: set isActive to show it; header, body and footer slots; the close button fires modal-close",
+          "jsx": "<Cre8Button id=\"open-delete\" variant=\"secondary\" text=\"Delete project\" />\n<Cre8Modal id=\"delete-modal\" ariaLabel=\"Confirm project deletion\">\n  <Cre8Heading slot=\"header\" type=\"title-large\" tagVariant=\"h2\">Delete this project?</Cre8Heading>\n  <Cre8TextPassage><p>This permanently removes the project and its 12 files. This cannot be undone.</p></Cre8TextPassage>\n  <Cre8ButtonGroup slot=\"footer\" orientation=\"responsive-full-width\">\n    <Cre8DangerButton variant=\"primary\" text=\"Delete project\" />\n    <Cre8Button id=\"cancel-delete\" variant=\"tertiary\" text=\"Cancel\" />\n  </Cre8ButtonGroup>\n</Cre8Modal>\n<script>\n  const modal = document.getElementById('delete-modal');\n  document.getElementById('open-delete').addEventListener('click', () => { modal.isActive = true; });\n  document.getElementById('cancel-delete').addEventListener('click', () => { modal.isActive = false; });\n</script>"
+        },
+        {
+          "description": "Utility (status) modal: status sets the icon and utilityModalTitle the heading; shown open with isActive",
+          "jsx": "<Cre8Modal status=\"warning\" utilityModalTitle=\"Your session is about to expire\" ariaLabel=\"Session timeout warning\" isActive>\n  <Cre8TextPassage><p>You will be signed out in 2 minutes. Save your work to keep it.</p></Cre8TextPassage>\n  <Cre8ButtonGroup slot=\"footer\">\n    <Cre8Button variant=\"primary\" text=\"Stay signed in\" />\n  </Cre8ButtonGroup>\n</Cre8Modal>"
+        }
+      ]
     },
     {
       "name": "Cre8Popover",
@@ -1088,26 +1246,36 @@
           "description": "Fires when the popover closes. `event.detail.isActive` is `false`."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "description": "Popover toggled by a slotted trigger button, with heading, body text and a footer action",
+          "jsx": "<Cre8Popover heading=\"Why we ask for your phone\" position=\"right\">\n  <Cre8Button slot=\"trigger\" variant=\"tertiary\" text=\"Why?\" />\n  We only use your number to send delivery updates. You can turn off texts at any time.\n  <Cre8TextLink slot=\"footer\" href=\"/privacy\">Read our privacy policy</Cre8TextLink>\n</Cre8Popover>"
+        }
+      ]
     },
     {
       "name": "Cre8Submenu",
       "tagName": "cre8-submenu",
       "category": "Disclosure",
-      "description": "Submenu component.",
+      "description": "A vertical list of secondary navigation links or actions, typically shown in a `cre8-primary-\nnav-item` mega-menu panel or a `cre8-nav-container`. Put `cre8-submenu-item` elements in it as\nchildren. For a menu of actions opened from a button, use `cre8-dropdown` instead.",
       "props": {
         "children": {
           "type": "React.ReactNode",
           "description": "Slotted content."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "description": "Submenu of navigation links (items with href render as links)",
+          "jsx": "<Cre8Submenu>\n  <Cre8SubmenuItem href=\"/account/profile\">Profile</Cre8SubmenuItem>\n  <Cre8SubmenuItem href=\"/account/security\">Security</Cre8SubmenuItem>\n  <Cre8SubmenuItem href=\"/account/billing\">Billing</Cre8SubmenuItem>\n</Cre8Submenu>"
+        }
+      ]
     },
     {
       "name": "Cre8SubmenuItem",
       "tagName": "cre8-submenu-item",
       "category": "Disclosure",
-      "description": "Submenu Item component.",
+      "description": "One entry in a `cre8-submenu`: rendered as a link when `href` is set, otherwise as a button. Put\nthe label text, optionally with an icon or badge, in it as children.",
       "props": {
         "href": {
           "type": "string",
@@ -1118,7 +1286,12 @@
           "description": "Slotted content."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "description": "Submenu items: with href they render a link, without href a button",
+          "jsx": "<Cre8Submenu>\n  <Cre8SubmenuItem href=\"/reports/sales\">Sales report</Cre8SubmenuItem>\n  <Cre8SubmenuItem href=\"/reports/inventory\">Inventory report</Cre8SubmenuItem>\n  <Cre8SubmenuItem>Export as CSV</Cre8SubmenuItem>\n</Cre8Submenu>"
+        }
+      ]
     },
     {
       "name": "Cre8Tooltip",
@@ -1190,7 +1363,16 @@
           "description": "Fires when the tooltip is hidden. `event.detail.isActive` is `false`."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "description": "Hint on an info icon: the icon goes in the trigger slot, the tooltip text in the default slot",
+          "jsx": "<Cre8Tooltip position=\"top\">\n  <Cre8Icon slot=\"trigger\" name=\"info\" />\n  Annual percentage yield, including compound interest.\n</Cre8Tooltip>"
+        },
+        {
+          "description": "Knockout (light) tooltip with a text trigger",
+          "jsx": "<Cre8Tooltip position=\"right\" knockout>\n  <Cre8TextLink slot=\"trigger\" href=\"#\">What is CVV?</Cre8TextLink>\n  The 3-digit code on the back of your card.\n</Cre8Tooltip>"
+        }
+      ]
     },
     {
       "name": "Cre8Alert",
@@ -1227,7 +1409,7 @@
             "strong"
           ],
           "default": "subtle",
-          "description": "The alert emphasis. `strong` uses a filled background; pair contained buttons/links with their `inverted` prop."
+          "description": "The alert emphasis. `strong` uses a filled background; pair contained buttons with `inverse` and links with `inverted` (not on the warning status, whose fill takes dark text)."
         },
         "dismissed": {
           "type": "boolean",
@@ -1276,7 +1458,6 @@
       "props": {
         "text": {
           "type": "string",
-          "default": "undefined",
           "description": "The badge text"
         },
         "status": {
@@ -1409,7 +1590,16 @@
           "description": "Property that specifies which button variant is using the loading spinner"
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "description": "Indeterminate spinner with a visible label (label is required for accessibility)",
+          "jsx": "<Cre8LoadingSpinner label=\"Loading your orders\" />"
+        },
+        {
+          "description": "Small determinate spinner showing upload progress (0-100)",
+          "jsx": "<Cre8LoadingSpinner size=\"small\" determinate progress=\"65\" label=\"Uploading 65%\" />"
+        }
+      ]
     },
     {
       "name": "Cre8PercentBar",
@@ -1434,7 +1624,12 @@
           "description": "Fires when the left action button is clicked."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "description": "Step 3 of 5 in a multistep flow; shows the percentage and, past step 1, a back button that fires percent-bar-left-action-click",
+          "jsx": "<Cre8PercentBar value=\"3\" max=\"5\" />"
+        }
+      ]
     },
     {
       "name": "Cre8ProgressMeter",
@@ -1477,7 +1672,16 @@
           "description": "Progress Meter FieldId"
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "description": "Labelled progress meter, value out of max (max defaults to 100)",
+          "jsx": "<Cre8ProgressMeter label=\"Profile 70% complete\" value=\"70\" max=\"100\" />"
+        },
+        {
+          "description": "Storage meter in a warning state",
+          "jsx": "<Cre8ProgressMeter label=\"Storage: 9.2 GB of 10 GB used\" value=\"9.2\" max=\"10\" status=\"warning\" />"
+        }
+      ]
     },
     {
       "name": "Cre8ProgressSteps",
@@ -1494,7 +1698,12 @@
           "description": "Slotted content."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "description": "Checkout steps; each item takes its label from the name attribute (it renders no children). Pass raw SVG markup in an item's svg attribute to show a step icon",
+          "jsx": "<Cre8ProgressSteps>\n  <Cre8ProgressStepsItem name=\"Cart\" message=\"3 items\" state=\"complete\" />\n  <Cre8ProgressStepsItem name=\"Shipping\" message=\"Choose a delivery option\" state=\"current\" />\n  <Cre8ProgressStepsItem name=\"Payment\" state=\"incomplete\" />\n</Cre8ProgressSteps>"
+        }
+      ]
     },
     {
       "name": "Cre8ProgressStepsItem",
@@ -1530,7 +1739,12 @@
           "description": "Slotted content."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "description": "Step items inside cre8-progress-steps, including an error state",
+          "jsx": "<Cre8ProgressSteps>\n  <Cre8ProgressStepsItem name=\"Account\" message=\"Verified\" state=\"complete\" />\n  <Cre8ProgressStepsItem name=\"Identity\" message=\"Document could not be read\" state=\"error\" />\n  <Cre8ProgressStepsItem name=\"Review\" state=\"incomplete\" />\n</Cre8ProgressSteps>"
+        }
+      ]
     },
     {
       "name": "Cre8SkeletonLoader",
@@ -1611,7 +1825,12 @@
           "description": "Slotted content."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "description": "Checkbox group in a form: legend from label; each item needs a name to submit",
+          "jsx": "<form>\n  <Cre8CheckboxField label=\"Email me about\" fieldNote=\"You can change this later in settings.\">\n    <Cre8CheckboxFieldItem label=\"Order updates\" name=\"notify\" value=\"orders\" checked />\n    <Cre8CheckboxFieldItem label=\"Product news\" name=\"notify\" value=\"news\" />\n    <Cre8CheckboxFieldItem label=\"Special offers\" name=\"notify\" value=\"offers\" />\n  </Cre8CheckboxField>\n  <Cre8Button type=\"submit\" variant=\"primary\" text=\"Save preferences\" />\n</form>"
+        }
+      ]
     },
     {
       "name": "Cre8CheckboxFieldItem",
@@ -1690,7 +1909,7 @@
           "description": "Changes the component's treatment to represent a success state"
         },
         "type": {
-          "type": "\"checkbox\"",
+          "type": "string",
           "description": "The type of form control (text, checkbox, radio, etc.)"
         },
         "children": {
@@ -1702,7 +1921,16 @@
           "description": "Fires when the checkbox is toggled. `event.detail` is `{ name, value }`."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "description": "Single required consent checkbox with an error note",
+          "jsx": "<Cre8CheckboxField label=\"Terms\">\n  <Cre8CheckboxFieldItem label=\"I agree to the terms of service\" name=\"terms\" value=\"accepted\" required isError errorNote=\"You must accept the terms to continue.\" />\n</Cre8CheckboxField>"
+        },
+        {
+          "description": "Checkbox items with a disabled option and a slotted field note",
+          "jsx": "<Cre8CheckboxField label=\"Add-ons\">\n  <Cre8CheckboxFieldItem label=\"Gift wrap (+$5)\" name=\"addons\" value=\"gift-wrap\" />\n  <Cre8CheckboxFieldItem label=\"Extended warranty\" name=\"addons\" value=\"warranty\" disabled>\n    <Cre8FieldNote slot=\"fieldNote\">Not available for refurbished items.</Cre8FieldNote>\n  </Cre8CheckboxFieldItem>\n</Cre8CheckboxField>"
+        }
+      ]
     },
     {
       "name": "Cre8DatePicker",
@@ -1746,7 +1974,7 @@
         "type": {
           "type": "string",
           "default": "date",
-          "description": "Type variants\n- **text** renders a standard text input\n- **email** renders a text input for an email format\n- **number** renders an input for number values only\n- **url** renders an input for urls only\n- **tel** renders an input for telephone number values only"
+          "description": "The type of the form field.\nFor Date Picker, this is always 'date'."
         },
         "name": {
           "type": "string",
@@ -1819,15 +2047,21 @@
           "type": "boolean",
           "description": "Changes the component's treatment to represent a success state"
         },
-        "showCalendar": {
-          "type": "boolean"
-        },
         "children": {
           "type": "React.ReactNode",
           "description": "Slotted content. Named slots (set slot=\"...\" on the child): fieldNote"
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "description": "Date picker in a form with min/max (YYYY-MM-DD) and a field note; submits under its name",
+          "jsx": "<form>\n  <Cre8DatePicker label=\"Appointment date\" name=\"appointment\" min=\"2027-01-04\" max=\"2027-03-31\" fieldNote=\"Choose a weekday between January 4 and March 31, 2027.\" required />\n  <Cre8Button type=\"submit\" variant=\"primary\" text=\"Book\" />\n</form>"
+        },
+        {
+          "description": "Date picker with quick shortcuts in its calendar, prefilled value",
+          "jsx": "<Cre8DatePicker label=\"Report start date\" name=\"start\" value=\"2027-01-01\" hasShortcuts />"
+        }
+      ]
     },
     {
       "name": "Cre8Field",
@@ -1945,7 +2179,16 @@
           "description": "Slotted content. Named slots (set slot=\"...\" on the child): fieldNote"
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "description": "Email field with autocomplete and help text, inside a real form",
+          "jsx": "<form>\n  <Cre8Field label=\"Email\" name=\"email\" type=\"email\" autocomplete=\"email\" placeholder=\"name@example.com\" fieldNote=\"We'll send your receipt here.\" required />\n  <Cre8Button type=\"submit\" variant=\"primary\" text=\"Continue\" />\n</form>"
+        },
+        {
+          "description": "Field in an error state: isError plus errorNote",
+          "jsx": "<Cre8Field label=\"ZIP code\" name=\"zip\" type=\"text\" maxlength=\"5\" pattern=\"[0-9]{5}\" value=\"9410\" isError errorNote=\"Enter a 5-digit ZIP code.\" />"
+        }
+      ]
     },
     {
       "name": "Cre8FieldNote",
@@ -1970,7 +2213,16 @@
           "description": "Slotted content."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "description": "Field note slotted under a field (it is never used on its own)",
+          "jsx": "<Cre8Field label=\"Username\" name=\"username\">\n  <Cre8FieldNote slot=\"fieldNote\">3 to 20 characters: letters, numbers and underscores.</Cre8FieldNote>\n</Cre8Field>"
+        },
+        {
+          "description": "Success field note with an icon",
+          "jsx": "<Cre8Field label=\"Promo code\" name=\"promo\" value=\"SPRING25\">\n  <Cre8FieldNote slot=\"fieldNote\" isSuccess iconName=\"success\">Code applied: 25% off.</Cre8FieldNote>\n</Cre8Field>"
+        }
+      ]
     },
     {
       "name": "Cre8Form",
@@ -2008,7 +2260,16 @@
           "type": "(event: CustomEvent) => void"
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "description": "cre8-form wraps its own <form>: required fields are validated on submit, and form-submit carries the FormData",
+          "jsx": "<Cre8Form id=\"contact-form\">\n  <Cre8Field label=\"Full name\" name=\"name\" autocomplete=\"name\" required />\n  <Cre8Field label=\"Email\" name=\"email\" type=\"email\" autocomplete=\"email\" required />\n  <Cre8ButtonGroup>\n    <Cre8Button type=\"submit\" variant=\"primary\" text=\"Send\" />\n    <Cre8Button type=\"reset\" variant=\"tertiary\" text=\"Clear\" />\n  </Cre8ButtonGroup>\n</Cre8Form>\n<script>\n  document.getElementById('contact-form').addEventListener('form-submit', (e) => {\n    console.log(Object.fromEntries(e.detail.data));\n  });\n</script>"
+        },
+        {
+          "description": "Disabled form while a submission is in flight",
+          "jsx": "<Cre8Form disabled>\n  <Cre8Field label=\"Company\" name=\"company\" />\n  <Cre8Button type=\"submit\" variant=\"primary\" text=\"Saving...\" />\n</Cre8Form>"
+        }
+      ]
     },
     {
       "name": "Cre8MultiSelect",
@@ -2065,12 +2326,6 @@
           "type": "string",
           "description": "The success field note that appears below the default field note"
         },
-        "selectedTagItems": {
-          "type": "string[]"
-        },
-        "dropdownOpen": {
-          "type": "boolean"
-        },
         "children": {
           "type": "React.ReactNode",
           "description": "Slotted content. Named slots (set slot=\"...\" on the child): fieldNote"
@@ -2080,7 +2335,12 @@
           "description": "Fires when a tag is added or removed. `event.detail.selectedItems` is the current selection."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "description": "Multi-select with options as a JSON items attribute; listen for multi-select-change (event.detail.selectedItems). It is not form-associated, so copy the selection into your form yourself",
+          "jsx": "<Cre8MultiSelect id=\"topics\" label=\"Topics you follow\" items='[\"Design\",\"Engineering\",\"Product\",\"Research\",\"Marketing\"]' preselectedItems='[\"Design\"]' />\n<script>\n  document.getElementById('topics').addEventListener('multi-select-change', (e) => {\n    console.log(e.detail.selectedItems);\n  });\n</script>"
+        }
+      ]
     },
     {
       "name": "Cre8RadioField",
@@ -2129,7 +2389,16 @@
           "description": "Slotted content."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "description": "Radio group with a legend and one option preselected",
+          "jsx": "<Cre8RadioField label=\"Delivery speed\">\n  <Cre8RadioFieldItem name=\"delivery\" value=\"standard\" label=\"Standard (5–7 business days)\" checked />\n  <Cre8RadioFieldItem name=\"delivery\" value=\"express\" label=\"Express (2 business days)\" />\n  <Cre8RadioFieldItem name=\"delivery\" value=\"overnight\" label=\"Overnight\" disabled />\n</Cre8RadioField>"
+        },
+        {
+          "description": "Data-driven radio group with an error note (items as a JSON attribute; or set the `items` JS property)",
+          "jsx": "<Cre8RadioField label=\"Preferred contact method\" name=\"contact\" isError fieldNote=\"Choose how we should reach you.\" fieldNoteIconName=\"error\" items='[{\"label\":\"Email\",\"value\":\"email\"},{\"label\":\"Phone\",\"value\":\"phone\"},{\"label\":\"Text message\",\"value\":\"sms\"}]' />"
+        }
+      ]
     },
     {
       "name": "Cre8RadioFieldItem",
@@ -2198,7 +2467,12 @@
           "description": "The type of form control (text, checkbox, radio, etc.)"
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "description": "Radio options inside their required cre8-radio-field parent",
+          "jsx": "<Cre8RadioField label=\"Billing cycle\">\n  <Cre8RadioFieldItem name=\"billing\" value=\"monthly\" label=\"Monthly\" checked />\n  <Cre8RadioFieldItem name=\"billing\" value=\"annual\" label=\"Annual (save 20%)\" />\n</Cre8RadioField>"
+        }
+      ]
     },
     {
       "name": "Cre8Select",
@@ -2266,7 +2540,7 @@
           "description": "Changes the component's treatment to represent a success state"
         },
         "type": {
-          "type": "\"select\"",
+          "type": "string",
           "description": "The type of form control (text, checkbox, radio, etc.)"
         },
         "children": {
@@ -2278,7 +2552,16 @@
           "description": "Fires when the selected option changes. `event.detail` is `{ name, value }`."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "description": "Select with options passed as a JSON items attribute (or set the `items` JS property)",
+          "jsx": "<Cre8Select label=\"Country\" name=\"country\" required items='[{\"label\":\"United States\",\"value\":\"us\"},{\"label\":\"Canada\",\"value\":\"ca\"},{\"label\":\"Mexico\",\"value\":\"mx\"}]' />"
+        },
+        {
+          "description": "Select with option groups and a field note, items set from JavaScript",
+          "jsx": "<Cre8Select id=\"timezone\" label=\"Time zone\" name=\"timezone\" fieldNote=\"Used for meeting reminders.\" />\n<script>\n  document.getElementById('timezone').items = [\n    { optGroupLabel: 'North America', options: [\n      { label: 'Eastern Time', value: 'America/New_York' },\n      { label: 'Pacific Time', value: 'America/Los_Angeles' }\n    ] },\n    { optGroupLabel: 'Europe', options: [\n      { label: 'London', value: 'Europe/London' },\n      { label: 'Berlin', value: 'Europe/Berlin' }\n    ] }\n  ];\n</script>"
+        }
+      ]
     },
     {
       "name": "Cre8SelectTile",
@@ -2296,7 +2579,10 @@
           "description": "Style variants\n- **bare** renders a select-tile without a border and without padding around the content\n- **horizontal** renders a select-tile with header, body, footer oriented in a row rather than a column\n- **horizontal-bare** renders a select-tile with header, body, footer\n  oriented in a row rather than a column without a border and without padding around the content"
         },
         "align": {
-          "type": "\"center\"",
+          "type": "string",
+          "values": [
+            "center"
+          ],
           "description": "Align variants\n<cre8-text-passage size=\"sm\">\n<ul>\n<li>**center** renders a select-tile that has center aligned content/text</li>\n</ul>\n</cre8-text-passage>"
         },
         "checked": {
@@ -2373,9 +2659,6 @@
         "isSuccess": {
           "type": "boolean",
           "description": "Radio item fieldnote isSuccess"
-        },
-        "shadowRootOptions": {
-          "type": "{ delegatesFocus: boolean; mode: ShadowRootMode; slotAssignment?: SlotAssignmentMode; }"
         },
         "defaultChecked": {
           "type": "boolean",
@@ -2458,10 +2741,13 @@
       "name": "Cre8Band",
       "tagName": "cre8-band",
       "category": "Layout",
-      "description": "Band component.",
+      "description": "A horizontal section with a subtle background and vertical padding that groups a run of page\ncontent. Put content such as a `cre8-layout-container`, `cre8-hero`, `cre8-grid`, cards,\nheadings or text in it as children. `variant=\"branded\"` gives it the brand background and puts\nits contents in inverse mode so they stay legible.",
       "props": {
         "variant": {
-          "type": "\"branded\"",
+          "type": "string",
+          "values": [
+            "branded"
+          ],
           "description": "Gradient variant\n<cre8-text-passage size=\"sm\">\n<ul>\n<li>**1** renders the band with the set gradient background</li>\n</ul>\n</cre8-text-passage>"
         },
         "fullHeight": {
@@ -2473,7 +2759,20 @@
           "description": "Slotted content."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "description": "Full-bleed band holding a constrained call-to-action section",
+          "jsx": "<Cre8Band>\n  <Cre8LayoutContainer>\n    <Cre8Heading type=\"headline-default\" tagVariant=\"h2\">Ready to get started?</Cre8Heading>\n    <Cre8TextPassage><p>Set up your workspace in minutes. No credit card required.</p></Cre8TextPassage>\n    <Cre8Button variant=\"primary\" text=\"Start free trial\" href=\"/signup\" />\n  </Cre8LayoutContainer>\n</Cre8Band>"
+        },
+        {
+          "description": "Branded band",
+          "jsx": "<Cre8Band variant=\"branded\">\n  <Cre8LayoutContainer>\n    <Cre8Heading type=\"headline-small\" tagVariant=\"h2\">Trusted by 4,000 teams worldwide</Cre8Heading>\n  </Cre8LayoutContainer>\n</Cre8Band>"
+        },
+        {
+          "description": "Branded band",
+          "jsx": "<Cre8Band variant=\"branded\" />"
+        }
+      ]
     },
     {
       "name": "Cre8Card",
@@ -2492,7 +2791,10 @@
           "description": "Style variants\n- **bare** renders a card without a border and without padding around the content\n- **horizontal** renders a card with header, body, footer oriented in a row rather than a column\n- **horizontal-bare** renders a card with header, body, footer oriented in a row rather than a column\n  without a border and without padding around the content"
         },
         "align": {
-          "type": "\"center\"",
+          "type": "string",
+          "values": [
+            "center"
+          ],
           "description": "Alignment variant\n- **center** renders a card that has center aligned content/text"
         },
         "fullHeight": {
@@ -2535,7 +2837,12 @@
           "description": "Slotted content."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "description": "Named container-query context around a grid of cards",
+          "jsx": "<Cre8Container name=\"plans\" type=\"inline-size\">\n  <Cre8Grid variant=\"3up\">\n    <Cre8GridItem><Cre8Card><Cre8Heading type=\"title-default\" tagVariant=\"h3\">Starter</Cre8Heading></Cre8Card></Cre8GridItem>\n    <Cre8GridItem><Cre8Card><Cre8Heading type=\"title-default\" tagVariant=\"h3\">Team</Cre8Heading></Cre8Card></Cre8GridItem>\n    <Cre8GridItem><Cre8Card><Cre8Heading type=\"title-default\" tagVariant=\"h3\">Enterprise</Cre8Heading></Cre8Card></Cre8GridItem>\n  </Cre8Grid>\n</Cre8Container>"
+        }
+      ]
     },
     {
       "name": "Cre8ContainerGrid",
@@ -2621,7 +2928,7 @@
       "name": "Cre8Grid",
       "tagName": "cre8-grid",
       "category": "Layout",
-      "description": "Grid component.",
+      "description": "A responsive CSS grid for laying out repeated items, such as cards or features, in columns. Put\n`cre8-grid-item` elements in it as children; `variant` picks the column pattern (for example\n`2up`, `3up`, `4up`), `gap` the gutter and `break` the breakpoints. Its breakpoints follow the\nviewport; use `cre8-container-grid` to respond to the container's own width instead.",
       "props": {
         "variant": {
           "type": "string",
@@ -2670,7 +2977,7 @@
       "name": "Cre8GridItem",
       "tagName": "cre8-grid-item",
       "category": "Layout",
-      "description": "Grid Item component.",
+      "description": "One cell of a `cre8-grid`; it must be a direct child of `cre8-grid`. Put any content (cards,\nfeatures, text, forms, charts, and so on) in it as children; `fullHeight` stretches it to the\nheight of its row.",
       "props": {
         "fullHeight": {
           "type": "boolean",
@@ -2681,13 +2988,18 @@
           "description": "Slotted content."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "description": "Grid items inside their required cre8-grid parent",
+          "jsx": "<Cre8Grid variant=\"2up\" gap=\"lg\">\n  <Cre8GridItem>\n    <Cre8Heading type=\"title-default\" tagVariant=\"h3\">Fast setup</Cre8Heading>\n    <Cre8TextPassage><p>Import your existing projects in one click.</p></Cre8TextPassage>\n  </Cre8GridItem>\n  <Cre8GridItem>\n    <Cre8Heading type=\"title-default\" tagVariant=\"h3\">Secure by default</Cre8Heading>\n    <Cre8TextPassage><p>Single sign-on and audit logs on every plan.</p></Cre8TextPassage>\n  </Cre8GridItem>\n</Cre8Grid>"
+        }
+      ]
     },
     {
       "name": "Cre8Hero",
       "tagName": "cre8-hero",
       "category": "Layout",
-      "description": "Hero component.",
+      "description": "A large banner for the top of a page: a background image (`imgSrc`, `imgAlt`) with a heading,\ntext and calls to action laid over it. Put that content (heading, text passage, buttons, button\ngroup, links, badges, or a short form) in it as children; `align` positions it over the image\nand `hasOverlay` darkens the image for legibility. For a title block without an image, use\n`cre8-page-header`.",
       "props": {
         "align": {
           "type": "string",
@@ -2720,16 +3032,24 @@
           "description": "Slotted content."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "description": "Hero with background image, heading, copy and call to action",
+          "jsx": "<Cre8Hero imgSrc=\"/images/hero-team-planning.jpg\" imgAlt=\"A product team planning around a whiteboard\" align=\"left\" hasOverlay>\n  <Cre8Heading type=\"display-default\" tagVariant=\"h1\">Plan, track and ship together</Cre8Heading>\n  <Cre8TextPassage size=\"large\"><p>One workspace for roadmaps, sprints and releases.</p></Cre8TextPassage>\n  <Cre8Button variant=\"primary\" text=\"Get started\" href=\"/signup\" />\n</Cre8Hero>"
+        }
+      ]
     },
     {
       "name": "Cre8Layout",
       "tagName": "cre8-layout",
       "category": "Layout",
-      "description": "Layout component.",
+      "description": "A page layout grid that arranges `cre8-layout-section` columns: stacked on small screens, and a\nmain column with a right-hand sidebar on large screens (`variant=\"left-sidebar\"` puts the\nsidebar on the left). Put one `cre8-layout-section` per column in it as children.",
       "props": {
         "variant": {
-          "type": "\"left-sidebar\"",
+          "type": "string",
+          "values": [
+            "left-sidebar"
+          ],
           "description": "Style variants\n<cre8-text-passage size=\"sm\">\n<ul>\n<li>Default is a right sidebar</li>\n<li>**left-sidebar** formats the first `layout-section` component as a left sidebar</li>\n</ul>\n</cre8-text-passage>"
         },
         "children": {
@@ -2737,13 +3057,26 @@
           "description": "Slotted content."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "description": "Page shell with header, main content and footer",
+          "jsx": "<Cre8Layout>\n  <Cre8Header>\n    <Cre8PrimaryNav>\n      <Cre8PrimaryNavItem text=\"Home\" href=\"/\" ariaCurrent=\"page\" />\n      <Cre8PrimaryNavItem text=\"Pricing\" href=\"/pricing\" />\n    </Cre8PrimaryNav>\n  </Cre8Header>\n  <Cre8Main>\n    <Cre8LayoutContainer>\n      <Cre8Heading type=\"headline-large\" tagVariant=\"h1\">Welcome back</Cre8Heading>\n    </Cre8LayoutContainer>\n  </Cre8Main>\n  <Cre8Footer>\n    <Cre8TextPassage size=\"small\"><p>© 2026 Acme Inc.</p></Cre8TextPassage>\n  </Cre8Footer>\n</Cre8Layout>"
+        },
+        {
+          "description": "Two-column layout with a left sidebar (first section is the sidebar)",
+          "jsx": "<Cre8Layout variant=\"left-sidebar\">\n  <Cre8LayoutSection>\n    <Cre8TertiaryNav>\n      <Cre8TertiaryNavItem href=\"/settings/profile\" isCurrent>Profile</Cre8TertiaryNavItem>\n      <Cre8TertiaryNavItem href=\"/settings/billing\">Billing</Cre8TertiaryNavItem>\n    </Cre8TertiaryNav>\n  </Cre8LayoutSection>\n  <Cre8LayoutSection>\n    <Cre8Heading type=\"headline-default\" tagVariant=\"h1\">Profile</Cre8Heading>\n  </Cre8LayoutSection>\n</Cre8Layout>"
+        },
+        {
+          "description": "Left Sidebar layout",
+          "jsx": "<Cre8Layout variant=\"left-sidebar\" />"
+        }
+      ]
     },
     {
       "name": "Cre8LayoutContainer",
       "tagName": "cre8-layout-container",
       "category": "Layout",
-      "description": "Layout Container component.",
+      "description": "Constrains content to the site's maximum width, centers it and adds side padding. Wrap page\ncontent in it inside `cre8-main`, `cre8-band` or a `cre8-layout-section`; it accepts any\ncomponents as children. `cre8-header`, `cre8-footer` and `cre8-hero` already wrap their content\nin one.",
       "props": {
         "fullHeight": {
           "type": "boolean",
@@ -2754,16 +3087,24 @@
           "description": "Slotted content."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "description": "Width-constrained container with page gutters",
+          "jsx": "<Cre8LayoutContainer>\n  <Cre8Heading type=\"headline-default\" tagVariant=\"h2\">Recent projects</Cre8Heading>\n  <Cre8TextPassage><p>Pick up where you left off.</p></Cre8TextPassage>\n</Cre8LayoutContainer>"
+        }
+      ]
     },
     {
       "name": "Cre8LayoutSection",
       "tagName": "cre8-layout-section",
       "category": "Layout",
-      "description": "Layout Section component.",
+      "description": "One column of a `cre8-layout`, such as the main column or the sidebar. Put any page content in\nit as children; `behavior=\"sticky\"` keeps it on screen while the page scrolls (offset by `top`),\nand `fullHeight` stretches it to the height of its row.",
       "props": {
         "behavior": {
-          "type": "\"sticky\"",
+          "type": "string",
+          "values": [
+            "sticky"
+          ],
           "description": "Behavioral variants\n- **sticky** allows the layout section to stick to the screen until the\n  section reaches the bottom of the layout or the next layout section."
         },
         "top": {
@@ -2780,26 +3121,36 @@
           "description": "Slotted content."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "description": "Content column beside a sticky sidebar section",
+          "jsx": "<Cre8Layout>\n  <Cre8LayoutSection>\n    <Cre8Heading type=\"headline-default\" tagVariant=\"h1\">Order 10482</Cre8Heading>\n    <Cre8TextPassage><p>Shipped on March 3 via UPS Ground.</p></Cre8TextPassage>\n  </Cre8LayoutSection>\n  <Cre8LayoutSection behavior=\"sticky\" top=\"2rem\">\n    <Cre8Card>\n      <Cre8Heading type=\"title-default\" tagVariant=\"h2\">Order summary</Cre8Heading>\n      <Cre8TextPassage><p>Total: $128.40</p></Cre8TextPassage>\n    </Cre8Card>\n  </Cre8LayoutSection>\n</Cre8Layout>"
+        }
+      ]
     },
     {
       "name": "Cre8LinelengthContainer",
       "tagName": "cre8-linelength-container",
       "category": "Layout",
-      "description": "Linelength Container component.",
+      "description": "Limits its content to a comfortable reading line length (the `--cre8-l-linelength-width` token).\nWrap long-form text (headings, text passages, lists, links, inline alerts) in it as children;\nuse `cre8-layout-container` for the overall page width instead.",
       "props": {
         "children": {
           "type": "React.ReactNode",
           "description": "Slotted content."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "description": "Readable line length for long-form prose",
+          "jsx": "<Cre8LinelengthContainer>\n  <Cre8Heading type=\"headline-default\" tagVariant=\"h2\">Our privacy commitment</Cre8Heading>\n  <Cre8TextPassage>\n    <p>We collect only the data needed to run your account, never sell it, and let you export or delete it at any time from your settings.</p>\n  </Cre8TextPassage>\n</Cre8LinelengthContainer>"
+        }
+      ]
     },
     {
       "name": "Cre8Main",
       "tagName": "cre8-main",
       "category": "Layout",
-      "description": "Main component.",
+      "description": "The page's main content region, rendered as a `<main>` landmark; use one per page, between\n`cre8-header` and `cre8-footer`. Put page sections in it as children: `cre8-band`, `cre8-layout-\ncontainer`, `cre8-hero`, `cre8-page-header`, `cre8-section`, cards, forms and so on.",
       "props": {
         "fullHeight": {
           "type": "boolean",
@@ -2810,7 +3161,12 @@
           "description": "Slotted content."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "description": "Main landmark holding the page content",
+          "jsx": "<Cre8Main>\n  <Cre8LayoutContainer>\n    <Cre8PageHeader heading=\"Billing\">Manage your plan, payment method and invoices.</Cre8PageHeader>\n  </Cre8LayoutContainer>\n</Cre8Main>"
+        }
+      ]
     },
     {
       "name": "Cre8Section",
@@ -2827,13 +3183,22 @@
           "description": "Slotted content. Named slots (set slot=\"...\" on the child): header"
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "description": "Section with a headline and body content",
+          "jsx": "<Cre8Section headline=\"Frequently asked questions\">\n  <Cre8TextPassage>\n    <p>Can't find what you're looking for? Contact our support team any time.</p>\n  </Cre8TextPassage>\n</Cre8Section>"
+        },
+        {
+          "description": "Section with a custom header slot",
+          "jsx": "<Cre8Section>\n  <Cre8Heading slot=\"header\" type=\"headline-small\" tagVariant=\"h2\">Team members</Cre8Heading>\n  <Cre8TextPassage><p>Invite colleagues and manage their roles.</p></Cre8TextPassage>\n</Cre8Section>"
+        }
+      ]
     },
     {
       "name": "Cre8Feature",
       "tagName": "cre8-feature",
       "category": "Marketing",
-      "description": "Feature component.",
+      "description": "A marketing block that pairs body content with an optional image: a heading, text and calls to\naction next to an image set with `imgSrc` and `imgAlt` (the image renders only when `imgAlt` is\nset). Put the body content (heading, text passage, buttons, links, badges, icon) in it as\nchildren; features are often repeated inside a `cre8-grid`. For a full-width banner with a\nbackground image, use `cre8-hero`.",
       "props": {
         "inverted": {
           "type": "boolean",
@@ -2856,13 +3221,22 @@
           "description": "Slotted content."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "description": "Feature with image, heading, copy and link",
+          "jsx": "<Cre8Feature imgSrc=\"/images/feature-reporting.png\" imgAlt=\"Dashboard showing weekly revenue by region\" aspectRatio=\"4/3\">\n  <Cre8Heading type=\"headline-small\" tagVariant=\"h2\">Reports that build themselves</Cre8Heading>\n  <Cre8TextPassage><p>Schedule weekly summaries and share them with stakeholders automatically.</p></Cre8TextPassage>\n  <Cre8Link href=\"/features/reporting\" ctaLink>Explore reporting</Cre8Link>\n</Cre8Feature>"
+        },
+        {
+          "description": "Inverted feature for dark backgrounds",
+          "jsx": "<Cre8Feature inverted imgSrc=\"/images/feature-mobile.png\" imgAlt=\"The mobile app on a phone\">\n  <Cre8Heading type=\"headline-small\" tagVariant=\"h2\" inverted>Take it with you</Cre8Heading>\n  <Cre8TextPassage inverted><p>Approve requests and reply to comments from anywhere.</p></Cre8TextPassage>\n</Cre8Feature>"
+        }
+      ]
     },
     {
       "name": "Cre8PageHeader",
       "tagName": "cre8-page-header",
       "category": "Marketing",
-      "description": "Page Header component.",
+      "description": "The title block at the top of a page: renders `heading` as the page's `<h1>`, with a description\narea below it. Put supporting content (text passage, breadcrumbs, badges, tags, buttons) in the\ndefault slot, and small items such as a badge or tooltip after the title in the `titleAfter`\nslot. Use one per page; for headings within the page use `cre8-heading`.",
       "props": {
         "heading": {
           "type": "string",
@@ -2874,7 +3248,16 @@
           "description": "Slotted content. Named slots (set slot=\"...\" on the child): titleAfter"
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "description": "Page header with title and description",
+          "jsx": "<Cre8PageHeader heading=\"Account settings\">Update your profile, password and notification preferences.</Cre8PageHeader>"
+        },
+        {
+          "description": "Page header with a badge after the title",
+          "jsx": "<Cre8PageHeader heading=\"Quarterly report\">\n  <Cre8Badge slot=\"titleAfter\" status=\"info\" text=\"Draft\" />\n  Q3 results for the North America region.\n</Cre8PageHeader>"
+        }
+      ]
     },
     {
       "name": "Cre8Icon",
@@ -2884,7 +3267,7 @@
       "props": {
         "focusable": {
           "type": "boolean",
-          "description": "Focusable"
+          "description": "Sets `focusable=\"true\"` on the rendered `<svg>` so it can take keyboard focus\n(legacy IE/Edge behaviour). Defaults to `false`, keeping decorative icons out of\nthe tab order. Applies to icons rendered from `name`; raw `svg` markup is left as passed."
         },
         "name": {
           "type": "string",
@@ -2896,21 +3279,29 @@
         },
         "iconUrl": {
           "type": "string",
-          "default": "iconSprite",
-          "description": "Icon path\n1) This points to the file where the icon sprite lives\n2) This method of pathing will soon be depricated"
+          "description": "URL of an external icon sprite. When set (or when `window.Cre8_ICON_URL` is set)\nthe icon renders `<use href=\"{iconUrl}#{name}\">`, which only works for a\nsame-origin sprite. Leave unset to inline the symbol from the bundled sprite."
         },
         "iconTitle": {
           "type": "string",
           "description": "Icon Title, this string is used for the aira-label of the svg"
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "description": "Decorative icon from the bundled sprite",
+          "jsx": "<Cre8Icon name=\"calendar\" />"
+        },
+        {
+          "description": "Meaningful icon with an accessible label",
+          "jsx": "<Cre8Icon name=\"warning\" iconTitle=\"Warning\" />"
+        }
+      ]
     },
     {
       "name": "Cre8Logo",
       "tagName": "cre8-logo",
       "category": "Media",
-      "description": "Logo component.",
+      "description": "The brand logo, rendered as a link to `href` (typically the home page); place it in\n`cre8-header`, `cre8-footer` or `cre8-nav-container`. Note that the current template renders an\nempty anchor with no slot, so child content is not displayed.",
       "props": {
         "href": {
           "type": "string",
@@ -2921,7 +3312,12 @@
           "description": "Slotted content."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "description": "Brand logo link to the home page",
+          "jsx": "<Cre8Logo href=\"/\" />"
+        }
+      ]
     },
     {
       "name": "Cre8Breadcrumbs",
@@ -2943,46 +3339,68 @@
           "description": "Slotted content."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "description": "Breadcrumb trail ending in the current page",
+          "jsx": "<Cre8Breadcrumbs>\n  <Cre8BreadcrumbsItem><Cre8TextLink href=\"/\">Home</Cre8TextLink></Cre8BreadcrumbsItem>\n  <Cre8BreadcrumbsItem><Cre8TextLink href=\"/settings\">Settings</Cre8TextLink></Cre8BreadcrumbsItem>\n  <Cre8BreadcrumbsItem>Billing</Cre8BreadcrumbsItem>\n</Cre8Breadcrumbs>"
+        },
+        {
+          "description": "Data-driven breadcrumbs via a JSON items attribute (or the `items` JS property); omit href on the current page",
+          "jsx": "<Cre8Breadcrumbs items='[{\"text\":\"Home\",\"href\":\"/\"},{\"text\":\"Products\",\"href\":\"/products\"},{\"text\":\"Wireless headphones\"}]' />"
+        }
+      ]
     },
     {
       "name": "Cre8BreadcrumbsItem",
       "tagName": "cre8-breadcrumbs-item",
       "category": "Navigation",
-      "description": "Breadcrumbs Item component.",
+      "description": "One step in a `cre8-breadcrumbs` trail; it takes the `listitem` role and draws the separator\ncaret after its content. Put a `cre8-link` or `cre8-text-link` in it for earlier steps, and\nplain text for the current page.",
       "props": {
         "children": {
           "type": "React.ReactNode",
           "description": "Slotted content."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "description": "Breadcrumb items inside their required cre8-breadcrumbs parent",
+          "jsx": "<Cre8Breadcrumbs>\n  <Cre8BreadcrumbsItem><Cre8Link href=\"/docs\">Docs</Cre8Link></Cre8BreadcrumbsItem>\n  <Cre8BreadcrumbsItem>Getting started</Cre8BreadcrumbsItem>\n</Cre8Breadcrumbs>"
+        }
+      ]
     },
     {
       "name": "Cre8Footer",
       "tagName": "cre8-footer",
       "category": "Navigation",
-      "description": "Footer component.",
+      "description": "The page footer, rendered as a `<footer>` with the `contentinfo` role; use one per page, at the\nbottom. Put its main content (link lists, text, logo, utility nav) in the default slot, and\noptional rows above and below it in the `top` and `bottom` slots; each row is wrapped in a\n`cre8-layout-container`.",
       "props": {
         "children": {
           "type": "React.ReactNode",
           "description": "Slotted content. Named slots (set slot=\"...\" on the child): top, bottom"
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "description": "Site footer with top, main and bottom regions",
+          "jsx": "<Cre8Footer>\n  <Cre8UtilityNav slot=\"top\">\n    <Cre8UtilityNavItem text=\"Help center\" href=\"/help\" />\n    <Cre8UtilityNavItem text=\"Contact us\" href=\"/contact\" />\n  </Cre8UtilityNav>\n  <Cre8TextPassage size=\"small\"><p>Acme helps teams plan and ship software together.</p></Cre8TextPassage>\n  <Cre8TextPassage slot=\"bottom\" size=\"small\"><p>© 2026 Acme Inc. All rights reserved.</p></Cre8TextPassage>\n</Cre8Footer>"
+        }
+      ]
     },
     {
       "name": "Cre8GlobalNav",
       "tagName": "cre8-global-nav",
       "category": "Navigation",
-      "description": "Global Nav component.",
+      "description": "A global navigation bar, rendered as a `<nav>` landmark (labelled by `navAriaLabel`, default\n\"global\") around a list of links. Put `cre8-global-nav-item` elements in it as children and\nplace it in `cre8-header` or a `cre8-nav-container`; `behavior` and `inverted` adjust its layout\nand colors. Use `cre8-primary-nav` for the site's main section navigation and `cre8-utility-nav`\nfor small utility links.",
       "props": {
         "inverted": {
           "type": "boolean",
           "description": "Inverted variant\n1) Used for dark backgrounds"
         },
         "behavior": {
-          "type": "\"side-by-side\"",
+          "type": "string",
+          "values": [
+            "side-by-side"
+          ],
           "description": "Behavior variant\n<cre8-text-passage size=\"sm\">\n<ul>\n<li>**side-by-side** keeps the primary nav item always in a horizontal pattern</li>\n</ul>\n</cre8-text-passage>"
         },
         "navAriaLabel": {
@@ -2995,13 +3413,18 @@
           "description": "Slotted content."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "description": "Global navigation across a family of sites",
+          "jsx": "<Cre8GlobalNav navAriaLabel=\"Acme sites\">\n  <Cre8GlobalNavItem text=\"Personal\" href=\"/personal\" />\n  <Cre8GlobalNavItem text=\"Business\" href=\"/business\" />\n  <Cre8GlobalNavItem text=\"Developers\" href=\"/developers\" />\n</Cre8GlobalNav>"
+        }
+      ]
     },
     {
       "name": "Cre8GlobalNavItem",
       "tagName": "cre8-global-nav-item",
       "category": "Navigation",
-      "description": "Global Nav Item component.",
+      "description": "One link in a `cre8-global-nav`. Its label is the `text` prop and its target is `href`;\n`itemBefore` and `itemAfter` hold an icon, badge or tag beside the label. With `megaMenu` set it\nrenders a toggle button instead of a link.",
       "props": {
         "text": {
           "type": "string",
@@ -3042,7 +3465,7 @@
       "name": "Cre8Header",
       "tagName": "cre8-header",
       "category": "Navigation",
-      "description": "Header component.",
+      "description": "The page header (`<header>`); use one per page, at the top. Put the logo, navigation and header\nactions in the default slot, an optional row above it (alerts, utility links) in `top`, and an\noptional row below it (primary nav, breadcrumbs, tabs) in `bottom`; each row is wrapped in a\n`cre8-layout-container`.",
       "props": {
         "isActive": {
           "type": "boolean",
@@ -3053,7 +3476,16 @@
           "description": "Slotted content. Named slots (set slot=\"...\" on the child): top, bottom"
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "description": "Site header with utility links on top and primary navigation",
+          "jsx": "<Cre8Header>\n  <Cre8UtilityNav slot=\"top\">\n    <Cre8UtilityNavItem text=\"Support\" href=\"/support\" />\n    <Cre8UtilityNavItem text=\"Sign in\" href=\"/login\" />\n  </Cre8UtilityNav>\n  <Cre8PrimaryNav>\n    <Cre8PrimaryNavItem text=\"Products\" href=\"/products\" ariaCurrent=\"page\" />\n    <Cre8PrimaryNavItem text=\"Solutions\" href=\"/solutions\" />\n    <Cre8PrimaryNavItem text=\"Pricing\" href=\"/pricing\" />\n  </Cre8PrimaryNav>\n</Cre8Header>"
+        },
+        {
+          "description": "Header with breadcrumbs in the bottom row",
+          "jsx": "<Cre8Header>\n  <Cre8PrimaryNav>\n    <Cre8PrimaryNavItem text=\"Dashboard\" href=\"/dashboard\" />\n    <Cre8PrimaryNavItem text=\"Reports\" href=\"/reports\" ariaCurrent=\"page\" />\n  </Cre8PrimaryNav>\n  <Cre8Breadcrumbs slot=\"bottom\">\n    <Cre8BreadcrumbsItem><Cre8TextLink href=\"/reports\">Reports</Cre8TextLink></Cre8BreadcrumbsItem>\n    <Cre8BreadcrumbsItem>Q3 revenue</Cre8BreadcrumbsItem>\n  </Cre8Breadcrumbs>\n</Cre8Header>"
+        }
+      ]
     },
     {
       "name": "Cre8Link",
@@ -3135,13 +3567,22 @@
           "description": "Slotted content. Named slots (set slot=\"...\" on the child): badge"
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "description": "Standalone link",
+          "jsx": "<Cre8Link href=\"/pricing\">View pricing</Cre8Link>"
+        },
+        {
+          "description": "Call-to-action link with trailing arrow and a count badge",
+          "jsx": "<Cre8Link href=\"/inbox\" ctaLink>Open inbox<Cre8Badge slot=\"badge\" status=\"info\" variant=\"light\" text=\"12\" /></Cre8Link>"
+        }
+      ]
     },
     {
       "name": "Cre8LinkList",
       "tagName": "cre8-link-list",
       "category": "Navigation",
-      "description": "Link List component.",
+      "description": "A list of navigation links, such as related links, a footer column or a sidebar menu. Compose it\nfrom `cre8-link-list-item` children, or set `items` to generate them; `behavior` lays the links\nout horizontally, and `variant`, `size`, `spacing` and `inverted` adjust their look. For a list\nof ordinary content use `cre8-list`.",
       "props": {
         "behavior": {
           "type": "string",
@@ -3156,11 +3597,17 @@
           "description": "Inverted variant\n1. Used for dark backgrounds"
         },
         "size": {
-          "type": "\"sm\"",
+          "type": "string",
+          "values": [
+            "sm"
+          ],
           "description": "Size variants\n- **sm** renders a link list with a smaller typography"
         },
         "spacing": {
-          "type": "\"condensed\"",
+          "type": "string",
+          "values": [
+            "condensed"
+          ],
           "description": "Spacing between link list items\n- **condensed** renders a link list with a more compact display"
         },
         "variant": {
@@ -3191,7 +3638,7 @@
       "name": "Cre8LinkListItem",
       "tagName": "cre8-link-list-item",
       "category": "Navigation",
-      "description": "Link List Item component.",
+      "description": "One link in a `cre8-link-list`, rendered as a list item containing an anchor to `href`. Put the\nlink label in the default slot (the `text` prop is not rendered) and optional icons or badges in\n`itemBefore` and `itemAfter`; `isActive` marks the current page.",
       "props": {
         "text": {
           "type": "string",
@@ -3221,14 +3668,19 @@
       "name": "Cre8NavContainer",
       "tagName": "cre8-nav-container",
       "category": "Navigation",
-      "description": "Nav Container component.",
+      "description": "Holds the header navigation that collapses into the small-screen menu: below the large\nbreakpoint it is a full-width panel under the header, and from that breakpoint up it lays its\nchildren out in a row. Place it in `cre8-header` and put `cre8-primary-nav`, `cre8-utility-nav`,\n`cre8-global-nav`, a search field or buttons in it as children.",
       "props": {
         "children": {
           "type": "React.ReactNode",
           "description": "Slotted content."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "description": "Collapsible nav region in a header grouping primary and utility navigation",
+          "jsx": "<Cre8Header>\n  <Cre8NavContainer>\n    <Cre8PrimaryNav>\n      <Cre8PrimaryNavItem text=\"Features\" href=\"/features\" />\n      <Cre8PrimaryNavItem text=\"Pricing\" href=\"/pricing\" />\n    </Cre8PrimaryNav>\n    <Cre8UtilityNav>\n      <Cre8UtilityNavItem text=\"Sign in\" href=\"/login\" />\n    </Cre8UtilityNav>\n  </Cre8NavContainer>\n</Cre8Header>"
+        }
+      ]
     },
     {
       "name": "Cre8Pagination",
@@ -3259,23 +3711,12 @@
           "description": "Controls how many page buttons are displayVarianted on the page\nat once, if container size permits. recommended max = 5 pages"
         },
         "hideLastAndFirstButtons": {
-          "type": "boolean"
+          "type": "boolean",
+          "description": "Hides the First Page and Last Page buttons, leaving only the Previous and\nNext buttons around the page numbers."
         },
         "currentPage": {
           "type": "number",
           "description": "The currently active page (1-based). Setting it programmatically navigates the pagination."
-        },
-        "elementDefinitions": {
-          "type": "{ 'cre8-button': typeof Cre8Button; }"
-        },
-        "windowWidth": {
-          "type": "number"
-        },
-        "buttons": {
-          "type": "(typeof Cre8Button)[]"
-        },
-        "maxVisiblePages": {
-          "type": "number"
         },
         "children": {
           "type": "React.ReactNode",
@@ -3286,20 +3727,32 @@
           "description": "Fires when the page changes. `event.detail` is `{ buttonName, value }` where `value` is the new current page."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "description": "Pagination for 240 results, 20 per page (listen for `pagination-change`)",
+          "jsx": "<Cre8Pagination totalResults=\"240\" pageSize=\"20\" currentPage=\"1\" />"
+        },
+        {
+          "description": "Compact pagination without first/last buttons",
+          "jsx": "<Cre8Pagination totalResults=\"48\" pageSize=\"6\" currentPage=\"3\" visiblePages=\"3\" display=\"compact\" hideLastAndFirstButtons />"
+        }
+      ]
     },
     {
       "name": "Cre8PrimaryNav",
       "tagName": "cre8-primary-nav",
       "category": "Navigation",
-      "description": "Primary Nav component.",
+      "description": "The site's main navigation, rendered as a `<nav>` landmark (labelled by `navAriaLabel`, default\n\"main\") around a list of links. Put `cre8-primary-nav-item` elements in it as children and place\nit in `cre8-header` (or its `bottom` slot) or a `cre8-nav-container`; `behavior` and `inverted`\nadjust its layout and colors.",
       "props": {
         "inverted": {
           "type": "boolean",
           "description": "Inverted variant\n1) Used for dark backgrounds"
         },
         "behavior": {
-          "type": "\"side-by-side\"",
+          "type": "string",
+          "values": [
+            "side-by-side"
+          ],
           "description": "Behavior variant\n<cre8-text-passage size=\"sm\">\n<ul>\n<li>**side-by-side** keeps the primary nav item always in a horizontal pattern</li>\n</ul>\n</cre8-text-passage>"
         },
         "navAriaLabel": {
@@ -3312,13 +3765,22 @@
           "description": "Slotted content."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "description": "Primary navigation with the current page marked",
+          "jsx": "<Cre8PrimaryNav>\n  <Cre8PrimaryNavItem text=\"Overview\" href=\"/\" ariaCurrent=\"page\" />\n  <Cre8PrimaryNavItem text=\"Projects\" href=\"/projects\" />\n  <Cre8PrimaryNavItem text=\"Team\" href=\"/team\" />\n</Cre8PrimaryNav>"
+        },
+        {
+          "description": "Side-by-side primary navigation",
+          "jsx": "<Cre8PrimaryNav behavior=\"side-by-side\">\n  <Cre8PrimaryNavItem text=\"Docs\" href=\"/docs\" />\n  <Cre8PrimaryNavItem text=\"API\" href=\"/api\" />\n</Cre8PrimaryNav>"
+        }
+      ]
     },
     {
       "name": "Cre8PrimaryNavItem",
       "tagName": "cre8-primary-nav-item",
       "category": "Navigation",
-      "description": "Primary Nav Item component.",
+      "description": "One entry in a `cre8-primary-nav`. By default it is a link labelled by the `text` prop and\npointing at `href`; with `megaMenu` set it becomes a toggle button that opens a panel showing\nits default-slot content, such as a `cre8-submenu`. `itemBefore` and `itemAfter` hold an icon,\nbadge or tag beside the label.",
       "props": {
         "text": {
           "type": "string",
@@ -3359,10 +3821,13 @@
       "name": "Cre8Tab",
       "tagName": "cre8-tab",
       "category": "Navigation",
-      "description": "Tab component.",
+      "description": "One tab button in a `cre8-tabs` set; place it in the tabs' default slot, paired by order with a\n`cre8-tab-panel` in the `panel` slot. Put the tab label, optionally with an icon, badge or tag,\nin it as children; `cre8-tabs` sets `isActive`, `index` and `ariaLabelledBy` for you.",
       "props": {
         "size": {
-          "type": "\"sm\"",
+          "type": "string",
+          "values": [
+            "sm"
+          ],
           "description": "Tab sizes\n- **default** displays the tab text with cre8-typography-label-default\n- **sm** displays the tab text with cre8-typography-label-small and decrease padding\n\n_*This property is dynamically set_"
         },
         "index": {
@@ -3386,13 +3851,18 @@
           "description": "Fires when the tab is clicked. `event.detail.index` is the tab's index."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "description": "Tabs inside their required cre8-tabs parent, each paired with a panel",
+          "jsx": "<Cre8Tabs>\n  <Cre8Tab>Details</Cre8Tab>\n  <Cre8Tab>Reviews</Cre8Tab>\n  <Cre8TabPanel slot=\"panel\"><Cre8TextPassage><p>Noise-cancelling, 30-hour battery.</p></Cre8TextPassage></Cre8TabPanel>\n  <Cre8TabPanel slot=\"panel\"><Cre8TextPassage><p>4.6 out of 5 from 1,284 reviews.</p></Cre8TextPassage></Cre8TabPanel>\n</Cre8Tabs>"
+        }
+      ]
     },
     {
       "name": "Cre8TabPanel",
       "tagName": "cre8-tab-panel",
       "category": "Navigation",
-      "description": "Tab Panel component.",
+      "description": "The content panel for one tab in a `cre8-tabs` set; place it in the tabs' `panel` slot, in the\nsame order as its `cre8-tab`. Put any content in it as children; only the active panel is shown,\nand `cre8-tabs` manages `isActive` and `index`.",
       "props": {
         "index": {
           "type": "number",
@@ -3411,7 +3881,12 @@
           "description": "Slotted content."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "description": "Tab panels in the panel slot of cre8-tabs, matched to tabs by order",
+          "jsx": "<Cre8Tabs size=\"sm\">\n  <Cre8Tab>Activity</Cre8Tab>\n  <Cre8Tab>Settings</Cre8Tab>\n  <Cre8TabPanel slot=\"panel\"><Cre8TextPassage><p>No activity in the last 30 days.</p></Cre8TextPassage></Cre8TabPanel>\n  <Cre8TabPanel slot=\"panel\"><Cre8TextPassage><p>Notifications are turned on.</p></Cre8TextPassage></Cre8TabPanel>\n</Cre8Tabs>"
+        }
+      ]
     },
     {
       "name": "Cre8Tabs",
@@ -3420,7 +3895,10 @@
       "description": "Tabs are used to quickly navigate back and forth between views.\nThe Tab design and interaction varies depending on the requirements for your organization and project.\nStandardizing on the best individual controls will improve usability and reduce development and QA time.\n\nCreate a standard set of Tab controls:\nPrimary Tabs (for system navigation), Secondary Tabs (for sub navigation within a screen).\n\n## Usability Guidelines\n- The selected Tab should be visually differentiated from the other Tabs.\n  The deselected Tabs should still look enabled.\n  Dimming the other Tabs decreases the legibility of items that are actually active and clickable.\n- There must be a minimum of 2 Tabs.\n- Showing status in a Tab is non-standard (such as 0%, 10%).\n- Tab labels and content should be parallel, with the exception of a Summary or Overview Tab\n  which can be a rollup of content across other Tabs.\n- Keep the font size of the Tabs the same.\n  If the Tabs are a fixed width and one of the labels is too long,\n  don't resize the text to fit and consider wrapping text to a second line.\n- If possible, don't truncate text because it makes it harder to understand what's in the Tab.\n- Try not to use more than six Tabs to keep the UI uncluttered.\n- Do not stack Tabs on top of each other, and do not nest Tabs within Tabs.\n  Find alternate ways of navigating page hierarchy.",
       "props": {
         "size": {
-          "type": "\"sm\"",
+          "type": "string",
+          "values": [
+            "sm"
+          ],
           "description": "Tab sizes\n- **default** displays the cre8-tab text with cre8-typography-label-default\n- **sm** displays the cre8-tab text with cre8-typography-label-small"
         },
         "items": {
@@ -3454,21 +3932,6 @@
           "type": "boolean",
           "description": "Query the document direction value\n\n_*This property is dynamically set_"
         },
-        "handleScroll": {
-          "type": "string"
-        },
-        "handleResize": {
-          "type": "string"
-        },
-        "setIsStart": {
-          "type": "string"
-        },
-        "setIsEnd": {
-          "type": "string"
-        },
-        "emitEvent": {
-          "type": "string"
-        },
         "tabId": {
           "type": "string",
           "description": "Auto Increment id to sync tab and tab panel\n\n_*This property is dynamically set_"
@@ -3482,13 +3945,22 @@
           "description": "Fires when the active tab changes. `event.detail` is `{ value, activeTabIndex }`."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "description": "Tab set: cre8-tab children in the default slot, cre8-tab-panel children in the panel slot",
+          "jsx": "<Cre8Tabs activeIndex=\"0\">\n  <Cre8Tab>Directory</Cre8Tab>\n  <Cre8Tab>Time off</Cre8Tab>\n  <Cre8Tab>Onboarding</Cre8Tab>\n  <Cre8TabPanel slot=\"panel\"><Cre8TextPassage><p>142 people across 9 teams.</p></Cre8TextPassage></Cre8TabPanel>\n  <Cre8TabPanel slot=\"panel\"><Cre8TextPassage><p>3 requests awaiting approval.</p></Cre8TextPassage></Cre8TabPanel>\n  <Cre8TabPanel slot=\"panel\"><Cre8TextPassage><p>2 new hires start Monday.</p></Cre8TextPassage></Cre8TabPanel>\n</Cre8Tabs>"
+        },
+        {
+          "description": "Data-driven tabs with a full-width rule, via a JSON items attribute (or the `items` JS property); content is plain text",
+          "jsx": "<Cre8Tabs fullWidth items='[{\"label\":\"Monthly\",\"content\":\"Billed every month. Cancel any time.\"},{\"label\":\"Annual\",\"content\":\"Billed once a year. Two months free.\"}]' />"
+        }
+      ]
     },
     {
       "name": "Cre8TertiaryNav",
       "tagName": "cre8-tertiary-nav",
       "category": "Navigation",
-      "description": "Tertiary Nav component.",
+      "description": "A local navigation list for moving between sibling pages or sections, rendered as a `<nav>`\nlandmark (labelled by `navAriaLabel`, default \"tertiary\"). Put `cre8-tertiary-nav-item` elements\nin it as children; `fullWidth` stretches it to its container.",
       "props": {
         "fullWidth": {
           "type": "boolean",
@@ -3504,13 +3976,18 @@
           "description": "Slotted content."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "description": "In-page section navigation with the current item marked",
+          "jsx": "<Cre8TertiaryNav navAriaLabel=\"Account settings\">\n  <Cre8TertiaryNavItem href=\"/settings/profile\" isCurrent>Profile</Cre8TertiaryNavItem>\n  <Cre8TertiaryNavItem href=\"/settings/security\">Security</Cre8TertiaryNavItem>\n  <Cre8TertiaryNavItem href=\"/settings/notifications\">Notifications</Cre8TertiaryNavItem>\n</Cre8TertiaryNav>"
+        }
+      ]
     },
     {
       "name": "Cre8TertiaryNavItem",
       "tagName": "cre8-tertiary-nav-item",
       "category": "Navigation",
-      "description": "Tertiary Nav Item component.",
+      "description": "One link in a `cre8-tertiary-nav`, pointing at `href`. Put the label, optionally with an icon or\nbadge, or a nested `cre8-tertiary-nav` for a sub-level, in it as children; clicking it marks it\n`isCurrent` (`aria-current=\"page\"`) and clears its siblings.",
       "props": {
         "href": {
           "type": "string",
@@ -3525,13 +4002,18 @@
           "description": "Slotted content."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "description": "Tertiary nav items inside their required cre8-tertiary-nav parent",
+          "jsx": "<Cre8TertiaryNav>\n  <Cre8TertiaryNavItem href=\"/docs/install\" isCurrent>Installation</Cre8TertiaryNavItem>\n  <Cre8TertiaryNavItem href=\"/docs/theming\">Theming</Cre8TertiaryNavItem>\n</Cre8TertiaryNav>"
+        }
+      ]
     },
     {
       "name": "Cre8UtilityNav",
       "tagName": "cre8-utility-nav",
       "category": "Navigation",
-      "description": "Utility Nav component.",
+      "description": "A compact navigation list for secondary utility links such as sign in or help, rendered as a\n`<nav>` landmark (labelled by `navAriaLabel`, default \"utility\"). Put `cre8-utility-nav-item`\nelements in it as children and place it in `cre8-header` (often its `top` slot), a `cre8-nav-\ncontainer` or `cre8-footer`.",
       "props": {
         "inverted": {
           "type": "boolean",
@@ -3547,13 +4029,18 @@
           "description": "Slotted content."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "description": "Utility links such as help and sign-in",
+          "jsx": "<Cre8UtilityNav>\n  <Cre8UtilityNavItem text=\"Help\" href=\"/help\" />\n  <Cre8UtilityNavItem text=\"Sign in\" href=\"/login\" />\n</Cre8UtilityNav>"
+        }
+      ]
     },
     {
       "name": "Cre8UtilityNavItem",
       "tagName": "cre8-utility-nav-item",
       "category": "Navigation",
-      "description": "Utility Nav Item component.",
+      "description": "One link or action in a `cre8-utility-nav`: an anchor when `href` is set, otherwise a button. It\ntakes no content: the label is the `text` prop, with an optional icon (`iconName`,\n`iconPosition`), and `hideText` shows only the icon while keeping the label for screen readers.",
       "props": {
         "href": {
           "type": "string",
@@ -3595,7 +4082,24 @@
       "description": "HTML headings are titles or subtitles that you want to display on a webpage. The H1 is the most important and H6\nis the least important in the content hierarchy.\n\n# How to Use\n1. The cre8-heading tag wraps around one of the six native HTML \"h\" tags, depending on your chosen variation.\n2. There are two main use cases for using this component:\n  text passage headings and Components with a title (i.e. modal, card or alert)\n3. There will be instances when the design requires the heading text to have the brand color applied\n  in which case you should set the [brandColor](?path=/story/cre8-components-heading--brand-color)\n  attribute to true on the cre8-heading tag.\n4. For dark backgrounds, add the [inverted](?path=/story/cre8-components-heading--inverted)\n  attribute to the tag for white text.",
       "props": {
         "type": {
-          "type": "\"display-default\" | \"display-small\" | \"headline-large\" | \"headline-default\" | \"headline-small\" | \"title-xlarge\" | \"title-large\" | \"title-default\" | \"title-small\" | \"label-large\" | ... 5 more ...",
+          "type": "string",
+          "values": [
+            "display-default",
+            "display-small",
+            "headline-large",
+            "headline-default",
+            "headline-small",
+            "title-xlarge",
+            "title-large",
+            "title-default",
+            "title-small",
+            "label-large",
+            "label-default",
+            "label-small",
+            "meta-large",
+            "meta-default",
+            "meta-small"
+          ],
           "description": "Heading type\n<cre8-text-passage size=\"small\">\n<ul>\n<li>**display-default** renders a heading with the heading display-default preset treatment</li>\n<li>**display-small** renders a heading with the heading display-small preset treatment</li>\n<li>**headline-large** renders a heading with the heading headline-large preset treatment</li>\n<li>**headline-default** renders a heading with the heading headline-default preset treatment</li>\n<li>**headline-small** renders a heading with the heading headline-small preset treatment</li>\n<li>**title-xlarge** renders a heading with the heading title-xlarge preset treatment</li>\n<li>**title-large** renders a heading with the heading title-large preset treatment</li>\n<li>**title-default** renders a heading with the heading title-default preset treatment</li>\n<li>**title-small** renders a heading with the heading title-small preset treatment</li>\n<li>**label-large** renders a heading with the label-large preset treatment</li>\n<li>**label-default** renders a heading with the label-default preset treatment</li>\n<li>**label-small** renders a heading with the label-small preset treatment</li>\n<li>**meta-large** renders a heading with the meta-large preset treatment</li>\n<li>**meta-default** renders a heading with the meta-default preset treatment</li>\n<li>**meta-small** renders a heading with the meta-small preset treatment</li>\n</ul>\n</cre8-text-passage>"
         },
         "inverted": {
@@ -3624,13 +4128,22 @@
           "description": "Slotted content."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "description": "Page title: semantic h1 with a headline style",
+          "jsx": "<Cre8Heading type=\"headline-large\" tagVariant=\"h1\">Order history</Cre8Heading>"
+        },
+        {
+          "description": "Brand-coloured section heading",
+          "jsx": "<Cre8Heading type=\"title-large\" tagVariant=\"h2\" brandColor>What's new this month</Cre8Heading>"
+        }
+      ]
     },
     {
       "name": "Cre8TextLink",
       "tagName": "cre8-text-link",
       "category": "Typography",
-      "description": "Text Link component.",
+      "description": "An inline text link (an anchor to `href`) for use within or beside running text, such as in a\nparagraph, list item, breadcrumb or table cell. Put the link text in the default slot and an\noptional icon or badge in `linkAfter`. Use `cre8-link` for a standalone or call-to-action link,\nand `cre8-button` for an action that does not navigate.",
       "props": {
         "href": {
           "type": "string",
@@ -3645,7 +4158,10 @@
           "description": "Style variant\n<cre8-text-passage size=\"sm\">\n<ul>\n<li> **display** applies display treatment to the text link (e.g. article title link)</li>\n<li> **secondary** applies secondary treatment to the text link (e.g. non-prominent links)</li>\n</ul>\n</cre8-text-passage>"
         },
         "size": {
-          "type": "\"sm\"",
+          "type": "string",
+          "values": [
+            "sm"
+          ],
           "description": "Size variant\n<cre8-text-passage size=\"sm\">\n<ul>\n<li> **sm** renders a smaller typography preset than the default</li>\n</ul>\n</cre8-text-passage>"
         },
         "inverted": {
@@ -3689,7 +4205,16 @@
           "description": "Slotted content."
         }
       },
-      "examples": []
+      "examples": [
+        {
+          "description": "Body copy with paragraphs and a list",
+          "jsx": "<Cre8TextPassage>\n  <p>Your trial includes every feature on the Team plan for 14 days.</p>\n  <ul>\n    <li>Unlimited projects</li>\n    <li>Up to 25 members</li>\n    <li>Priority email support</li>\n  </ul>\n</Cre8TextPassage>"
+        },
+        {
+          "description": "Small supporting text",
+          "jsx": "<Cre8TextPassage size=\"small\"><p>Prices shown in USD and exclude applicable taxes.</p></Cre8TextPassage>"
+        }
+      ]
     }
   ],
   "baseClasses": [

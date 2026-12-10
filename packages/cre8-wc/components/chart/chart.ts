@@ -70,34 +70,6 @@ export interface Cre8ChartEventDetail {
 }
 
 /**
- * A flexible chart component built on Chart.js that supports multiple chart types
- * including line, bar, pie, doughnut, radar, polar area, bubble, and scatter charts.
- *
- * ## Features
- * - Supports all major Chart.js chart types
- * - Reactive updates when data or options change
- * - Customizable colors that integrate with cre8 design tokens
- * - Responsive sizing
- * - Loading state indicator
- * - Event callbacks for click and hover interactions
- * - Accessible with ARIA labels
- *
- * ## Usage
- *
- * ```html
- * <cre8-chart
- *   type="bar"
- *   .data=${{ labels: ['A', 'B', 'C'], datasets: [{ label: 'Sales', data: [10, 20, 30] }] }}
- *   .options=${{ responsive: true }}
- * ></cre8-chart>
- * ```
- *
- * @fires chart-click - Fired when a chart element is clicked
- * @fires chart-hover - Fired when hovering over chart elements
- * @fires chart-ready - Fired when the chart is initialized
- */
-
-/**
  * Series colours used when the token sheet defines no --cre8-chart-* tokens
  * (the component is on a page with no brand loaded).
  */
@@ -141,6 +113,33 @@ function withAlpha(color: string, alpha: string): string {
     return /^#[0-9a-f]{6}$/i.test(color) ? `${color}${alpha}` : color;
 }
 
+/**
+ * A flexible chart component built on Chart.js that supports multiple chart types
+ * including line, bar, pie, doughnut, radar, polar area, bubble, and scatter charts.
+ *
+ * ## Features
+ * - Supports all major Chart.js chart types
+ * - Reactive updates when data or options change
+ * - Customizable colors that integrate with cre8 design tokens
+ * - Responsive sizing
+ * - Loading state indicator
+ * - Event callbacks for click and hover interactions
+ * - Accessible with ARIA labels
+ *
+ * ## Usage
+ *
+ * ```html
+ * <cre8-chart
+ *   type="bar"
+ *   .data=${{ labels: ['A', 'B', 'C'], datasets: [{ label: 'Sales', data: [10, 20, 30] }] }}
+ *   .options=${{ responsive: true }}
+ * ></cre8-chart>
+ * ```
+ *
+ * @fires chart-click - Fired when a chart element is clicked
+ * @fires chart-hover - Fired when hovering over chart elements
+ * @fires chart-ready - Fired when the chart is initialized
+ */
 export class Cre8Chart extends Cre8Element {
     static styles = [styles];
 

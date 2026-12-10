@@ -13,7 +13,7 @@ export interface Cre8LayoutSectionProps {
 }
 
 /**
- * Cre8LayoutSection component
+ * One column of a `cre8-layout`, such as the main column or the sidebar. Put any page content in
  */
 export const Cre8LayoutSection = createComponent({
   react: React,

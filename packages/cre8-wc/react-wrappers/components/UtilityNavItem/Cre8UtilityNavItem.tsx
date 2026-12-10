@@ -16,7 +16,7 @@ export interface Cre8UtilityNavItemProps {
 }
 
 /**
- * Cre8UtilityNavItem component
+ * One link or action in a `cre8-utility-nav`: an anchor when `href` is set, otherwise a button. It
  */
 export const Cre8UtilityNavItem = createComponent({
   react: React,

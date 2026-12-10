@@ -147,10 +147,17 @@ export class Cre8Tabs extends Cre8Element {
      */
     constructor() {
         super();
+        // Bound handlers. Each `@private` tag keeps the assignment out of the
+        // analyzer's public property list; these are methods, not props.
+        /** @private */
         this.handleScroll = this.handleScroll.bind(this);
+        /** @private */
         this.handleResize = this.handleResize.bind(this);
+        /** @private */
         this.setIsStart = this.setIsStart.bind(this);
+        /** @private */
         this.setIsEnd = this.setIsEnd.bind(this);
+        /** @private */
         this.emitEvent = this.emitEvent.bind(this);
 
         /**

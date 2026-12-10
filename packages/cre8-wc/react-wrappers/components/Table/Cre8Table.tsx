@@ -21,7 +21,7 @@ export interface Cre8TableProps {
 }
 
 /**
- * Cre8Table component
+ * A data table rendered as a native `<table>`, with an optional `caption`, striped or hoverable
  */
 export const Cre8Table = createComponent({
   react: React,

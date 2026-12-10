@@ -21,7 +21,7 @@ export interface Cre8LinkListProps {
 }
 
 /**
- * Cre8LinkList component
+ * A list of navigation links, such as related links, a footer column or a sidebar menu. Compose it
  */
 export const Cre8LinkList = createComponent({
   react: React,
