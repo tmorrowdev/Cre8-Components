@@ -1,6 +1,6 @@
 import { css } from 'lit';
 const styles = css`.cre8-u-content-knockout-brand {
-  color: var(--cre8-color-content-knockout-brand);
+  color: var(--cre8-content-brand-knockout);
 }
 
 .cre8-u-is-hidden {
@@ -617,7 +617,7 @@ span.ripple {
   display: block;
   padding-top: var(--cre8-padding-16);
   padding-bottom: var(--cre8-padding-16);
-  border-bottom: var(--cre8-border-width-default) var(--cre8-border-style-default) var(--cre8-color-border-subtle);
+  border-bottom: var(--cre8-border-width-default) var(--cre8-border-style-default) var(--cre8-border-default);
   /**
   * List item with bare list
   * 1) Remove the border between items

@@ -1,7 +1,7 @@
 import { css } from 'lit';
 const styles = css`@charset "UTF-8";
 .cre8-u-content-knockout-brand {
-  color: var(--cre8-color-content-knockout-brand);
+  color: var(--cre8-content-brand-knockout);
 }
 
 .cre8-u-is-hidden {

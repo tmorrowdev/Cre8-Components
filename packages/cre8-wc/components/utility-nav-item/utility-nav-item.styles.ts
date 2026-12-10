@@ -1,6 +1,6 @@
 import { css } from 'lit';
 const styles = css`.cre8-u-content-knockout-brand {
-  color: var(--cre8-color-content-knockout-brand);
+  color: var(--cre8-content-brand-knockout);
 }
 
 .cre8-u-is-hidden {
@@ -618,7 +618,7 @@ span.ripple {
   transition: color var(--cre8-anim-fade-quick) var(--cre8-anim-ease);
 }
 .cre8-c-utility-nav__link:hover, .cre8-c-utility-nav__link:focus {
-  color: var(--cre8-color-content-brand-hover);
+  color: var(--cre8-content-brand-strong);
 }
 
 /**

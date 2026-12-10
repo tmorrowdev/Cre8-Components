@@ -1,6 +1,6 @@
 import { css } from 'lit';
 const styles = css`.cre8-u-content-knockout-brand {
-  color: var(--cre8-color-content-knockout-brand);
+  color: var(--cre8-content-brand-knockout);
 }
 
 .cre8-u-is-hidden {
@@ -595,7 +595,7 @@ span.ripple {
 .cre8-c-primary-nav__item {
   border-bottom-width: var(--cre8-border-width-default);
   border-bottom-style: var(--cre8-border-style-default);
-  border-bottom-color: var(--cre8-color-border-subtle);
+  border-bottom-color: var(--cre8-border-default);
 }
 @media all and (min-width: 960px) {
   .cre8-c-primary-nav__item {
@@ -723,7 +723,7 @@ cre8-icon-legacy {
     top: 100%;
     left: 0;
     height: auto;
-    box-shadow: var(--cre8-theme-box-shadow-md);
+    box-shadow: var(--cre8-shadow-default);
   }
 }
 .cre8-c-primary-nav__item-panel {

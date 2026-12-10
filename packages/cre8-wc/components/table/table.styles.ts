@@ -1,6 +1,6 @@
 import { css } from 'lit';
 const styles = css`.cre8-u-content-knockout-brand {
-  color: var(--cre8-color-content-knockout-brand);
+  color: var(--cre8-content-brand-knockout);
 }
 
 .cre8-u-is-hidden {
@@ -604,7 +604,7 @@ span.ripple {
   border-collapse: collapse;
   border-spacing: 0;
   max-width: 100%;
-  background-color: var(--cre8-color-bg-transparent);
+  background-color: var(--cre8-bg-opacity-transparent);
 }
 
 /**

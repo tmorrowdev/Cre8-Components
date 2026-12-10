@@ -1,6 +1,6 @@
 import { css } from 'lit';
 const styles = css`.cre8-u-content-knockout-brand {
-  color: var(--cre8-color-content-knockout-brand);
+  color: var(--cre8-content-brand-knockout);
 }
 
 .cre8-u-is-hidden {
@@ -836,7 +836,7 @@ cre8-text-passage[inverted] a {
   color: var(--cre8-color-content-brand-knockout);
 }
 cre8-text-passage[inverted] a:hover, cre8-text-passage[inverted] a:focus {
-  color: var(--cre8-color-content-brand-knockout-hover);
+  color: var(--cre8-content-inverse-link-hover);
 }
 cre8-text-passage[inverted] blockquote {
   color: var(--cre8-color-content-knockout);
