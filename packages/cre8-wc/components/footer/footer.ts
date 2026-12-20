@@ -3,6 +3,11 @@ import { Cre8Element } from '../cre8-element';
 import styles from './footer.styles.js';
 
 /**
+ * The page footer, rendered as a `<footer>` with the `contentinfo` role; use one per page, at the
+ * bottom. Put its main content (link lists, text, logo, utility nav) in the default slot, and
+ * optional rows above and below it in the `top` and `bottom` slots; each row is wrapped in a
+ * `cre8-layout-container`.
+ *
  * @slot - The footer content
  * @slot top - The top content (above the default slot)
  * @slot bottom - The bottom content (below the default slot)

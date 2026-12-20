@@ -5,7 +5,7 @@
  * used by the cre8-mcp server for component intelligence.
  */
 
-import { readFileSync, writeFileSync } from 'fs';
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 
@@ -231,8 +231,49 @@ interface McpComponent {
  * Parse a WCA type string into a base type and optional values array.
  * e.g. '"primary" | "secondary" | "tertiary"' → { type: 'string', values: ['primary', 'secondary', 'tertiary'] }
  */
-function parseType(typeStr?: string): { type: string; values?: string[] } {
-  if (!typeStr) return { type: 'string' };
+/**
+ * web-component-analyzer truncates long unions ("a" | "b" | ... 5 more ...).
+ * custom-elements.json (built before this script) keeps the full text, so
+ * look the type up there when WCA cut it short.
+ */
+const CEM_TYPES: Map<string, string> = (() => {
+  const out = new Map<string, string>();
+  const cemPath = join(ROOT, 'custom-elements.json');
+  if (!existsSync(cemPath)) return out;
+  const cem = JSON.parse(readFileSync(cemPath, 'utf-8'));
+  for (const mod of cem.modules || []) {
+    for (const decl of mod.declarations || []) {
+      if (!decl.tagName) continue;
+      for (const m of [...(decl.attributes || []), ...(decl.members || [])]) {
+        const name = m.name || m.fieldName;
+        if (name && m.type?.text) out.set(`${decl.tagName}:${name}`, m.type.text);
+        if (m.fieldName && m.type?.text) out.set(`${decl.tagName}:${m.fieldName}`, m.type.text);
+      }
+    }
+  }
+  return out;
+})();
+
+function fullType(tagName: string, name: string, typeStr?: string): string | undefined {
+  if (!typeStr || !/\.\.\. \d+ more \.\.\./.test(typeStr)) return typeStr;
+  const full = CEM_TYPES.get(`${tagName}:${name}`);
+  if (!full) throw new Error(`${tagName}.${name}: WCA truncated its type and custom-elements.json has no full type`);
+  return full;
+}
+
+function parseType(rawType?: string): { type: string; values?: string[] } {
+  if (!rawType) return { type: 'string' };
+  // A union written one member per line arrives with newlines and a leading `|`.
+  // TypeScript source text may quote literals with single quotes; normalise to double.
+  const typeStr = rawType
+    .replace(/\s+/g, ' ')
+    .trim()
+    .replace(/^\|\s*/, '')
+    .replace(/'([^'"]*)'/g, '"$1"');
+
+  // A single string literal ("sm") is an enum of one value, not a type named "sm".
+  const single = typeStr.match(/^"([^"]*)"$/);
+  if (single) return { type: 'string', values: [single[1]] };
 
   // Check for union of string literals: "a" | "b" | "c"
   const unionMatch = typeStr.match(/^"[^"]*"(\s*\|\s*"[^"]*")+$/);
@@ -296,7 +337,32 @@ function getCategory(tagName: string): string {
 /**
  * Generate basic examples for a component based on its attributes.
  */
+/**
+ * Hand-written examples, keyed by tag, from scripts/mcp-examples/*.json.
+ * They come first; the attribute-derived example is appended only when it adds
+ * markup the curated ones do not already show.
+ */
+const CURATED_EXAMPLES: Record<string, Array<{ description: string; html: string }>> = (() => {
+  const dir = join(__dirname, 'mcp-examples');
+  const out: Record<string, Array<{ description: string; html: string }>> = {};
+  if (!existsSync(dir)) return out;
+  for (const file of readdirSync(dir).filter(f => f.endsWith('.json')).sort()) {
+    const data = JSON.parse(readFileSync(join(dir, file), 'utf-8'));
+    for (const [tag, list] of Object.entries(data)) {
+      if (tag.startsWith('$')) continue;
+      if (out[tag]) throw new Error(`mcp-examples: ${tag} is defined in more than one file (${file})`);
+      out[tag] = list as Array<{ description: string; html: string }>;
+    }
+  }
+  return out;
+})();
+
 function generateExamples(tag: WcaTag): Array<{ description: string; html: string }> {
+  const curated = CURATED_EXAMPLES[tag.name] || [];
+  return [...curated, ...derivedExamples(tag).filter(d => !curated.some(c => c.html === d.html))];
+}
+
+function derivedExamples(tag: WcaTag): Array<{ description: string; html: string }> {
   const examples: Array<{ description: string; html: string }> = [];
   const name = tag.name;
 
@@ -305,7 +371,7 @@ function generateExamples(tag: WcaTag): Array<{ description: string; html: strin
   const textAttr = tag.attributes?.find(a => a.name === 'text');
 
   if (variantAttr) {
-    const { values } = parseType(variantAttr.type);
+    const { values } = parseType(fullType(tag.name, variantAttr.name, variantAttr.type));
     if (values && values.length > 0) {
       const primaryVariant = values[0];
       let attrs = `variant="${primaryVariant}"`;
@@ -344,7 +410,7 @@ function transformTag(tag: WcaTag): McpComponent {
 
 
   for (const attr of tag.attributes || []) {
-    const { type, values } = parseType(attr.type);
+    const { type, values } = parseType(fullType(tag.name, attr.name, attr.type));
     const defaultValue = parseDefault(attr.default, type);
     const isCamelCase = /[A-Z]/.test(attr.name);
 
@@ -372,7 +438,7 @@ function transformTag(tag: WcaTag): McpComponent {
   for (const prop of tag.properties || []) {
     if (prop.attribute) continue; // Already handled above
     if (SKIP_PROPERTIES.has(prop.name)) continue;
-    const { type } = parseType(prop.type);
+    const { type } = parseType(fullType(tag.name, prop.name, prop.type));
     const entry: { type: string; description?: string } = { type };
     if (prop.description) entry.description = prop.description;
     properties[prop.name] = entry;
@@ -458,6 +524,11 @@ function main() {
       if (catCompare !== 0) return catCompare;
       return a.name.localeCompare(b.name);
     });
+
+  const unknownCurated = Object.keys(CURATED_EXAMPLES).filter(t => !components.some(c => c.name === t));
+  if (unknownCurated.length) {
+    throw new Error(`mcp-examples has examples for tag(s) that are not public components: ${unknownCurated.join(', ')}`);
+  }
 
   console.log(`Transformed ${components.length} components`);
 

@@ -21,7 +21,7 @@ export interface Cre8DropdownItemData {
 export class Cre8Dropdown extends Cre8Element {
     static styles = [styles];
 
-    @state() open = false;
+    @state() private open = false;
 
   /**
    * Dropdown header
@@ -36,7 +36,7 @@ export class Cre8Dropdown extends Cre8Element {
       maxHeight?: string;
 
   @query('.cre8-c-dropdown')
-      dropdownContent!: HTMLElement;
+      private dropdownContent!: HTMLElement;
 
   /**
    * button text represents as a link

@@ -5,6 +5,12 @@ import '../button/button';
 import styles from './split-button.styles.js';
 
 /**
+ * A secondary button joined to a caret toggle: the main button (labelled by `buttonText`) runs the
+ * default action, and the caret reveals related actions. Use it when one action is the default and
+ * a few alternatives belong with it; use `cre8-button` for a single action, or `cre8-dropdown` for
+ * a menu with no default. Put one `cre8-dropdown` in as its child; it is rendered only while the
+ * caret toggle is open.
+ *
  * @slot - The component content , this will consist of the dropdown when the user clicks the caret
  *
  * @fires split-button-text-click - Fires when the main text button is clicked.
@@ -14,7 +20,7 @@ export class Cre8SplitButton extends Cre8Element {
     static styles = [styles];
 
   @state()
-      dropdownOpen = false;
+      private dropdownOpen = false;
 
   /**
    * Disables both the main button and the dropdown toggle.

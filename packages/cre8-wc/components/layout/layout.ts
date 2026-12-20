@@ -4,6 +4,10 @@ import { Cre8Element } from '../cre8-element';
 import styles from './layout.styles.js';
 
 /**
+ * A page layout grid that arranges `cre8-layout-section` columns: stacked on small screens, and a
+ * main column with a right-hand sidebar on large screens (`variant="left-sidebar"` puts the
+ * sidebar on the left). Put one `cre8-layout-section` per column in it as children.
+ *
  * @slot - The layout content
  */
 export class Cre8Layout extends Cre8Element {

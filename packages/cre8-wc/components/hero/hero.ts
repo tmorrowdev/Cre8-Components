@@ -4,6 +4,12 @@ import { Cre8Element } from '../cre8-element';
 import styles from './hero.styles.js';
 
 /**
+ * A large banner for the top of a page: a background image (`imgSrc`, `imgAlt`) with a heading,
+ * text and calls to action laid over it. Put that content (heading, text passage, buttons, button
+ * group, links, badges, or a short form) in it as children; `align` positions it over the image
+ * and `hasOverlay` darkens the image for legibility. For a title block without an image, use
+ * `cre8-page-header`.
+ *
  * @slot - The component content
  */
 export class Cre8Hero extends Cre8Element {

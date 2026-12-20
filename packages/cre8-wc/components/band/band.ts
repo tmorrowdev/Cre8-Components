@@ -4,6 +4,11 @@ import { Cre8Element } from '../cre8-element';
 import styles from './band.styles.js';
 
 /**
+ * A horizontal section with a subtle background and vertical padding that groups a run of page
+ * content. Put content such as a `cre8-layout-container`, `cre8-hero`, `cre8-grid`, cards,
+ * headings or text in it as children. `variant="branded"` gives it the brand background and puts
+ * its contents in inverse mode so they stay legible.
+ *
  * @slot - The band content
  */
 export class Cre8Band extends Cre8Element {

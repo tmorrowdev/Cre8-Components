@@ -15,7 +15,7 @@ export interface Cre8ListProps {
 }
 
 /**
- * Cre8List component
+ * A styled list (`<ul>`) for groups of related text or inline content. Compose it from `cre8-list-
  */
 export const Cre8List = createComponent({
   react: React,

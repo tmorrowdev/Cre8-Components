@@ -21,7 +21,7 @@
   top: 0;
   width: 100%;
   z-index: 3;
-  background: var(--cre8-header-top-background);
+  background: var(--cre8-header-top-background, var(--cre8-bg-opacity-transparent));
 }
 
 /**
@@ -41,8 +41,8 @@
  */
 .cre8-c-header__middle {
   width: 100%;
-  box-shadow: var(--cre8-theme-box-shadow-md);
-  border-bottom: var(--cre8-header-middle-border-bottom-color);
+  box-shadow: var(--cre8-shadow-default);
+  border-bottom: var(--cre8-border-width-default) var(--cre8-border-style-default) var(--cre8-header-middle-border-bottom-color, var(--cre8-border-transparent));
 }
 
 /**
@@ -58,6 +58,6 @@
 }
 
 .cre8-c-header__bottom {
-  background: var(--cre8-header-bottom-background);
-  box-shadow: var(--cre8-header-bottom-box-shadow);
+  background: var(--cre8-header-bottom-background, var(--cre8-bg-opacity-transparent));
+  box-shadow: var(--cre8-header-bottom-box-shadow, var(--cre8-shadow-none));
 }

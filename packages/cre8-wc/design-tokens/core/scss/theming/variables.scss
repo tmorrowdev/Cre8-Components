@@ -363,11 +363,11 @@
 
 @mixin text-link-brand() {
   @include cre8-typography-label-default;
-  color: var(--cre8-color-content-knockout-brand);
+  color: var(--cre8-content-brand-knockout);
   text-decoration: underline;
 
   &:hover {
-    color: var(--cre8-color-content-knockout-brand-hover);
+    color: var(--cre8-content-inverse-link-hover);
     background-color: transparent;
   }
 

@@ -22,9 +22,14 @@ export interface Cre8TableColumn {
 }
 
 /**
+ * A data table rendered as a native `<table>`, with an optional `caption`, striped or hoverable
+ * rows, and a `responsive` behavior that stacks each cell under its column header on small
+ * screens. Either compose it from a `cre8-table-header` and a `cre8-table-body` (each holding
+ * `cre8-table-row`s), or set `columns` and `rows` and let it generate that structure; never both.
+ * Wrap it in `cre8-table-object` to add a toolbar above or pagination below.
+ *
  * @slot - The component content
  */
-
 export class Cre8Table extends Cre8Element {
     static styles = [styles];
 

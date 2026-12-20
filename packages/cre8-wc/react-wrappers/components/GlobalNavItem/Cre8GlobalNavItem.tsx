@@ -15,7 +15,7 @@ export interface Cre8GlobalNavItemProps {
 }
 
 /**
- * Cre8GlobalNavItem component
+ * One link in a `cre8-global-nav`. Its label is the `text` prop and its target is `href`;
  */
 export const Cre8GlobalNavItem = createComponent({
   react: React,

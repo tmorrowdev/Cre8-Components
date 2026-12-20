@@ -9,7 +9,7 @@ export interface Cre8LayoutContainerProps {
 }
 
 /**
- * Cre8LayoutContainer component
+ * Constrains content to the site's maximum width, centers it and adds side padding. Wrap page
  */
 export const Cre8LayoutContainer = createComponent({
   react: React,

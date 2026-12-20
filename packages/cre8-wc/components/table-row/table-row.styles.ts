@@ -1,6 +1,6 @@
 import { css } from 'lit';
 const styles = css`.cre8-u-content-knockout-brand {
-  color: var(--cre8-color-content-knockout-brand);
+  color: var(--cre8-content-brand-knockout);
 }
 
 .cre8-u-is-hidden {
@@ -665,7 +665,7 @@ span.ripple {
 * Button that expands the next table row
 */
 .cre8-c-table__expand-button {
-  background-color: var(--cre8-color-bg-transparent);
+  background-color: var(--cre8-bg-opacity-transparent);
   border-width: var(--cre8-border-width-none);
 }
 

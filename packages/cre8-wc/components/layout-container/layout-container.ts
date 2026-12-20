@@ -4,6 +4,11 @@ import { Cre8Element } from '../cre8-element';
 import styles from './layout-container.styles.js';
 
 /**
+ * Constrains content to the site's maximum width, centers it and adds side padding. Wrap page
+ * content in it inside `cre8-main`, `cre8-band` or a `cre8-layout-section`; it accepts any
+ * components as children. `cre8-header`, `cre8-footer` and `cre8-hero` already wrap their content
+ * in one.
+ *
  * @slot - The contents of the layout container
  */
 export class Cre8LayoutContainer extends Cre8Element {

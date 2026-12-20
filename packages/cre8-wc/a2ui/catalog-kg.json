@@ -31,8 +31,8 @@
         "tabbed-content.json"
       ]
     },
-    "total_nodes": 232,
-    "total_edges": 1486,
+    "total_nodes": 251,
+    "total_edges": 1505,
     "contains_edges": 111,
     "allows_edges": 969,
     "allows_observed": 109
@@ -445,18 +445,22 @@
       "id": "cre8-button-group",
       "type": "component",
       "category": "Actions",
-      "description": "Button Group component.",
+      "description": "Lays out a set of related actions side by side with consistent spacing. Use it whenever two or more actions sit together…",
       "props": {
         "orientation": {
           "type": "string",
-          "enum": null,
+          "enum": [
+            "responsive-full-width"
+          ],
           "default": null,
           "description": "Responsive Button Group (for modals)",
           "x-kind": "attribute"
         },
         "gap": {
           "type": "string",
-          "enum": null,
+          "enum": [
+            "sm"
+          ],
           "default": null,
           "description": "Gap between buttons - **sm** reduces gap to 8px (useful in compact contexts)",
           "x-kind": "attribute"
@@ -519,6 +523,26 @@
           }
         }
       }
+    },
+    {
+      "id": "prop:cre8-button-group:orientation",
+      "type": "enum_prop",
+      "name": "orientation",
+      "component": "cre8-button-group",
+      "enum": [
+        "responsive-full-width"
+      ],
+      "description": "Responsive Button Group (for modals)"
+    },
+    {
+      "id": "prop:cre8-button-group:gap",
+      "type": "enum_prop",
+      "name": "gap",
+      "component": "cre8-button-group",
+      "enum": [
+        "sm"
+      ],
+      "description": "Gap between buttons - **sm** reduces gap to 8px (useful in compact contexts)"
     },
     {
       "id": "cre8-danger-button",
@@ -797,7 +821,7 @@
       "id": "cre8-split-button",
       "type": "component",
       "category": "Actions",
-      "description": "Split Button component.",
+      "description": "A secondary button joined to a caret toggle: the main button (labelled by `buttonText`) runs the default action, and the…",
       "props": {
         "disabled": {
           "type": "boolean",
@@ -821,13 +845,6 @@
           "enum": null,
           "default": null,
           "description": "Display text on the button",
-          "x-kind": "property"
-        },
-        "dropdownOpen": {
-          "type": "boolean",
-          "enum": null,
-          "default": null,
-          "description": null,
           "x-kind": "property"
         }
       },
@@ -970,7 +987,7 @@
           "type": "array",
           "enum": null,
           "default": null,
-          "description": "Default colors for datasets (uses cre8 design token colors).",
+          "description": "Colors for datasets. Left unset, the chart reads the brand's `--cre8-chart-1` to…",
           "x-kind": "property"
         }
       },
@@ -1087,11 +1104,13 @@
       "id": "cre8-list",
       "type": "component",
       "category": "Data",
-      "description": "List component.",
+      "description": "A styled list (`<ul>`) for groups of related text or inline content. Compose it from `cre8-list- item` children, or set …",
       "props": {
         "variant": {
           "type": "string",
-          "enum": null,
+          "enum": [
+            "bare"
+          ],
           "default": null,
           "description": "Style variants <cre8-text-passage size=\"sm\"> <ul> <li>**bare** removes any lines…",
           "x-kind": "attribute"
@@ -1154,6 +1173,16 @@
       }
     },
     {
+      "id": "prop:cre8-list:variant",
+      "type": "enum_prop",
+      "name": "variant",
+      "component": "cre8-list",
+      "enum": [
+        "bare"
+      ],
+      "description": "Style variants <cre8-text-passage size=\"sm\"> <ul> <li>**bare** removes any lines…"
+    },
+    {
       "id": "prop:cre8-list:spacing",
       "type": "enum_prop",
       "name": "spacing",
@@ -1168,7 +1197,7 @@
       "id": "cre8-list-item",
       "type": "component",
       "category": "Data",
-      "description": "List Item component.",
+      "description": "One item in a `cre8-list`; it takes the `listitem` role itself, so it must be a direct child of `cre8-list`. Put text or…",
       "props": {},
       "slots": [],
       "accepts_children": true,
@@ -1274,7 +1303,7 @@
       "id": "cre8-table",
       "type": "component",
       "category": "Data",
-      "description": "Table component.",
+      "description": "A data table rendered as a native `<table>`, with an optional `caption`, striped or hoverable rows, and a `responsive` b…",
       "props": {
         "columns": {
           "type": "array",
@@ -1299,14 +1328,18 @@
         },
         "behavior": {
           "type": "string",
-          "enum": null,
+          "enum": [
+            "responsive"
+          ],
           "default": null,
           "description": "Behavior variants <cre8-text-passage size=\"sm\"> <ul> <li>**responsive** stacks c…",
           "x-kind": "attribute"
         },
         "variant": {
           "type": "string",
-          "enum": null,
+          "enum": [
+            "striped"
+          ],
           "default": null,
           "description": "Style variants <cre8-text-passage size=\"sm\"> <ul> <li>**striped** add zebra-stri…",
           "x-kind": "attribute"
@@ -1595,10 +1628,30 @@
       }
     },
     {
+      "id": "prop:cre8-table:behavior",
+      "type": "enum_prop",
+      "name": "behavior",
+      "component": "cre8-table",
+      "enum": [
+        "responsive"
+      ],
+      "description": "Behavior variants <cre8-text-passage size=\"sm\"> <ul> <li>**responsive** stacks c…"
+    },
+    {
+      "id": "prop:cre8-table:variant",
+      "type": "enum_prop",
+      "name": "variant",
+      "component": "cre8-table",
+      "enum": [
+        "striped"
+      ],
+      "description": "Style variants <cre8-text-passage size=\"sm\"> <ul> <li>**striped** add zebra-stri…"
+    },
+    {
       "id": "cre8-table-body",
       "type": "component",
       "category": "Data",
-      "description": "Table Body component.",
+      "description": "The body row group (`<tbody>`) of a `cre8-table`. Place it inside `cre8-table`, after any `cre8-table-header`, and put `…",
       "props": {},
       "slots": [],
       "accepts_children": true,
@@ -1821,7 +1874,7 @@
       "id": "cre8-table-cell",
       "type": "component",
       "category": "Data",
-      "description": "Table Cell component.",
+      "description": "A data cell (`<td>`) in a `cre8-table-row`. Put the cell's text or a small inline component (badge, tag, link, button, f…",
       "props": {
         "colspan": {
           "type": "number",
@@ -1832,7 +1885,9 @@
         },
         "variant": {
           "type": "string",
-          "enum": null,
+          "enum": [
+            "bare"
+          ],
           "default": null,
           "description": "Style variants <cre8-text-passage size=\"sm\"> <ul> <li>**bare** renders a table c…",
           "x-kind": "attribute"
@@ -1887,10 +1942,20 @@
       }
     },
     {
+      "id": "prop:cre8-table-cell:variant",
+      "type": "enum_prop",
+      "name": "variant",
+      "component": "cre8-table-cell",
+      "enum": [
+        "bare"
+      ],
+      "description": "Style variants <cre8-text-passage size=\"sm\"> <ul> <li>**bare** renders a table c…"
+    },
+    {
       "id": "cre8-table-header",
       "type": "component",
       "category": "Data",
-      "description": "Table Header component.",
+      "description": "The header row group (`<thead>`) of a `cre8-table`. Place it first inside `cre8-table` and put a `cre8-table-row` of `cr…",
       "props": {},
       "slots": [],
       "accepts_children": true,
@@ -1960,7 +2025,7 @@
       "id": "cre8-table-header-cell",
       "type": "component",
       "category": "Data",
-      "description": "Table Header Cell component.",
+      "description": "A column heading cell (`<th>` with the `columnheader` role) in the header row of a `cre8-table`. Put the heading text, o…",
       "props": {
         "colspan": {
           "type": "number",
@@ -2009,7 +2074,7 @@
       "id": "cre8-table-object",
       "type": "component",
       "category": "Data",
-      "description": "Table Object component.",
+      "description": "A frame around a `cre8-table` that adds a toolbar above it and a footer below it. Put the `cre8-table` in the default sl…",
       "props": {},
       "slots": [
         "default",
@@ -2078,11 +2143,13 @@
       "id": "cre8-table-row",
       "type": "component",
       "category": "Data",
-      "description": "Table Row component.",
+      "description": "A row (`<tr>`) in a `cre8-table-header` or `cre8-table-body`. Put `cre8-table-cell` or `cre8-table-header-cell` elements…",
       "props": {
         "variant": {
           "type": "string",
-          "enum": null,
+          "enum": [
+            "bare"
+          ],
           "default": null,
           "description": "Style variants <cre8-text-passage size=\"sm\"> <ul> <li>**bare** renders a table r…",
           "x-kind": "attribute"
@@ -2211,6 +2278,16 @@
       "name": "expandableContent",
       "component": "cre8-table-row",
       "description": "Content revealed when the row is expanded"
+    },
+    {
+      "id": "prop:cre8-table-row:variant",
+      "type": "enum_prop",
+      "name": "variant",
+      "component": "cre8-table-row",
+      "enum": [
+        "bare"
+      ],
+      "description": "Style variants <cre8-text-passage size=\"sm\"> <ul> <li>**bare** renders a table r…"
     },
     {
       "id": "cre8-tag",
@@ -2802,20 +2879,6 @@
           "default": false,
           "description": "button text represents as a link",
           "x-kind": "property"
-        },
-        "open": {
-          "type": "boolean",
-          "enum": null,
-          "default": null,
-          "description": null,
-          "x-kind": "property"
-        },
-        "dropdownContent": {
-          "type": "string",
-          "enum": null,
-          "default": null,
-          "description": null,
-          "x-kind": "property"
         }
       },
       "slots": [],
@@ -3272,7 +3335,7 @@
       "id": "cre8-submenu",
       "type": "component",
       "category": "Disclosure",
-      "description": "Submenu component.",
+      "description": "A vertical list of secondary navigation links or actions, typically shown in a `cre8-primary- nav-item` mega-menu panel …",
       "props": {},
       "slots": [],
       "accepts_children": true,
@@ -3291,7 +3354,7 @@
       "id": "cre8-submenu-item",
       "type": "component",
       "category": "Disclosure",
-      "description": "Submenu Item component.",
+      "description": "One entry in a `cre8-submenu`: rendered as a link when `href` is set, otherwise as a button. Put the label text, optiona…",
       "props": {
         "href": {
           "type": "string",
@@ -3500,7 +3563,7 @@
             "strong"
           ],
           "default": "subtle",
-          "description": "The alert emphasis. `strong` uses a filled background; pair contained buttons/li…",
+          "description": "The alert emphasis. `strong` uses a filled background; pair contained buttons wi…",
           "x-kind": "attribute"
         },
         "dismissed": {
@@ -3624,7 +3687,7 @@
         "subtle",
         "strong"
       ],
-      "description": "The alert emphasis. `strong` uses a filled background; pair contained buttons/li…"
+      "description": "The alert emphasis. `strong` uses a filled background; pair contained buttons wi…"
     },
     {
       "id": "cre8-badge",
@@ -3635,7 +3698,7 @@
         "text": {
           "type": "string",
           "enum": null,
-          "default": "undefined",
+          "default": null,
           "description": "The badge text",
           "x-kind": "attribute"
         },
@@ -4578,7 +4641,7 @@
           "type": "string",
           "enum": null,
           "default": "date",
-          "description": "Type variants - **text** renders a standard text input - **email** renders a tex…",
+          "description": "The type of the form field. For Date Picker, this is always 'date'.",
           "x-kind": "attribute"
         },
         "name": {
@@ -4694,13 +4757,6 @@
           "enum": null,
           "default": null,
           "description": "Changes the component's treatment to represent a success state",
-          "x-kind": "property"
-        },
-        "showCalendar": {
-          "type": "boolean",
-          "enum": null,
-          "default": null,
-          "description": null,
           "x-kind": "property"
         }
       },
@@ -5161,20 +5217,6 @@
           "default": null,
           "description": "The success field note that appears below the default field note",
           "x-kind": "property"
-        },
-        "selectedTagItems": {
-          "type": "array",
-          "enum": null,
-          "default": null,
-          "description": null,
-          "x-kind": "property"
-        },
-        "dropdownOpen": {
-          "type": "boolean",
-          "enum": null,
-          "default": null,
-          "description": null,
-          "x-kind": "property"
         }
       },
       "slots": [
@@ -5557,7 +5599,9 @@
         },
         "align": {
           "type": "string",
-          "enum": null,
+          "enum": [
+            "center"
+          ],
           "default": null,
           "description": "Align variants <cre8-text-passage size=\"sm\"> <ul> <li>**center** renders a selec…",
           "x-kind": "attribute"
@@ -5663,13 +5707,6 @@
           "enum": null,
           "default": null,
           "description": "Radio item fieldnote isSuccess",
-          "x-kind": "property"
-        },
-        "shadowRootOptions": {
-          "type": "string",
-          "enum": null,
-          "default": null,
-          "description": null,
           "x-kind": "property"
         },
         "defaultChecked": {
@@ -5784,6 +5821,16 @@
         "horizontal-bare"
       ],
       "description": "Style variants - **bare** renders a select-tile without a border and without pad…"
+    },
+    {
+      "id": "prop:cre8-select-tile:align",
+      "type": "enum_prop",
+      "name": "align",
+      "component": "cre8-select-tile",
+      "enum": [
+        "center"
+      ],
+      "description": "Align variants <cre8-text-passage size=\"sm\"> <ul> <li>**center** renders a selec…"
     },
     {
       "id": "prop:cre8-select-tile:type",
@@ -5930,11 +5977,13 @@
       "id": "cre8-band",
       "type": "component",
       "category": "Layout",
-      "description": "Band component.",
+      "description": "A horizontal section with a subtle background and vertical padding that groups a run of page content. Put content such a…",
       "props": {
         "variant": {
           "type": "string",
-          "enum": null,
+          "enum": [
+            "branded"
+          ],
           "default": null,
           "description": "Gradient variant <cre8-text-passage size=\"sm\"> <ul> <li>**1** renders the band w…",
           "x-kind": "attribute"
@@ -6012,6 +6061,16 @@
       }
     },
     {
+      "id": "prop:cre8-band:variant",
+      "type": "enum_prop",
+      "name": "variant",
+      "component": "cre8-band",
+      "enum": [
+        "branded"
+      ],
+      "description": "Gradient variant <cre8-text-passage size=\"sm\"> <ul> <li>**1** renders the band w…"
+    },
+    {
       "id": "cre8-card",
       "type": "component",
       "category": "Layout",
@@ -6031,7 +6090,9 @@
         },
         "align": {
           "type": "string",
-          "enum": null,
+          "enum": [
+            "center"
+          ],
           "default": null,
           "description": "Alignment variant - **center** renders a card that has center aligned content/te…",
           "x-kind": "attribute"
@@ -6264,6 +6325,16 @@
         "horizontal-bare"
       ],
       "description": "Style variants - **bare** renders a card without a border and without padding ar…"
+    },
+    {
+      "id": "prop:cre8-card:align",
+      "type": "enum_prop",
+      "name": "align",
+      "component": "cre8-card",
+      "enum": [
+        "center"
+      ],
+      "description": "Alignment variant - **center** renders a card that has center aligned content/te…"
     },
     {
       "id": "cre8-container",
@@ -6545,7 +6616,7 @@
       "id": "cre8-grid",
       "type": "component",
       "category": "Layout",
-      "description": "Grid component.",
+      "description": "A responsive CSS grid for laying out repeated items, such as cards or features, in columns. Put `cre8-grid-item` element…",
       "props": {
         "variant": {
           "type": "string",
@@ -6805,7 +6876,7 @@
       "id": "cre8-grid-item",
       "type": "component",
       "category": "Layout",
-      "description": "Grid Item component.",
+      "description": "One cell of a `cre8-grid`; it must be a direct child of `cre8-grid`. Put any content (cards, features, text, forms, char…",
       "props": {
         "fullHeight": {
           "type": "boolean",
@@ -6903,7 +6974,7 @@
       "id": "cre8-hero",
       "type": "component",
       "category": "Layout",
-      "description": "Hero component.",
+      "description": "A large banner for the top of a page: a background image (`imgSrc`, `imgAlt`) with a heading, text and calls to action l…",
       "props": {
         "align": {
           "type": "string",
@@ -7021,11 +7092,13 @@
       "id": "cre8-layout",
       "type": "component",
       "category": "Layout",
-      "description": "Layout component.",
+      "description": "A page layout grid that arranges `cre8-layout-section` columns: stacked on small screens, and a main column with a right…",
       "props": {
         "variant": {
           "type": "string",
-          "enum": null,
+          "enum": [
+            "left-sidebar"
+          ],
           "default": null,
           "description": "Style variants <cre8-text-passage size=\"sm\"> <ul> <li>Default is a right sidebar…",
           "x-kind": "attribute"
@@ -7051,10 +7124,20 @@
       "exemplar": null
     },
     {
+      "id": "prop:cre8-layout:variant",
+      "type": "enum_prop",
+      "name": "variant",
+      "component": "cre8-layout",
+      "enum": [
+        "left-sidebar"
+      ],
+      "description": "Style variants <cre8-text-passage size=\"sm\"> <ul> <li>Default is a right sidebar…"
+    },
+    {
       "id": "cre8-layout-container",
       "type": "component",
       "category": "Layout",
-      "description": "Layout Container component.",
+      "description": "Constrains content to the site's maximum width, centers it and adds side padding. Wrap page content in it inside `cre8-m…",
       "props": {
         "fullHeight": {
           "type": "boolean",
@@ -7192,11 +7275,13 @@
       "id": "cre8-layout-section",
       "type": "component",
       "category": "Layout",
-      "description": "Layout Section component.",
+      "description": "One column of a `cre8-layout`, such as the main column or the sidebar. Put any page content in it as children; `behavior…",
       "props": {
         "behavior": {
           "type": "string",
-          "enum": null,
+          "enum": [
+            "sticky"
+          ],
           "default": null,
           "description": "Behavioral variants - **sticky** allows the layout section to stick to the scree…",
           "x-kind": "attribute"
@@ -7310,10 +7395,20 @@
       }
     },
     {
+      "id": "prop:cre8-layout-section:behavior",
+      "type": "enum_prop",
+      "name": "behavior",
+      "component": "cre8-layout-section",
+      "enum": [
+        "sticky"
+      ],
+      "description": "Behavioral variants - **sticky** allows the layout section to stick to the scree…"
+    },
+    {
       "id": "cre8-linelength-container",
       "type": "component",
       "category": "Layout",
-      "description": "Linelength Container component.",
+      "description": "Limits its content to a comfortable reading line length (the `--cre8-l-linelength-width` token). Wrap long-form text (he…",
       "props": {},
       "slots": [],
       "accepts_children": true,
@@ -7346,7 +7441,7 @@
       "id": "cre8-main",
       "type": "component",
       "category": "Layout",
-      "description": "Main component.",
+      "description": "The page's main content region, rendered as a `<main>` landmark; use one per page, between `cre8-header` and `cre8-foote…",
       "props": {
         "fullHeight": {
           "type": "boolean",
@@ -7499,7 +7594,7 @@
       "id": "cre8-feature",
       "type": "component",
       "category": "Marketing",
-      "description": "Feature component.",
+      "description": "A marketing block that pairs body content with an optional image: a heading, text and calls to action next to an image s…",
       "props": {
         "inverted": {
           "type": "boolean",
@@ -7567,7 +7662,7 @@
       "id": "cre8-page-header",
       "type": "component",
       "category": "Marketing",
-      "description": "Page Header component.",
+      "description": "The title block at the top of a page: renders `heading` as the page's `<h1>`, with a description area below it. Put supp…",
       "props": {
         "heading": {
           "type": "string",
@@ -7634,7 +7729,7 @@
           "type": "boolean",
           "enum": null,
           "default": null,
-          "description": "Focusable",
+          "description": "Sets `focusable=\"true\"` on the rendered `<svg>` so it can take keyboard focus (l…",
           "x-kind": "attribute"
         },
         "name": {
@@ -7676,7 +7771,7 @@
       "id": "cre8-logo",
       "type": "component",
       "category": "Media",
-      "description": "Logo component.",
+      "description": "The brand logo, rendered as a link to `href` (typically the home page); place it in `cre8-header`, `cre8-footer` or `cre…",
       "props": {
         "href": {
           "type": "string",
@@ -7772,7 +7867,7 @@
       "id": "cre8-breadcrumbs-item",
       "type": "component",
       "category": "Navigation",
-      "description": "Breadcrumbs Item component.",
+      "description": "One step in a `cre8-breadcrumbs` trail; it takes the `listitem` role and draws the separator caret after its content. Pu…",
       "props": {},
       "slots": [],
       "accepts_children": true,
@@ -7801,7 +7896,7 @@
       "id": "cre8-footer",
       "type": "component",
       "category": "Navigation",
-      "description": "Footer component.",
+      "description": "The page footer, rendered as a `<footer>` with the `contentinfo` role; use one per page, at the bottom. Put its main con…",
       "props": {},
       "slots": [
         "default",
@@ -7883,7 +7978,7 @@
       "id": "cre8-global-nav",
       "type": "component",
       "category": "Navigation",
-      "description": "Global Nav component.",
+      "description": "A global navigation bar, rendered as a `<nav>` landmark (labelled by `navAriaLabel`, default \"global\") around a list of …",
       "props": {
         "inverted": {
           "type": "boolean",
@@ -7894,7 +7989,9 @@
         },
         "behavior": {
           "type": "string",
-          "enum": null,
+          "enum": [
+            "side-by-side"
+          ],
           "default": null,
           "description": "Behavior variant <cre8-text-passage size=\"sm\"> <ul> <li>**side-by-side** keeps t…",
           "x-kind": "attribute"
@@ -7921,10 +8018,20 @@
       "exemplar": null
     },
     {
+      "id": "prop:cre8-global-nav:behavior",
+      "type": "enum_prop",
+      "name": "behavior",
+      "component": "cre8-global-nav",
+      "enum": [
+        "side-by-side"
+      ],
+      "description": "Behavior variant <cre8-text-passage size=\"sm\"> <ul> <li>**side-by-side** keeps t…"
+    },
+    {
       "id": "cre8-global-nav-item",
       "type": "component",
       "category": "Navigation",
-      "description": "Global Nav Item component.",
+      "description": "One link in a `cre8-global-nav`. Its label is the `text` prop and its target is `href`; `itemBefore` and `itemAfter` hol…",
       "props": {
         "text": {
           "type": "string",
@@ -8001,7 +8108,7 @@
       "type": "slot",
       "name": "default",
       "component": "cre8-global-nav-item",
-      "description": "The label for the navigation item"
+      "description": "Not rendered; the item's label is the `text` prop"
     },
     {
       "id": "slot:cre8-global-nav-item:itemBefore",
@@ -8021,7 +8128,7 @@
       "id": "cre8-header",
       "type": "component",
       "category": "Navigation",
-      "description": "Header component.",
+      "description": "The page header (`<header>`); use one per page, at the top. Put the logo, navigation and header actions in the default s…",
       "props": {
         "isActive": {
           "type": "boolean",
@@ -8291,7 +8398,7 @@
       "id": "cre8-link-list",
       "type": "component",
       "category": "Navigation",
-      "description": "Link List component.",
+      "description": "A list of navigation links, such as related links, a footer column or a sidebar menu. Compose it from `cre8-link-list-it…",
       "props": {
         "behavior": {
           "type": "string",
@@ -8312,14 +8419,18 @@
         },
         "size": {
           "type": "string",
-          "enum": null,
+          "enum": [
+            "sm"
+          ],
           "default": null,
           "description": "Size variants - **sm** renders a link list with a smaller typography",
           "x-kind": "attribute"
         },
         "spacing": {
           "type": "string",
-          "enum": null,
+          "enum": [
+            "condensed"
+          ],
           "default": null,
           "description": "Spacing between link list items - **condensed** renders a link list with a more …",
           "x-kind": "attribute"
@@ -8400,6 +8511,26 @@
       "description": "Behavioral variant - **responsive** renders a horizontal wrapping link list that…"
     },
     {
+      "id": "prop:cre8-link-list:size",
+      "type": "enum_prop",
+      "name": "size",
+      "component": "cre8-link-list",
+      "enum": [
+        "sm"
+      ],
+      "description": "Size variants - **sm** renders a link list with a smaller typography"
+    },
+    {
+      "id": "prop:cre8-link-list:spacing",
+      "type": "enum_prop",
+      "name": "spacing",
+      "component": "cre8-link-list",
+      "enum": [
+        "condensed"
+      ],
+      "description": "Spacing between link list items - **condensed** renders a link list with a more …"
+    },
+    {
       "id": "prop:cre8-link-list:variant",
       "type": "enum_prop",
       "name": "variant",
@@ -8414,7 +8545,7 @@
       "id": "cre8-link-list-item",
       "type": "component",
       "category": "Navigation",
-      "description": "Link List Item component.",
+      "description": "One link in a `cre8-link-list`, rendered as a list item containing an anchor to `href`. Put the link label in the defaul…",
       "props": {
         "text": {
           "type": "string",
@@ -8514,7 +8645,7 @@
       "id": "cre8-nav-container",
       "type": "component",
       "category": "Navigation",
-      "description": "Nav Container component.",
+      "description": "Holds the header navigation that collapses into the small-screen menu: below the large breakpoint it is a full-width pan…",
       "props": {},
       "slots": [],
       "accepts_children": true,
@@ -8581,7 +8712,7 @@
           "type": "boolean",
           "enum": null,
           "default": null,
-          "description": null,
+          "description": "Hides the First Page and Last Page buttons, leaving only the Previous and Next b…",
           "x-kind": "property"
         },
         "currentPage": {
@@ -8589,34 +8720,6 @@
           "enum": null,
           "default": null,
           "description": "The currently active page (1-based). Setting it programmatically navigates the p…",
-          "x-kind": "property"
-        },
-        "elementDefinitions": {
-          "type": "string",
-          "enum": null,
-          "default": null,
-          "description": null,
-          "x-kind": "property"
-        },
-        "windowWidth": {
-          "type": "number",
-          "enum": null,
-          "default": null,
-          "description": null,
-          "x-kind": "property"
-        },
-        "buttons": {
-          "type": "string",
-          "enum": null,
-          "default": null,
-          "description": null,
-          "x-kind": "property"
-        },
-        "maxVisiblePages": {
-          "type": "number",
-          "enum": null,
-          "default": null,
-          "description": null,
           "x-kind": "property"
         }
       },
@@ -8653,7 +8756,7 @@
       "id": "cre8-primary-nav",
       "type": "component",
       "category": "Navigation",
-      "description": "Primary Nav component.",
+      "description": "The site's main navigation, rendered as a `<nav>` landmark (labelled by `navAriaLabel`, default \"main\") around a list of…",
       "props": {
         "inverted": {
           "type": "boolean",
@@ -8664,7 +8767,9 @@
         },
         "behavior": {
           "type": "string",
-          "enum": null,
+          "enum": [
+            "side-by-side"
+          ],
           "default": null,
           "description": "Behavior variant <cre8-text-passage size=\"sm\"> <ul> <li>**side-by-side** keeps t…",
           "x-kind": "attribute"
@@ -8691,10 +8796,20 @@
       "exemplar": null
     },
     {
+      "id": "prop:cre8-primary-nav:behavior",
+      "type": "enum_prop",
+      "name": "behavior",
+      "component": "cre8-primary-nav",
+      "enum": [
+        "side-by-side"
+      ],
+      "description": "Behavior variant <cre8-text-passage size=\"sm\"> <ul> <li>**side-by-side** keeps t…"
+    },
+    {
       "id": "cre8-primary-nav-item",
       "type": "component",
       "category": "Navigation",
-      "description": "Primary Nav Item component.",
+      "description": "One entry in a `cre8-primary-nav`. By default it is a link labelled by the `text` prop and pointing at `href`; with `meg…",
       "props": {
         "text": {
           "type": "string",
@@ -8772,7 +8887,7 @@
       "type": "slot",
       "name": "default",
       "component": "cre8-primary-nav-item",
-      "description": "The label for the navigation item"
+      "description": "Mega-menu panel content, shown when `megaMenu` is set and the item is open"
     },
     {
       "id": "slot:cre8-primary-nav-item:itemBefore",
@@ -8792,11 +8907,13 @@
       "id": "cre8-tab",
       "type": "component",
       "category": "Navigation",
-      "description": "Tab component.",
+      "description": "One tab button in a `cre8-tabs` set; place it in the tabs' default slot, paired by order with a `cre8-tab-panel` in the …",
       "props": {
         "size": {
           "type": "string",
-          "enum": null,
+          "enum": [
+            "sm"
+          ],
           "default": null,
           "description": "Tab sizes - **default** displays the tab text with cre8-typography-label-default…",
           "x-kind": "attribute"
@@ -8848,10 +8965,20 @@
       }
     },
     {
+      "id": "prop:cre8-tab:size",
+      "type": "enum_prop",
+      "name": "size",
+      "component": "cre8-tab",
+      "enum": [
+        "sm"
+      ],
+      "description": "Tab sizes - **default** displays the tab text with cre8-typography-label-default…"
+    },
+    {
       "id": "cre8-tab-panel",
       "type": "component",
       "category": "Navigation",
-      "description": "Tab Panel component.",
+      "description": "The content panel for one tab in a `cre8-tabs` set; place it in the tabs' `panel` slot, in the same order as its `cre8-t…",
       "props": {
         "index": {
           "type": "number",
@@ -9325,7 +9452,9 @@
       "props": {
         "size": {
           "type": "string",
-          "enum": null,
+          "enum": [
+            "sm"
+          ],
           "default": null,
           "description": "Tab sizes - **default** displays the cre8-tab text with cre8-typography-label-de…",
           "x-kind": "attribute"
@@ -9377,41 +9506,6 @@
           "enum": null,
           "default": null,
           "description": "Query the document direction value _*This property is dynamically set_",
-          "x-kind": "property"
-        },
-        "handleScroll": {
-          "type": "string",
-          "enum": null,
-          "default": null,
-          "description": null,
-          "x-kind": "property"
-        },
-        "handleResize": {
-          "type": "string",
-          "enum": null,
-          "default": null,
-          "description": null,
-          "x-kind": "property"
-        },
-        "setIsStart": {
-          "type": "string",
-          "enum": null,
-          "default": null,
-          "description": null,
-          "x-kind": "property"
-        },
-        "setIsEnd": {
-          "type": "string",
-          "enum": null,
-          "default": null,
-          "description": null,
-          "x-kind": "property"
-        },
-        "emitEvent": {
-          "type": "string",
-          "enum": null,
-          "default": null,
-          "description": null,
           "x-kind": "property"
         },
         "tabId": {
@@ -10956,10 +11050,20 @@
       "description": "Container for each `cre8-tab-panel` content item"
     },
     {
+      "id": "prop:cre8-tabs:size",
+      "type": "enum_prop",
+      "name": "size",
+      "component": "cre8-tabs",
+      "enum": [
+        "sm"
+      ],
+      "description": "Tab sizes - **default** displays the cre8-tab text with cre8-typography-label-de…"
+    },
+    {
       "id": "cre8-tertiary-nav",
       "type": "component",
       "category": "Navigation",
-      "description": "Tertiary Nav component.",
+      "description": "A local navigation list for moving between sibling pages or sections, rendered as a `<nav>` landmark (labelled by `navAr…",
       "props": {
         "fullWidth": {
           "type": "boolean",
@@ -10993,7 +11097,7 @@
       "id": "cre8-tertiary-nav-item",
       "type": "component",
       "category": "Navigation",
-      "description": "Tertiary Nav Item component.",
+      "description": "One link in a `cre8-tertiary-nav`, pointing at `href`. Put the label, optionally with an icon or badge, or a nested `cre…",
       "props": {
         "href": {
           "type": "string",
@@ -11031,7 +11135,7 @@
       "id": "cre8-utility-nav",
       "type": "component",
       "category": "Navigation",
-      "description": "Utility Nav component.",
+      "description": "A compact navigation list for secondary utility links such as sign in or help, rendered as a `<nav>` landmark (labelled …",
       "props": {
         "inverted": {
           "type": "boolean",
@@ -11065,7 +11169,7 @@
       "id": "cre8-utility-nav-item",
       "type": "component",
       "category": "Navigation",
-      "description": "Utility Nav Item component.",
+      "description": "One link or action in a `cre8-utility-nav`: an anchor when `href` is set, otherwise a button. It takes no content: the l…",
       "props": {
         "href": {
           "type": "string",
@@ -11255,7 +11359,7 @@
       "id": "cre8-text-link",
       "type": "component",
       "category": "Typography",
-      "description": "Text Link component.",
+      "description": "An inline text link (an anchor to `href`) for use within or beside running text, such as in a paragraph, list item, brea…",
       "props": {
         "href": {
           "type": "string",
@@ -11276,7 +11380,9 @@
         },
         "size": {
           "type": "string",
-          "enum": null,
+          "enum": [
+            "sm"
+          ],
           "default": null,
           "description": "Size variant <cre8-text-passage size=\"sm\"> <ul> <li> **sm** renders a smaller ty…",
           "x-kind": "attribute"
@@ -11350,6 +11456,16 @@
         "display"
       ],
       "description": "Style variant <cre8-text-passage size=\"sm\"> <ul> <li> **display** applies displa…"
+    },
+    {
+      "id": "prop:cre8-text-link:size",
+      "type": "enum_prop",
+      "name": "size",
+      "component": "cre8-text-link",
+      "enum": [
+        "sm"
+      ],
+      "description": "Size variant <cre8-text-passage size=\"sm\"> <ul> <li> **sm** renders a smaller ty…"
     },
     {
       "id": "cre8-text-passage",
@@ -11816,6 +11932,16 @@
       "rel": "BELONGS_TO"
     },
     {
+      "from": "cre8-button-group",
+      "to": "prop:cre8-button-group:orientation",
+      "rel": "HAS_ENUM_PROP"
+    },
+    {
+      "from": "cre8-button-group",
+      "to": "prop:cre8-button-group:gap",
+      "rel": "HAS_ENUM_PROP"
+    },
+    {
       "from": "cre8-danger-button",
       "to": "cat:Actions",
       "rel": "BELONGS_TO"
@@ -11882,6 +12008,11 @@
     },
     {
       "from": "cre8-list",
+      "to": "prop:cre8-list:variant",
+      "rel": "HAS_ENUM_PROP"
+    },
+    {
+      "from": "cre8-list",
       "to": "prop:cre8-list:spacing",
       "rel": "HAS_ENUM_PROP"
     },
@@ -11911,6 +12042,16 @@
       "rel": "BELONGS_TO"
     },
     {
+      "from": "cre8-table",
+      "to": "prop:cre8-table:behavior",
+      "rel": "HAS_ENUM_PROP"
+    },
+    {
+      "from": "cre8-table",
+      "to": "prop:cre8-table:variant",
+      "rel": "HAS_ENUM_PROP"
+    },
+    {
       "from": "cre8-table-body",
       "to": "cat:Data",
       "rel": "BELONGS_TO"
@@ -11919,6 +12060,11 @@
       "from": "cre8-table-cell",
       "to": "cat:Data",
       "rel": "BELONGS_TO"
+    },
+    {
+      "from": "cre8-table-cell",
+      "to": "prop:cre8-table-cell:variant",
+      "rel": "HAS_ENUM_PROP"
     },
     {
       "from": "cre8-table-header",
@@ -11964,6 +12110,11 @@
       "from": "cre8-table-row",
       "to": "slot:cre8-table-row:expandableContent",
       "rel": "HAS_SLOT"
+    },
+    {
+      "from": "cre8-table-row",
+      "to": "prop:cre8-table-row:variant",
+      "rel": "HAS_ENUM_PROP"
     },
     {
       "from": "cre8-tag",
@@ -12357,6 +12508,11 @@
     },
     {
       "from": "cre8-select-tile",
+      "to": "prop:cre8-select-tile:align",
+      "rel": "HAS_ENUM_PROP"
+    },
+    {
+      "from": "cre8-select-tile",
       "to": "prop:cre8-select-tile:type",
       "rel": "HAS_ENUM_PROP"
     },
@@ -12391,6 +12547,11 @@
       "rel": "BELONGS_TO"
     },
     {
+      "from": "cre8-band",
+      "to": "prop:cre8-band:variant",
+      "rel": "HAS_ENUM_PROP"
+    },
+    {
       "from": "cre8-card",
       "to": "cat:Layout",
       "rel": "BELONGS_TO"
@@ -12413,6 +12574,11 @@
     {
       "from": "cre8-card",
       "to": "prop:cre8-card:variant",
+      "rel": "HAS_ENUM_PROP"
+    },
+    {
+      "from": "cre8-card",
+      "to": "prop:cre8-card:align",
       "rel": "HAS_ENUM_PROP"
     },
     {
@@ -12501,6 +12667,11 @@
       "rel": "BELONGS_TO"
     },
     {
+      "from": "cre8-layout",
+      "to": "prop:cre8-layout:variant",
+      "rel": "HAS_ENUM_PROP"
+    },
+    {
       "from": "cre8-layout-container",
       "to": "cat:Layout",
       "rel": "BELONGS_TO"
@@ -12509,6 +12680,11 @@
       "from": "cre8-layout-section",
       "to": "cat:Layout",
       "rel": "BELONGS_TO"
+    },
+    {
+      "from": "cre8-layout-section",
+      "to": "prop:cre8-layout-section:behavior",
+      "rel": "HAS_ENUM_PROP"
     },
     {
       "from": "cre8-linelength-container",
@@ -12601,6 +12777,11 @@
       "rel": "BELONGS_TO"
     },
     {
+      "from": "cre8-global-nav",
+      "to": "prop:cre8-global-nav:behavior",
+      "rel": "HAS_ENUM_PROP"
+    },
+    {
       "from": "cre8-global-nav-item",
       "to": "cat:Navigation",
       "rel": "BELONGS_TO"
@@ -12682,6 +12863,16 @@
     },
     {
       "from": "cre8-link-list",
+      "to": "prop:cre8-link-list:size",
+      "rel": "HAS_ENUM_PROP"
+    },
+    {
+      "from": "cre8-link-list",
+      "to": "prop:cre8-link-list:spacing",
+      "rel": "HAS_ENUM_PROP"
+    },
+    {
+      "from": "cre8-link-list",
       "to": "prop:cre8-link-list:variant",
       "rel": "HAS_ENUM_PROP"
     },
@@ -12726,6 +12917,11 @@
       "rel": "BELONGS_TO"
     },
     {
+      "from": "cre8-primary-nav",
+      "to": "prop:cre8-primary-nav:behavior",
+      "rel": "HAS_ENUM_PROP"
+    },
+    {
       "from": "cre8-primary-nav-item",
       "to": "cat:Navigation",
       "rel": "BELONGS_TO"
@@ -12751,6 +12947,11 @@
       "rel": "BELONGS_TO"
     },
     {
+      "from": "cre8-tab",
+      "to": "prop:cre8-tab:size",
+      "rel": "HAS_ENUM_PROP"
+    },
+    {
       "from": "cre8-tab-panel",
       "to": "cat:Navigation",
       "rel": "BELONGS_TO"
@@ -12769,6 +12970,11 @@
       "from": "cre8-tabs",
       "to": "slot:cre8-tabs:panel",
       "rel": "HAS_SLOT"
+    },
+    {
+      "from": "cre8-tabs",
+      "to": "prop:cre8-tabs:size",
+      "rel": "HAS_ENUM_PROP"
     },
     {
       "from": "cre8-tertiary-nav",
@@ -12828,6 +13034,11 @@
     {
       "from": "cre8-text-link",
       "to": "prop:cre8-text-link:variant",
+      "rel": "HAS_ENUM_PROP"
+    },
+    {
+      "from": "cre8-text-link",
+      "to": "prop:cre8-text-link:size",
       "rel": "HAS_ENUM_PROP"
     },
     {

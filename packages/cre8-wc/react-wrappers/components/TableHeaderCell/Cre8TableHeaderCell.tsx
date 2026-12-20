@@ -11,7 +11,7 @@ export interface Cre8TableHeaderCellProps {
 }
 
 /**
- * Cre8TableHeaderCell component
+ * A column heading cell (`<th>` with the `columnheader` role) in the header row of a `cre8-table`.
  */
 export const Cre8TableHeaderCell = createComponent({
   react: React,

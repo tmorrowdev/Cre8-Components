@@ -5,9 +5,13 @@ import { Cre8Element } from '../cre8-element';
 import styles from './table-cell.styles.js';
 
 /**
+ * A data cell (`<td>`) in a `cre8-table-row`. Put the cell's text or a small inline component
+ * (badge, tag, link, button, field, progress meter, and so on) in it as children, and set
+ * `dataHeader` to the column label when the table uses `behavior="responsive"`. Use `cre8-table-
+ * header-cell` for column headings.
+ *
  * @slot - The component content
  */
-
 export class Cre8TableCell extends Cre8Element {
     static styles = [styles];
 

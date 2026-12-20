@@ -7,7 +7,7 @@ export interface Cre8LinelengthContainerProps {
 }
 
 /**
- * Cre8LinelengthContainer component
+ * Limits its content to a comfortable reading line length (the `--cre8-l-linelength-width` token).
  */
 export const Cre8LinelengthContainer = createComponent({
   react: React,

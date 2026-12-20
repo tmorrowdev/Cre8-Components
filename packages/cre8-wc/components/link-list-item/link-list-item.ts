@@ -5,6 +5,10 @@ import { Cre8Element } from '../cre8-element';
 import styles from './link-list-item.styles.js';
 
 /**
+ * One link in a `cre8-link-list`, rendered as a list item containing an anchor to `href`. Put the
+ * link label in the default slot (the `text` prop is not rendered) and optional icons or badges in
+ * `itemBefore` and `itemAfter`; `isActive` marks the current page.
+ *
  * @slot - The default slot to put badges or other Components
  * @slot itemBefore - Content rendered before the link text, such as an icon
  * @slot itemAfter - Content rendered after the link text, such as an icon

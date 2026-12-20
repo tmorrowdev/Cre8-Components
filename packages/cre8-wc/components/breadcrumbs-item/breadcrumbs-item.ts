@@ -5,6 +5,10 @@ import '../icon/icon';
 import styles from './breadcrumbs-item.styles.js';
 
 /**
+ * One step in a `cre8-breadcrumbs` trail; it takes the `listitem` role and draws the separator
+ * caret after its content. Put a `cre8-link` or `cre8-text-link` in it for earlier steps, and
+ * plain text for the current page.
+ *
  * @slot - The component content, the expected slotted content is a Cre8 Link or a String for the "terminal node"
  */
 export class Cre8BreadcrumbsItem extends Cre8Element {

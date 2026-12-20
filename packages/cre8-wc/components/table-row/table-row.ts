@@ -7,10 +7,13 @@ import '../button/button';
 import '../table-cell/table-cell';
 
 /**
+ * A row (`<tr>`) in a `cre8-table-header` or `cre8-table-body`. Put `cre8-table-cell` or
+ * `cre8-table-header-cell` elements in its default slot. Set `isExpandable` to add a toggle button
+ * that reveals the content placed in the `expandableContent` slot.
+ *
  * @slot - The component content
  * @slot expandableContent - Content revealed when the row is expanded
  */
-
 export class Cre8TableRow extends Cre8Element {
     static styles = [styles];
 

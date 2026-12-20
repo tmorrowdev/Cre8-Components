@@ -4,7 +4,7 @@ import React from 'react';
 
 export interface Cre8BadgeProps {
   /** The badge text */
-  text?: string;
+  text?: string | undefined;
   /** Status (a color variant prop) - Omitting this prop renders a badge with the neutral state treatment - **success** renders a badge with success state treatment - **warning** renders a badge with warning state treatment - **error** renders a badge with error state treatment - **info** renders a badge with information state treatment - **attention** renders a badge with attention state treatment */
   status?: any;
   /** Background Style Variant  - Omitting this prop renders a badge with a dark background - **light** renders a badge with a light background - **white** renders a badge with a white background */

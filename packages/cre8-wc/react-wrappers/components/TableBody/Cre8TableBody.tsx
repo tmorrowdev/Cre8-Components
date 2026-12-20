@@ -7,7 +7,7 @@ export interface Cre8TableBodyProps {
 }
 
 /**
- * Cre8TableBody component
+ * The body row group (`<tbody>`) of a `cre8-table`. Place it inside `cre8-table`, after any
  */
 export const Cre8TableBody = createComponent({
   react: React,

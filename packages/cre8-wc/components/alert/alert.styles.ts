@@ -1,6 +1,6 @@
 import { css } from 'lit';
 const styles = css`.cre8-u-content-knockout-brand {
-  color: var(--cre8-color-content-knockout-brand);
+  color: var(--cre8-content-brand-knockout);
 }
 
 .cre8-u-is-hidden {
@@ -755,7 +755,7 @@ dialog {
  */
 .cre8-c-alert--neutral {
   background: var(--cre8-color-bg-strong);
-  border-color: var(--cre8-color-border-neutral);
+  border-color: var(--cre8-border-strong);
 }
 .cre8-c-alert--neutral.cre8-c-alert--emphasis-subtle {
   background: var(--cre8-color-bg-subtle);

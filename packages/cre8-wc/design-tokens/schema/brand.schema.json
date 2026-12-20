@@ -187,7 +187,7 @@
     },
     "fontWeight": {
       "type": "object", "required": ["$value"], "additionalProperties": false,
-      "properties": { "$type": { "const": "fontWeight" }, "$value": { "type": "integer", "minimum": 100, "maximum": 900 } }
+      "properties": { "$type": { "const": "fontWeight" }, "$value": { "type": "integer", "minimum": 100, "maximum": 900 }, "$description": { "type": "string" } }
     },
     "fontFamily": {
       "type": "object", "required": ["$value"], "additionalProperties": false,
@@ -195,11 +195,11 @@
     },
     "duration": {
       "type": "object", "required": ["$value"], "additionalProperties": false,
-      "properties": { "$type": { "const": "duration" }, "$value": { "type": "string", "pattern": "^[0-9]+ms$" } }
+      "properties": { "$type": { "const": "duration" }, "$value": { "type": "string", "pattern": "^[0-9]+ms$" }, "$description": { "type": "string" } }
     },
     "cubicBezier": {
       "type": "object", "required": ["$value"], "additionalProperties": false,
-      "properties": { "$type": { "const": "cubicBezier" }, "$value": { "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 4 } }
+      "properties": { "$type": { "const": "cubicBezier" }, "$value": { "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 4 }, "$description": { "type": "string" } }
     }
   }
 }

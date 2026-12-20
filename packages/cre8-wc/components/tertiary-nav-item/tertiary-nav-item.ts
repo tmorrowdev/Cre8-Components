@@ -5,6 +5,10 @@ import { Cre8Element } from '../cre8-element';
 import styles from './tertiary-nav-item.styles.js';
 
 /**
+ * One link in a `cre8-tertiary-nav`, pointing at `href`. Put the label, optionally with an icon or
+ * badge, or a nested `cre8-tertiary-nav` for a sub-level, in it as children; clicking it marks it
+ * `isCurrent` (`aria-current="page"`) and clears its siblings.
+ *
  * @slot - The component content
  */
 export class Cre8TertiaryNavItem extends Cre8Element {

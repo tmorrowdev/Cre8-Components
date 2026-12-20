@@ -13,7 +13,7 @@ export interface Cre8PrimaryNavProps {
 }
 
 /**
- * Cre8PrimaryNav component
+ * The site's main navigation, rendered as a `<nav>` landmark (labelled by `navAriaLabel`, default
  */
 export const Cre8PrimaryNav = createComponent({
   react: React,

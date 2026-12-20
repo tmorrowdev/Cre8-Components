@@ -1,6 +1,6 @@
 import { css } from 'lit';
 const styles = css`.cre8-u-content-knockout-brand {
-  color: var(--cre8-color-content-knockout-brand);
+  color: var(--cre8-content-brand-knockout);
 }
 
 .cre8-u-is-hidden {
@@ -598,7 +598,7 @@ span.ripple {
   /* 2 */
   flex-direction: column;
   align-items: stretch;
-  color: var(--cre8-feature-text-color, var(--cre8-theme-color-core-text, var(--cre8-color-neutral-black)));
+  color: var(--cre8-feature-text-color, var(--cre8-theme-color-core-text, var(--cre8-content-default)));
   border-radius: var(--cre8-feature-border-radius, var(--cre8-border-radius-container, 0));
 }
 @media all and (min-width: 768px) {
@@ -611,7 +611,7 @@ span.ripple {
  * Inverted feature
  */
 .cre8-c-feature--inverted {
-  color: var(--cre8-feature-inverted-text-color, var(--cre8-theme-color-inverted, var(--cre8-color-neutral-white)));
+  color: var(--cre8-feature-inverted-text-color, var(--cre8-theme-color-inverted, var(--cre8-content-inverse)));
 }
 
 /**

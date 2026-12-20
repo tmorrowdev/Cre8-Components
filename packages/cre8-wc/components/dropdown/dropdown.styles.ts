@@ -1,6 +1,6 @@
 import { css } from 'lit';
 const styles = css`.cre8-u-content-knockout-brand {
-  color: var(--cre8-color-content-knockout-brand);
+  color: var(--cre8-content-brand-knockout);
 }
 
 .cre8-u-is-hidden {
@@ -649,7 +649,7 @@ span.ripple {
 
 .cre8-c-dropdown--link {
   color: var(--cre8-color-content-link);
-  background-color: var(--cre8-color-bg-transparent);
+  background-color: var(--cre8-bg-opacity-transparent);
   text-decoration: underline;
 }
 

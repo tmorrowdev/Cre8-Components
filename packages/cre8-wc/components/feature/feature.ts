@@ -4,6 +4,12 @@ import { Cre8Element } from '../cre8-element';
 import styles from './feature.styles.js';
 
 /**
+ * A marketing block that pairs body content with an optional image: a heading, text and calls to
+ * action next to an image set with `imgSrc` and `imgAlt` (the image renders only when `imgAlt` is
+ * set). Put the body content (heading, text passage, buttons, links, badges, icon) in it as
+ * children; features are often repeated inside a `cre8-grid`. For a full-width banner with a
+ * background image, use `cre8-hero`.
+ *
  * @slot - The component content
  */
 export class Cre8Feature extends Cre8Element {

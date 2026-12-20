@@ -17,7 +17,7 @@ export interface Cre8TableRowProps {
 }
 
 /**
- * Cre8TableRow component
+ * A row (`<tr>`) in a `cre8-table-header` or `cre8-table-body`. Put `cre8-table-cell` or
  */
 export const Cre8TableRow = createComponent({
   react: React,

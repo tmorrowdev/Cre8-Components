@@ -4,6 +4,11 @@ import { Cre8Element } from '../cre8-element';
 import styles from './primary-nav.styles.js';
 
 /**
+ * The site's main navigation, rendered as a `<nav>` landmark (labelled by `navAriaLabel`, default
+ * "main") around a list of links. Put `cre8-primary-nav-item` elements in it as children and place
+ * it in `cre8-header` (or its `bottom` slot) or a `cre8-nav-container`; `behavior` and `inverted`
+ * adjust its layout and colors.
+ *
  * @slot - The primary navigation items
  */
 export class Cre8PrimaryNav extends Cre8Element {

@@ -132,7 +132,9 @@ export class Cre8Icon extends Cre8Element {
     static styles = [styles];
 
     /**
-     * Focusable
+     * Sets `focusable="true"` on the rendered `<svg>` so it can take keyboard focus
+     * (legacy IE/Edge behaviour). Defaults to `false`, keeping decorative icons out of
+     * the tab order. Applies to icons rendered from `name`; raw `svg` markup is left as passed.
      *
      * @required
      */

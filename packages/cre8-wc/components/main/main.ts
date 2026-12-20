@@ -4,6 +4,10 @@ import { Cre8Element } from '../cre8-element';
 import styles from './main.styles.js';
 
 /**
+ * The page's main content region, rendered as a `<main>` landmark; use one per page, between
+ * `cre8-header` and `cre8-footer`. Put page sections in it as children: `cre8-band`, `cre8-layout-
+ * container`, `cre8-hero`, `cre8-page-header`, `cre8-section`, cards, forms and so on.
+ *
  * @slot - The main content
  */
 export class Cre8Main extends Cre8Element {

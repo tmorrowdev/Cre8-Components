@@ -3,6 +3,10 @@ import { Cre8Element } from '../cre8-element';
 import styles from './list-item.styles.js';
 
 /**
+ * One item in a `cre8-list`; it takes the `listitem` role itself, so it must be a direct child of
+ * `cre8-list`. Put text or inline content in it as children: text passages, links, badges, tags,
+ * icons, tooltips, or a nested `cre8-list`.
+ *
  * @slot - The content of the list item
  */
 export class Cre8ListItem extends Cre8Element {

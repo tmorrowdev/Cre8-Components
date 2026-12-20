@@ -9,7 +9,7 @@ export interface Cre8GridItemProps {
 }
 
 /**
- * Cre8GridItem component
+ * One cell of a `cre8-grid`; it must be a direct child of `cre8-grid`. Put any content (cards,
  */
 export const Cre8GridItem = createComponent({
   react: React,

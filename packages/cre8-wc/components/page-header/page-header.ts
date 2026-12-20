@@ -4,6 +4,11 @@ import { Cre8Element } from '../cre8-element';
 import styles from './page-header.styles.js';
 
 /**
+ * The title block at the top of a page: renders `heading` as the page's `<h1>`, with a description
+ * area below it. Put supporting content (text passage, breadcrumbs, badges, tags, buttons) in the
+ * default slot, and small items such as a badge or tooltip after the title in the `titleAfter`
+ * slot. Use one per page; for headings within the page use `cre8-heading`.
+ *
  * @slot - The page header content
  * @slot titleAfter - Content rendered after the heading text, inside the title element
  */

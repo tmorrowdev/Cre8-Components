@@ -7,7 +7,7 @@ export interface Cre8SubmenuProps {
 }
 
 /**
- * Cre8Submenu component
+ * A vertical list of secondary navigation links or actions, typically shown in a `cre8-primary-
  */
 export const Cre8Submenu = createComponent({
   react: React,

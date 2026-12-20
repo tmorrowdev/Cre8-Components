@@ -15,7 +15,7 @@ export interface Cre8PrimaryNavItemProps {
 }
 
 /**
- * Cre8PrimaryNavItem component
+ * One entry in a `cre8-primary-nav`. By default it is a link labelled by the `text` prop and
  */
 export const Cre8PrimaryNavItem = createComponent({
   react: React,

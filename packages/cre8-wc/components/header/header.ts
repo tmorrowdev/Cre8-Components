@@ -4,6 +4,11 @@ import { Cre8Element } from '../cre8-element';
 import styles from './header.styles.js';
 
 /**
+ * The page header (`<header>`); use one per page, at the top. Put the logo, navigation and header
+ * actions in the default slot, an optional row above it (alerts, utility links) in `top`, and an
+ * optional row below it (primary nav, breadcrumbs, tabs) in `bottom`; each row is wrapped in a
+ * `cre8-layout-container`.
+ *
  * @slot - The header content
  * @slot top - Content rendered above the main header row
  * @slot bottom - Content rendered below the main header row

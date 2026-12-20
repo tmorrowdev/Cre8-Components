@@ -1,0 +1,305 @@
+{
+  "$comment": "Hand-written HTML examples (group B: form selection, layout, navigation, typography), merged into mcp-manifest.json by scripts/generate-mcp-manifest.ts. Keyed by tag; the first example is the most common real use. Multi-word attributes are written camelCase (Lit observes the lowercased property name, so kebab-case is silently ignored). Array/object properties are typed Array in Lit, so they can be given as a JSON attribute value or set as a JS property.",
+
+  "cre8-radio-field": [
+    {
+      "description": "Radio group with a legend and one option preselected",
+      "html": "<cre8-radio-field label=\"Delivery speed\">\n  <cre8-radio-field-item name=\"delivery\" value=\"standard\" label=\"Standard (5–7 business days)\" checked></cre8-radio-field-item>\n  <cre8-radio-field-item name=\"delivery\" value=\"express\" label=\"Express (2 business days)\"></cre8-radio-field-item>\n  <cre8-radio-field-item name=\"delivery\" value=\"overnight\" label=\"Overnight\" disabled></cre8-radio-field-item>\n</cre8-radio-field>"
+    },
+    {
+      "description": "Data-driven radio group with an error note (items as a JSON attribute; or set the `items` JS property)",
+      "html": "<cre8-radio-field label=\"Preferred contact method\" name=\"contact\" isError fieldNote=\"Choose how we should reach you.\" fieldNoteIconName=\"error\" items='[{\"label\":\"Email\",\"value\":\"email\"},{\"label\":\"Phone\",\"value\":\"phone\"},{\"label\":\"Text message\",\"value\":\"sms\"}]'></cre8-radio-field>"
+    }
+  ],
+
+  "cre8-radio-field-item": [
+    {
+      "description": "Radio options inside their required cre8-radio-field parent",
+      "html": "<cre8-radio-field label=\"Billing cycle\">\n  <cre8-radio-field-item name=\"billing\" value=\"monthly\" label=\"Monthly\" checked></cre8-radio-field-item>\n  <cre8-radio-field-item name=\"billing\" value=\"annual\" label=\"Annual (save 20%)\"></cre8-radio-field-item>\n</cre8-radio-field>"
+    }
+  ],
+
+  "cre8-select": [
+    {
+      "description": "Select with options passed as a JSON items attribute (or set the `items` JS property)",
+      "html": "<cre8-select label=\"Country\" name=\"country\" required items='[{\"label\":\"United States\",\"value\":\"us\"},{\"label\":\"Canada\",\"value\":\"ca\"},{\"label\":\"Mexico\",\"value\":\"mx\"}]'></cre8-select>"
+    },
+    {
+      "description": "Select with option groups and a field note, items set from JavaScript",
+      "html": "<cre8-select id=\"timezone\" label=\"Time zone\" name=\"timezone\" fieldNote=\"Used for meeting reminders.\"></cre8-select>\n<script>\n  document.getElementById('timezone').items = [\n    { optGroupLabel: 'North America', options: [\n      { label: 'Eastern Time', value: 'America/New_York' },\n      { label: 'Pacific Time', value: 'America/Los_Angeles' }\n    ] },\n    { optGroupLabel: 'Europe', options: [\n      { label: 'London', value: 'Europe/London' },\n      { label: 'Berlin', value: 'Europe/Berlin' }\n    ] }\n  ];\n</script>"
+    }
+  ],
+
+  "cre8-band": [
+    {
+      "description": "Full-bleed band holding a constrained call-to-action section",
+      "html": "<cre8-band>\n  <cre8-layout-container>\n    <cre8-heading type=\"headline-default\" tagVariant=\"h2\">Ready to get started?</cre8-heading>\n    <cre8-text-passage><p>Set up your workspace in minutes. No credit card required.</p></cre8-text-passage>\n    <cre8-button variant=\"primary\" text=\"Start free trial\" href=\"/signup\"></cre8-button>\n  </cre8-layout-container>\n</cre8-band>"
+    },
+    {
+      "description": "Branded band",
+      "html": "<cre8-band variant=\"branded\">\n  <cre8-layout-container>\n    <cre8-heading type=\"headline-small\" tagVariant=\"h2\">Trusted by 4,000 teams worldwide</cre8-heading>\n  </cre8-layout-container>\n</cre8-band>"
+    }
+  ],
+
+  "cre8-container": [
+    {
+      "description": "Named container-query context around a grid of cards",
+      "html": "<cre8-container name=\"plans\" type=\"inline-size\">\n  <cre8-grid variant=\"3up\">\n    <cre8-grid-item><cre8-card><cre8-heading type=\"title-default\" tagVariant=\"h3\">Starter</cre8-heading></cre8-card></cre8-grid-item>\n    <cre8-grid-item><cre8-card><cre8-heading type=\"title-default\" tagVariant=\"h3\">Team</cre8-heading></cre8-card></cre8-grid-item>\n    <cre8-grid-item><cre8-card><cre8-heading type=\"title-default\" tagVariant=\"h3\">Enterprise</cre8-heading></cre8-card></cre8-grid-item>\n  </cre8-grid>\n</cre8-container>"
+    }
+  ],
+
+  "cre8-grid-item": [
+    {
+      "description": "Grid items inside their required cre8-grid parent",
+      "html": "<cre8-grid variant=\"2up\" gap=\"lg\">\n  <cre8-grid-item>\n    <cre8-heading type=\"title-default\" tagVariant=\"h3\">Fast setup</cre8-heading>\n    <cre8-text-passage><p>Import your existing projects in one click.</p></cre8-text-passage>\n  </cre8-grid-item>\n  <cre8-grid-item>\n    <cre8-heading type=\"title-default\" tagVariant=\"h3\">Secure by default</cre8-heading>\n    <cre8-text-passage><p>Single sign-on and audit logs on every plan.</p></cre8-text-passage>\n  </cre8-grid-item>\n</cre8-grid>"
+    }
+  ],
+
+  "cre8-hero": [
+    {
+      "description": "Hero with background image, heading, copy and call to action",
+      "html": "<cre8-hero imgSrc=\"/images/hero-team-planning.jpg\" imgAlt=\"A product team planning around a whiteboard\" align=\"left\" hasOverlay>\n  <cre8-heading type=\"display-default\" tagVariant=\"h1\">Plan, track and ship together</cre8-heading>\n  <cre8-text-passage size=\"large\"><p>One workspace for roadmaps, sprints and releases.</p></cre8-text-passage>\n  <cre8-button variant=\"primary\" text=\"Get started\" href=\"/signup\"></cre8-button>\n</cre8-hero>"
+    }
+  ],
+
+  "cre8-layout": [
+    {
+      "description": "Page shell with header, main content and footer",
+      "html": "<cre8-layout>\n  <cre8-header>\n    <cre8-primary-nav>\n      <cre8-primary-nav-item text=\"Home\" href=\"/\" aria-current=\"page\"></cre8-primary-nav-item>\n      <cre8-primary-nav-item text=\"Pricing\" href=\"/pricing\"></cre8-primary-nav-item>\n    </cre8-primary-nav>\n  </cre8-header>\n  <cre8-main>\n    <cre8-layout-container>\n      <cre8-heading type=\"headline-large\" tagVariant=\"h1\">Welcome back</cre8-heading>\n    </cre8-layout-container>\n  </cre8-main>\n  <cre8-footer>\n    <cre8-text-passage size=\"small\"><p>© 2026 Acme Inc.</p></cre8-text-passage>\n  </cre8-footer>\n</cre8-layout>"
+    },
+    {
+      "description": "Two-column layout with a left sidebar (first section is the sidebar)",
+      "html": "<cre8-layout variant=\"left-sidebar\">\n  <cre8-layout-section>\n    <cre8-tertiary-nav>\n      <cre8-tertiary-nav-item href=\"/settings/profile\" isCurrent>Profile</cre8-tertiary-nav-item>\n      <cre8-tertiary-nav-item href=\"/settings/billing\">Billing</cre8-tertiary-nav-item>\n    </cre8-tertiary-nav>\n  </cre8-layout-section>\n  <cre8-layout-section>\n    <cre8-heading type=\"headline-default\" tagVariant=\"h1\">Profile</cre8-heading>\n  </cre8-layout-section>\n</cre8-layout>"
+    }
+  ],
+
+  "cre8-layout-container": [
+    {
+      "description": "Width-constrained container with page gutters",
+      "html": "<cre8-layout-container>\n  <cre8-heading type=\"headline-default\" tagVariant=\"h2\">Recent projects</cre8-heading>\n  <cre8-text-passage><p>Pick up where you left off.</p></cre8-text-passage>\n</cre8-layout-container>"
+    }
+  ],
+
+  "cre8-layout-section": [
+    {
+      "description": "Content column beside a sticky sidebar section",
+      "html": "<cre8-layout>\n  <cre8-layout-section>\n    <cre8-heading type=\"headline-default\" tagVariant=\"h1\">Order 10482</cre8-heading>\n    <cre8-text-passage><p>Shipped on March 3 via UPS Ground.</p></cre8-text-passage>\n  </cre8-layout-section>\n  <cre8-layout-section behavior=\"sticky\" top=\"2rem\">\n    <cre8-card>\n      <cre8-heading type=\"title-default\" tagVariant=\"h2\">Order summary</cre8-heading>\n      <cre8-text-passage><p>Total: $128.40</p></cre8-text-passage>\n    </cre8-card>\n  </cre8-layout-section>\n</cre8-layout>"
+    }
+  ],
+
+  "cre8-linelength-container": [
+    {
+      "description": "Readable line length for long-form prose",
+      "html": "<cre8-linelength-container>\n  <cre8-heading type=\"headline-default\" tagVariant=\"h2\">Our privacy commitment</cre8-heading>\n  <cre8-text-passage>\n    <p>We collect only the data needed to run your account, never sell it, and let you export or delete it at any time from your settings.</p>\n  </cre8-text-passage>\n</cre8-linelength-container>"
+    }
+  ],
+
+  "cre8-main": [
+    {
+      "description": "Main landmark holding the page content",
+      "html": "<cre8-main>\n  <cre8-layout-container>\n    <cre8-page-header heading=\"Billing\">Manage your plan, payment method and invoices.</cre8-page-header>\n  </cre8-layout-container>\n</cre8-main>"
+    }
+  ],
+
+  "cre8-section": [
+    {
+      "description": "Section with a headline and body content",
+      "html": "<cre8-section headline=\"Frequently asked questions\">\n  <cre8-text-passage>\n    <p>Can't find what you're looking for? Contact our support team any time.</p>\n  </cre8-text-passage>\n</cre8-section>"
+    },
+    {
+      "description": "Section with a custom header slot",
+      "html": "<cre8-section>\n  <cre8-heading slot=\"header\" type=\"headline-small\" tagVariant=\"h2\">Team members</cre8-heading>\n  <cre8-text-passage><p>Invite colleagues and manage their roles.</p></cre8-text-passage>\n</cre8-section>"
+    }
+  ],
+
+  "cre8-feature": [
+    {
+      "description": "Feature with image, heading, copy and link",
+      "html": "<cre8-feature imgSrc=\"/images/feature-reporting.png\" imgAlt=\"Dashboard showing weekly revenue by region\" aspectRatio=\"4/3\">\n  <cre8-heading type=\"headline-small\" tagVariant=\"h2\">Reports that build themselves</cre8-heading>\n  <cre8-text-passage><p>Schedule weekly summaries and share them with stakeholders automatically.</p></cre8-text-passage>\n  <cre8-link href=\"/features/reporting\" ctaLink>Explore reporting</cre8-link>\n</cre8-feature>"
+    },
+    {
+      "description": "Inverted feature for dark backgrounds",
+      "html": "<cre8-feature inverted imgSrc=\"/images/feature-mobile.png\" imgAlt=\"The mobile app on a phone\">\n  <cre8-heading type=\"headline-small\" tagVariant=\"h2\" inverted>Take it with you</cre8-heading>\n  <cre8-text-passage inverted><p>Approve requests and reply to comments from anywhere.</p></cre8-text-passage>\n</cre8-feature>"
+    }
+  ],
+
+  "cre8-page-header": [
+    {
+      "description": "Page header with title and description",
+      "html": "<cre8-page-header heading=\"Account settings\">Update your profile, password and notification preferences.</cre8-page-header>"
+    },
+    {
+      "description": "Page header with a badge after the title",
+      "html": "<cre8-page-header heading=\"Quarterly report\">\n  <cre8-badge slot=\"titleAfter\" status=\"info\" text=\"Draft\"></cre8-badge>\n  Q3 results for the North America region.\n</cre8-page-header>"
+    }
+  ],
+
+  "cre8-icon": [
+    {
+      "description": "Decorative icon from the bundled sprite",
+      "html": "<cre8-icon name=\"calendar\"></cre8-icon>"
+    },
+    {
+      "description": "Meaningful icon with an accessible label",
+      "html": "<cre8-icon name=\"warning\" iconTitle=\"Warning\"></cre8-icon>"
+    }
+  ],
+
+  "cre8-logo": [
+    {
+      "description": "Brand logo link to the home page",
+      "html": "<cre8-logo href=\"/\"></cre8-logo>"
+    }
+  ],
+
+  "cre8-breadcrumbs": [
+    {
+      "description": "Breadcrumb trail ending in the current page",
+      "html": "<cre8-breadcrumbs>\n  <cre8-breadcrumbs-item><cre8-text-link href=\"/\">Home</cre8-text-link></cre8-breadcrumbs-item>\n  <cre8-breadcrumbs-item><cre8-text-link href=\"/settings\">Settings</cre8-text-link></cre8-breadcrumbs-item>\n  <cre8-breadcrumbs-item>Billing</cre8-breadcrumbs-item>\n</cre8-breadcrumbs>"
+    },
+    {
+      "description": "Data-driven breadcrumbs via a JSON items attribute (or the `items` JS property); omit href on the current page",
+      "html": "<cre8-breadcrumbs items='[{\"text\":\"Home\",\"href\":\"/\"},{\"text\":\"Products\",\"href\":\"/products\"},{\"text\":\"Wireless headphones\"}]'></cre8-breadcrumbs>"
+    }
+  ],
+
+  "cre8-breadcrumbs-item": [
+    {
+      "description": "Breadcrumb items inside their required cre8-breadcrumbs parent",
+      "html": "<cre8-breadcrumbs>\n  <cre8-breadcrumbs-item><cre8-link href=\"/docs\">Docs</cre8-link></cre8-breadcrumbs-item>\n  <cre8-breadcrumbs-item>Getting started</cre8-breadcrumbs-item>\n</cre8-breadcrumbs>"
+    }
+  ],
+
+  "cre8-footer": [
+    {
+      "description": "Site footer with top, main and bottom regions",
+      "html": "<cre8-footer>\n  <cre8-utility-nav slot=\"top\">\n    <cre8-utility-nav-item text=\"Help center\" href=\"/help\"></cre8-utility-nav-item>\n    <cre8-utility-nav-item text=\"Contact us\" href=\"/contact\"></cre8-utility-nav-item>\n  </cre8-utility-nav>\n  <cre8-text-passage size=\"small\"><p>Acme helps teams plan and ship software together.</p></cre8-text-passage>\n  <cre8-text-passage slot=\"bottom\" size=\"small\"><p>© 2026 Acme Inc. All rights reserved.</p></cre8-text-passage>\n</cre8-footer>"
+    }
+  ],
+
+  "cre8-global-nav": [
+    {
+      "description": "Global navigation across a family of sites",
+      "html": "<cre8-global-nav navAriaLabel=\"Acme sites\">\n  <cre8-global-nav-item text=\"Personal\" href=\"/personal\"></cre8-global-nav-item>\n  <cre8-global-nav-item text=\"Business\" href=\"/business\"></cre8-global-nav-item>\n  <cre8-global-nav-item text=\"Developers\" href=\"/developers\"></cre8-global-nav-item>\n</cre8-global-nav>"
+    }
+  ],
+
+  "cre8-header": [
+    {
+      "description": "Site header with utility links on top and primary navigation",
+      "html": "<cre8-header>\n  <cre8-utility-nav slot=\"top\">\n    <cre8-utility-nav-item text=\"Support\" href=\"/support\"></cre8-utility-nav-item>\n    <cre8-utility-nav-item text=\"Sign in\" href=\"/login\"></cre8-utility-nav-item>\n  </cre8-utility-nav>\n  <cre8-primary-nav>\n    <cre8-primary-nav-item text=\"Products\" href=\"/products\" aria-current=\"page\"></cre8-primary-nav-item>\n    <cre8-primary-nav-item text=\"Solutions\" href=\"/solutions\"></cre8-primary-nav-item>\n    <cre8-primary-nav-item text=\"Pricing\" href=\"/pricing\"></cre8-primary-nav-item>\n  </cre8-primary-nav>\n</cre8-header>"
+    },
+    {
+      "description": "Header with breadcrumbs in the bottom row",
+      "html": "<cre8-header>\n  <cre8-primary-nav>\n    <cre8-primary-nav-item text=\"Dashboard\" href=\"/dashboard\"></cre8-primary-nav-item>\n    <cre8-primary-nav-item text=\"Reports\" href=\"/reports\" aria-current=\"page\"></cre8-primary-nav-item>\n  </cre8-primary-nav>\n  <cre8-breadcrumbs slot=\"bottom\">\n    <cre8-breadcrumbs-item><cre8-text-link href=\"/reports\">Reports</cre8-text-link></cre8-breadcrumbs-item>\n    <cre8-breadcrumbs-item>Q3 revenue</cre8-breadcrumbs-item>\n  </cre8-breadcrumbs>\n</cre8-header>"
+    }
+  ],
+
+  "cre8-link": [
+    {
+      "description": "Standalone link",
+      "html": "<cre8-link href=\"/pricing\">View pricing</cre8-link>"
+    },
+    {
+      "description": "Call-to-action link with trailing arrow and a count badge",
+      "html": "<cre8-link href=\"/inbox\" ctaLink>Open inbox<cre8-badge slot=\"badge\" status=\"info\" variant=\"light\" text=\"12\"></cre8-badge></cre8-link>"
+    }
+  ],
+
+  "cre8-nav-container": [
+    {
+      "description": "Collapsible nav region in a header grouping primary and utility navigation",
+      "html": "<cre8-header>\n  <cre8-nav-container>\n    <cre8-primary-nav>\n      <cre8-primary-nav-item text=\"Features\" href=\"/features\"></cre8-primary-nav-item>\n      <cre8-primary-nav-item text=\"Pricing\" href=\"/pricing\"></cre8-primary-nav-item>\n    </cre8-primary-nav>\n    <cre8-utility-nav>\n      <cre8-utility-nav-item text=\"Sign in\" href=\"/login\"></cre8-utility-nav-item>\n    </cre8-utility-nav>\n  </cre8-nav-container>\n</cre8-header>"
+    }
+  ],
+
+  "cre8-pagination": [
+    {
+      "description": "Pagination for 240 results, 20 per page (listen for `pagination-change`)",
+      "html": "<cre8-pagination totalResults=\"240\" pageSize=\"20\" currentPage=\"1\"></cre8-pagination>"
+    },
+    {
+      "description": "Compact pagination without first/last buttons",
+      "html": "<cre8-pagination totalResults=\"48\" pageSize=\"6\" currentPage=\"3\" visiblePages=\"3\" display=\"compact\" hideLastAndFirstButtons></cre8-pagination>"
+    }
+  ],
+
+  "cre8-primary-nav": [
+    {
+      "description": "Primary navigation with the current page marked",
+      "html": "<cre8-primary-nav>\n  <cre8-primary-nav-item text=\"Overview\" href=\"/\" aria-current=\"page\"></cre8-primary-nav-item>\n  <cre8-primary-nav-item text=\"Projects\" href=\"/projects\"></cre8-primary-nav-item>\n  <cre8-primary-nav-item text=\"Team\" href=\"/team\"></cre8-primary-nav-item>\n</cre8-primary-nav>"
+    },
+    {
+      "description": "Side-by-side primary navigation",
+      "html": "<cre8-primary-nav behavior=\"side-by-side\">\n  <cre8-primary-nav-item text=\"Docs\" href=\"/docs\"></cre8-primary-nav-item>\n  <cre8-primary-nav-item text=\"API\" href=\"/api\"></cre8-primary-nav-item>\n</cre8-primary-nav>"
+    }
+  ],
+
+  "cre8-tab": [
+    {
+      "description": "Tabs inside their required cre8-tabs parent, each paired with a panel",
+      "html": "<cre8-tabs>\n  <cre8-tab>Details</cre8-tab>\n  <cre8-tab>Reviews</cre8-tab>\n  <cre8-tab-panel slot=\"panel\"><cre8-text-passage><p>Noise-cancelling, 30-hour battery.</p></cre8-text-passage></cre8-tab-panel>\n  <cre8-tab-panel slot=\"panel\"><cre8-text-passage><p>4.6 out of 5 from 1,284 reviews.</p></cre8-text-passage></cre8-tab-panel>\n</cre8-tabs>"
+    }
+  ],
+
+  "cre8-tab-panel": [
+    {
+      "description": "Tab panels in the panel slot of cre8-tabs, matched to tabs by order",
+      "html": "<cre8-tabs size=\"sm\">\n  <cre8-tab>Activity</cre8-tab>\n  <cre8-tab>Settings</cre8-tab>\n  <cre8-tab-panel slot=\"panel\"><cre8-text-passage><p>No activity in the last 30 days.</p></cre8-text-passage></cre8-tab-panel>\n  <cre8-tab-panel slot=\"panel\"><cre8-text-passage><p>Notifications are turned on.</p></cre8-text-passage></cre8-tab-panel>\n</cre8-tabs>"
+    }
+  ],
+
+  "cre8-tabs": [
+    {
+      "description": "Tab set: cre8-tab children in the default slot, cre8-tab-panel children in the panel slot",
+      "html": "<cre8-tabs activeIndex=\"0\">\n  <cre8-tab>Directory</cre8-tab>\n  <cre8-tab>Time off</cre8-tab>\n  <cre8-tab>Onboarding</cre8-tab>\n  <cre8-tab-panel slot=\"panel\"><cre8-text-passage><p>142 people across 9 teams.</p></cre8-text-passage></cre8-tab-panel>\n  <cre8-tab-panel slot=\"panel\"><cre8-text-passage><p>3 requests awaiting approval.</p></cre8-text-passage></cre8-tab-panel>\n  <cre8-tab-panel slot=\"panel\"><cre8-text-passage><p>2 new hires start Monday.</p></cre8-text-passage></cre8-tab-panel>\n</cre8-tabs>"
+    },
+    {
+      "description": "Data-driven tabs with a full-width rule, via a JSON items attribute (or the `items` JS property); content is plain text",
+      "html": "<cre8-tabs fullWidth items='[{\"label\":\"Monthly\",\"content\":\"Billed every month. Cancel any time.\"},{\"label\":\"Annual\",\"content\":\"Billed once a year. Two months free.\"}]'></cre8-tabs>"
+    }
+  ],
+
+  "cre8-tertiary-nav": [
+    {
+      "description": "In-page section navigation with the current item marked",
+      "html": "<cre8-tertiary-nav navAriaLabel=\"Account settings\">\n  <cre8-tertiary-nav-item href=\"/settings/profile\" isCurrent>Profile</cre8-tertiary-nav-item>\n  <cre8-tertiary-nav-item href=\"/settings/security\">Security</cre8-tertiary-nav-item>\n  <cre8-tertiary-nav-item href=\"/settings/notifications\">Notifications</cre8-tertiary-nav-item>\n</cre8-tertiary-nav>"
+    }
+  ],
+
+  "cre8-tertiary-nav-item": [
+    {
+      "description": "Tertiary nav items inside their required cre8-tertiary-nav parent",
+      "html": "<cre8-tertiary-nav>\n  <cre8-tertiary-nav-item href=\"/docs/install\" isCurrent>Installation</cre8-tertiary-nav-item>\n  <cre8-tertiary-nav-item href=\"/docs/theming\">Theming</cre8-tertiary-nav-item>\n</cre8-tertiary-nav>"
+    }
+  ],
+
+  "cre8-utility-nav": [
+    {
+      "description": "Utility links such as help and sign-in",
+      "html": "<cre8-utility-nav>\n  <cre8-utility-nav-item text=\"Help\" href=\"/help\"></cre8-utility-nav-item>\n  <cre8-utility-nav-item text=\"Sign in\" href=\"/login\"></cre8-utility-nav-item>\n</cre8-utility-nav>"
+    }
+  ],
+
+  "cre8-heading": [
+    {
+      "description": "Page title: semantic h1 with a headline style",
+      "html": "<cre8-heading type=\"headline-large\" tagVariant=\"h1\">Order history</cre8-heading>"
+    },
+    {
+      "description": "Brand-coloured section heading",
+      "html": "<cre8-heading type=\"title-large\" tagVariant=\"h2\" brandColor>What's new this month</cre8-heading>"
+    }
+  ],
+
+  "cre8-text-passage": [
+    {
+      "description": "Body copy with paragraphs and a list",
+      "html": "<cre8-text-passage>\n  <p>Your trial includes every feature on the Team plan for 14 days.</p>\n  <ul>\n    <li>Unlimited projects</li>\n    <li>Up to 25 members</li>\n    <li>Priority email support</li>\n  </ul>\n</cre8-text-passage>"
+    },
+    {
+      "description": "Small supporting text",
+      "html": "<cre8-text-passage size=\"small\"><p>Prices shown in USD and exclude applicable taxes.</p></cre8-text-passage>"
+    }
+  ]
+}

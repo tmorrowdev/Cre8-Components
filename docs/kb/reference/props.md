@@ -51,7 +51,7 @@ Related: [events](events.md) · [content model](content-model.md) ·
 
 | Prop | Type | Values | Default | Kind |
 |---|---|---|---|---|
-| `variant` | `"branded"` |  |  | attribute |
+| `variant` | string | `branded` |  | attribute |
 | `fullHeight` | boolean |  |  | **property** |
 
 ### `cre8-card`
@@ -59,7 +59,7 @@ Related: [events](events.md) · [content model](content-model.md) ·
 | Prop | Type | Values | Default | Kind |
 |---|---|---|---|---|
 | `variant` | string | `bare`, `compact`, `horizontal`, `horizontal-bare` |  | attribute |
-| `align` | `"center"` |  |  | attribute |
+| `align` | string | `center` |  | attribute |
 | `fullHeight` | boolean |  |  | **property** |
 
 ### `cre8-container`
@@ -111,7 +111,7 @@ Related: [events](events.md) · [content model](content-model.md) ·
 
 | Prop | Type | Values | Default | Kind |
 |---|---|---|---|---|
-| `variant` | `"left-sidebar"` |  |  | attribute |
+| `variant` | string | `left-sidebar` |  | attribute |
 
 ### `cre8-layout-container`
 
@@ -123,7 +123,7 @@ Related: [events](events.md) · [content model](content-model.md) ·
 
 | Prop | Type | Values | Default | Kind |
 |---|---|---|---|---|
-| `behavior` | `"sticky"` |  |  | attribute |
+| `behavior` | string | `sticky` |  | attribute |
 | `top` | string |  | `1rem` | attribute |
 | `fullHeight` | boolean |  |  | **property** |
 
@@ -160,7 +160,7 @@ No declared props — this component is configured entirely by its content.
 |---|---|---|---|---|
 | `href` | string |  |  | attribute |
 | `variant` | string | `secondary`, `display` |  | attribute |
-| `size` | `"sm"` |  |  | attribute |
+| `size` | string | `sm` |  | attribute |
 | `inverted` | boolean |  |  | attribute |
 
 ### `cre8-text-passage`
@@ -208,8 +208,8 @@ No declared props — this component is configured entirely by its content.
 
 | Prop | Type | Values | Default | Kind |
 |---|---|---|---|---|
-| `orientation` | `"responsive-full-width"` |  |  | attribute |
-| `gap` | `"sm"` |  |  | attribute |
+| `orientation` | string | `responsive-full-width` |  | attribute |
+| `gap` | string | `sm` |  | attribute |
 | `fullWidth` | boolean |  |  | **property** |
 
 ### `cre8-danger-button`
@@ -248,7 +248,6 @@ No declared props — this component is configured entirely by its content.
 | `disabled` | boolean |  |  | attribute |
 | `size` | string | `sm`, `lg` |  | attribute |
 | `buttonText` | string |  |  | **property** |
-| `dropdownOpen` | boolean |  |  | **property** |
 
 ## Forms
 
@@ -287,7 +286,7 @@ No declared props — this component is configured entirely by its content.
 | `fieldNoteIconName` | string |  |  | **property** |
 | `isError` | boolean |  |  | **property** |
 | `isSuccess` | boolean |  |  | **property** |
-| `type` | `"checkbox"` |  |  | **property** |
+| `type` | string |  |  | **property** |
 
 ### `cre8-date-picker`
 
@@ -318,7 +317,6 @@ No declared props — this component is configured entirely by its content.
 | `successNote` | string |  |  | **property** |
 | `isError` | boolean |  |  | **property** |
 | `isSuccess` | boolean |  |  | **property** |
-| `showCalendar` | boolean |  |  | **property** |
 
 ### `cre8-field`
 
@@ -382,8 +380,6 @@ No declared props — this component is configured entirely by its content.
 | `errorNote` | string |  |  | **property** |
 | `isSuccess` | boolean |  |  | **property** |
 | `successNote` | string |  |  | **property** |
-| `selectedTagItems` | string[] |  |  | **property** |
-| `dropdownOpen` | boolean |  |  | **property** |
 
 ### `cre8-radio-field`
 
@@ -437,14 +433,14 @@ No declared props — this component is configured entirely by its content.
 | `successNote` | string |  |  | **property** |
 | `isError` | boolean |  |  | **property** |
 | `isSuccess` | boolean |  |  | **property** |
-| `type` | `"select"` |  |  | **property** |
+| `type` | string |  |  | **property** |
 
 ### `cre8-select-tile`
 
 | Prop | Type | Values | Default | Kind |
 |---|---|---|---|---|
 | `variant` | string | `bare`, `horizontal`, `horizontal-bare` |  | attribute |
-| `align` | `"center"` |  |  | attribute |
+| `align` | string | `center` |  | attribute |
 | `checked` | boolean |  |  | attribute |
 | `type` | string | `checkbox`, `radio` | `radio` | attribute |
 | `name` | string |  |  | attribute |
@@ -457,7 +453,6 @@ No declared props — this component is configured entirely by its content.
 | `fieldId` | string |  |  | **property** |
 | `isError` | boolean |  |  | **property** |
 | `isSuccess` | boolean |  |  | **property** |
-| `shadowRootOptions` | `{ delegatesFocus: boolean; mode: ShadowRootMode; slotAssignment?: SlotAssignmentMode; }` |  |  | **property** |
 | `defaultChecked` | boolean |  |  | **property** |
 
 ### `cre8-select-tile-list`
@@ -498,7 +493,7 @@ No declared props — this component is configured entirely by its content.
 
 | Prop | Type | Values | Default | Kind |
 |---|---|---|---|---|
-| `variant` | `"bare"` |  |  | attribute |
+| `variant` | string | `bare` |  | attribute |
 | `spacing` | string | `condensed`, `padded` |  | attribute |
 | `items` | object[] |  |  | attribute |
 
@@ -522,8 +517,8 @@ No declared props — this component is configured entirely by its content.
 | `columns` | object[] |  |  | attribute |
 | `rows` | any[] |  |  | attribute |
 | `caption` | string |  |  | attribute |
-| `behavior` | `"responsive"` |  |  | attribute |
-| `variant` | `"striped"` |  |  | attribute |
+| `behavior` | string | `responsive` |  | attribute |
+| `variant` | string | `striped` |  | attribute |
 | `isHoverable` | boolean |  |  | **property** |
 
 ### `cre8-table-body`
@@ -535,7 +530,7 @@ No declared props — this component is configured entirely by its content.
 | Prop | Type | Values | Default | Kind |
 |---|---|---|---|---|
 | `colspan` | number |  |  | attribute |
-| `variant` | `"bare"` |  |  | attribute |
+| `variant` | string | `bare` |  | attribute |
 | `dataHeader` | string |  |  | **property** |
 
 ### `cre8-table-header`
@@ -557,7 +552,7 @@ No declared props — this component is configured entirely by its content.
 
 | Prop | Type | Values | Default | Kind |
 |---|---|---|---|---|
-| `variant` | `"bare"` |  |  | attribute |
+| `variant` | string | `bare` |  | attribute |
 | `isExpanded` | boolean |  |  | **property** |
 | `isExpandable` | boolean |  |  | **property** |
 | `expandedButtonText` | string |  | `Collapse Table Row` | **property** |
@@ -611,7 +606,7 @@ No declared props — this component is configured entirely by its content.
 | Prop | Type | Values | Default | Kind |
 |---|---|---|---|---|
 | `inverted` | boolean |  |  | attribute |
-| `behavior` | `"side-by-side"` |  |  | attribute |
+| `behavior` | string | `side-by-side` |  | attribute |
 | `navAriaLabel` | string |  | `global` | **property** |
 
 ### `cre8-global-nav-item`
@@ -654,8 +649,8 @@ No declared props — this component is configured entirely by its content.
 |---|---|---|---|---|
 | `behavior` | string | `horizontal`, `responsive` |  | attribute |
 | `inverted` | boolean |  |  | attribute |
-| `size` | `"sm"` |  |  | attribute |
-| `spacing` | `"condensed"` |  |  | attribute |
+| `size` | string | `sm` |  | attribute |
+| `spacing` | string | `condensed` |  | attribute |
 | `variant` | string | `secondary`, `display` |  | attribute |
 | `items` | object[] |  |  | attribute |
 
@@ -681,17 +676,13 @@ No declared props — this component is configured entirely by its content.
 | `visiblePages` | number |  | `5` | **property** |
 | `hideLastAndFirstButtons` | boolean |  |  | **property** |
 | `currentPage` | number |  |  | **property** |
-| `elementDefinitions` | `{ 'cre8-button': typeof Cre8Button; }` |  |  | **property** |
-| `windowWidth` | number |  |  | **property** |
-| `buttons` | `(typeof Cre8Button)[]` |  |  | **property** |
-| `maxVisiblePages` | number |  |  | **property** |
 
 ### `cre8-primary-nav`
 
 | Prop | Type | Values | Default | Kind |
 |---|---|---|---|---|
 | `inverted` | boolean |  |  | attribute |
-| `behavior` | `"side-by-side"` |  |  | attribute |
+| `behavior` | string | `side-by-side` |  | attribute |
 | `navAriaLabel` | string |  | `main` | **property** |
 
 ### `cre8-primary-nav-item`
@@ -708,7 +699,7 @@ No declared props — this component is configured entirely by its content.
 
 | Prop | Type | Values | Default | Kind |
 |---|---|---|---|---|
-| `size` | `"sm"` |  |  | attribute |
+| `size` | string | `sm` |  | attribute |
 | `index` | number |  |  | attribute |
 | `isActive` | boolean |  |  | **property** |
 | `ariaLabelledBy` | string |  |  | **property** |
@@ -725,7 +716,7 @@ No declared props — this component is configured entirely by its content.
 
 | Prop | Type | Values | Default | Kind |
 |---|---|---|---|---|
-| `size` | `"sm"` |  |  | attribute |
+| `size` | string | `sm` |  | attribute |
 | `items` | object[] |  |  | attribute |
 | `fullWidth` | boolean |  |  | **property** |
 | `activeIndex` | number |  | `0` | **property** |
@@ -733,11 +724,6 @@ No declared props — this component is configured entirely by its content.
 | `isEnd` | boolean |  | `false` | **property** |
 | `activeTab` | `Cre8Tab` |  |  | **property** |
 | `isRTL` | boolean |  |  | **property** |
-| `handleScroll` | string |  |  | **property** |
-| `handleResize` | string |  |  | **property** |
-| `setIsStart` | string |  |  | **property** |
-| `setIsEnd` | string |  |  | **property** |
-| `emitEvent` | string |  |  | **property** |
 | `tabId` | string |  |  | **property** |
 
 ### `cre8-tertiary-nav`
@@ -802,8 +788,6 @@ No declared props — this component is configured entirely by its content.
 | `buttonText` | string |  |  | **property** |
 | `maxHeight` | string |  |  | **property** |
 | `dropdownWithLink` | boolean |  | `false` | **property** |
-| `open` | boolean |  |  | **property** |
-| `dropdownContent` | `HTMLElement` |  |  | **property** |
 
 ### `cre8-dropdown-item`
 
@@ -885,7 +869,7 @@ No declared props — this component is configured entirely by its content.
 
 | Prop | Type | Values | Default | Kind |
 |---|---|---|---|---|
-| `text` | string |  | `undefined` | attribute |
+| `text` | string |  |  | attribute |
 | `status` | string | `error`, `info`, `warning`, `success`, `attention` |  | attribute |
 | `variant` | string | `light`, `white` |  | attribute |
 | `svg` | string |  |  | attribute |

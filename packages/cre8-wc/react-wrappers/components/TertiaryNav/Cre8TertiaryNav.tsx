@@ -11,7 +11,7 @@ export interface Cre8TertiaryNavProps {
 }
 
 /**
- * Cre8TertiaryNav component
+ * A local navigation list for moving between sibling pages or sections, rendered as a `<nav>`
  */
 export const Cre8TertiaryNav = createComponent({
   react: React,

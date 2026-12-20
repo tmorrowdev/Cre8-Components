@@ -4,11 +4,15 @@ import { property, state } from 'lit/decorators.js';
 import { Cre8Element } from '../cre8-element';
 import styles from './global-nav-item.styles.js';
 
-    /**
-     * @slot - The label for the navigation item
-     * @slot itemBefore - Content rendered before the item label, such as an icon
-     * @slot itemAfter - Content rendered after the item label, such as an icon
-     */
+/**
+ * One link in a `cre8-global-nav`. Its label is the `text` prop and its target is `href`;
+ * `itemBefore` and `itemAfter` hold an icon, badge or tag beside the label. With `megaMenu` set it
+ * renders a toggle button instead of a link.
+ *
+ * @slot - Not rendered; the item's label is the `text` prop
+ * @slot itemBefore - Content rendered before the item label, such as an icon
+ * @slot itemAfter - Content rendered after the item label, such as an icon
+ */
 export class Cre8GlobalNavItem extends Cre8Element {
     /**
      * Primary nav item text

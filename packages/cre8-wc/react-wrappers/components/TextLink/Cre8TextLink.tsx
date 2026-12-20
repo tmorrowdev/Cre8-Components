@@ -15,7 +15,7 @@ export interface Cre8TextLinkProps {
 }
 
 /**
- * Cre8TextLink component
+ * An inline text link (an anchor to `href`) for use within or beside running text, such as in a
  */
 export const Cre8TextLink = createComponent({
   react: React,

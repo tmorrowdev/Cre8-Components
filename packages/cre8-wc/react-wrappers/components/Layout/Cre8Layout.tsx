@@ -9,7 +9,7 @@ export interface Cre8LayoutProps {
 }
 
 /**
- * Cre8Layout component
+ * A page layout grid that arranges `cre8-layout-section` columns: stacked on small screens, and a
  */
 export const Cre8Layout = createComponent({
   react: React,

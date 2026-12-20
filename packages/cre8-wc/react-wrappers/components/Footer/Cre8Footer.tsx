@@ -7,7 +7,7 @@ export interface Cre8FooterProps {
 }
 
 /**
- * Cre8Footer component
+ * The page footer, rendered as a `<footer>` with the `contentinfo` role; use one per page, at the
  */
 export const Cre8Footer = createComponent({
   react: React,

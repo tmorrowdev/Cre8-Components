@@ -4,6 +4,11 @@ import { Cre8Element } from '../cre8-element';
 import styles from './grid.styles.js';
 
 /**
+ * A responsive CSS grid for laying out repeated items, such as cards or features, in columns. Put
+ * `cre8-grid-item` elements in it as children; `variant` picks the column pattern (for example
+ * `2up`, `3up`, `4up`), `gap` the gutter and `break` the breakpoints. Its breakpoints follow the
+ * viewport; use `cre8-container-grid` to respond to the container's own width instead.
+ *
  * @slot - The grid items
  */
 export class Cre8Grid extends Cre8Element {

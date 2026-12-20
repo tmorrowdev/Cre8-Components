@@ -7,7 +7,7 @@ export interface Cre8HeaderProps {
 }
 
 /**
- * Cre8Header component
+ * The page header (`<header>`); use one per page, at the top. Put the logo, navigation and header
  */
 export const Cre8Header = createComponent({
   react: React,

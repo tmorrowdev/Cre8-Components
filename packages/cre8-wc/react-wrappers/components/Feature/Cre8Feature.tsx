@@ -15,7 +15,7 @@ export interface Cre8FeatureProps {
 }
 
 /**
- * Cre8Feature component
+ * A marketing block that pairs body content with an optional image: a heading, text and calls to
  */
 export const Cre8Feature = createComponent({
   react: React,

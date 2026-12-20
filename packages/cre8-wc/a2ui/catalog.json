@@ -687,7 +687,7 @@
         "type": "object",
         "title": "cre8-button-group",
         "x-category": "Actions",
-        "description": "Button Group component.",
+        "description": "Lays out a set of related actions side by side with consistent spacing. Use it whenever two or\nmore actions sit together, such as a form's or a modal's buttons, and put them in as children\n(`cre8-button`, `cre8-danger-button`, `cre8-split-button`, `cre8-link`, `cre8-text-link`,\n`cre8-dropdown`, `cre8-popover`, `cre8-tooltip`). `fullWidth` stretches the group to its\ncontainer, and `orientation=\"responsive-full-width\"` is the variant for modals.",
         "required": [
           "component"
         ],
@@ -703,13 +703,17 @@
               "orientation": {
                 "description": "Responsive Button Group (for modals)",
                 "type": "string",
-                "const": "responsive-full-width",
+                "enum": [
+                  "responsive-full-width"
+                ],
                 "x-kind": "attribute"
               },
               "gap": {
                 "description": "Gap between buttons\n- **sm** reduces gap to 8px (useful in compact contexts)",
                 "type": "string",
-                "const": "sm",
+                "enum": [
+                  "sm"
+                ],
                 "x-kind": "attribute"
               },
               "fullWidth": {
@@ -965,7 +969,7 @@
         "type": "object",
         "title": "cre8-split-button",
         "x-category": "Actions",
-        "description": "Split Button component.",
+        "description": "A secondary button joined to a caret toggle: the main button (labelled by `buttonText`) runs the\ndefault action, and the caret reveals related actions. Use it when one action is the default and\na few alternatives belong with it; use `cre8-button` for a single action, or `cre8-dropdown` for\na menu with no default. Put one `cre8-dropdown` in as its child; it is rendered only while the\ncaret toggle is open.",
         "required": [
           "component"
         ],
@@ -995,10 +999,6 @@
               "buttonText": {
                 "description": "Display text on the button",
                 "type": "string",
-                "x-kind": "property"
-              },
-              "dropdownOpen": {
-                "type": "boolean",
                 "x-kind": "property"
               }
             }
@@ -1158,7 +1158,7 @@
                 "x-kind": "property"
               },
               "colors": {
-                "description": "Default colors for datasets (uses cre8 design token colors).",
+                "description": "Colors for datasets. Left unset, the chart reads the brand's\n`--cre8-chart-1` to `--cre8-chart-6` tokens when it draws; set it to\nuse your own series colors instead.",
                 "type": "array",
                 "items": {
                   "type": "string"
@@ -1206,7 +1206,7 @@
         "type": "object",
         "title": "cre8-list",
         "x-category": "Data",
-        "description": "List component.",
+        "description": "A styled list (`<ul>`) for groups of related text or inline content. Compose it from `cre8-list-\nitem` children, or set `items` to have the list build those children itself; for a list of\nnavigation links use `cre8-link-list` instead. `variant=\"bare\"` removes the lines between items\nand `spacing` adjusts the gap.",
         "required": [
           "component"
         ],
@@ -1222,7 +1222,9 @@
               "variant": {
                 "description": "Style variants\n<cre8-text-passage size=\"sm\">\n<ul>\n<li>**bare** removes any lines from in between list items</li>\n</ul>\n</cre8-text-passage>",
                 "type": "string",
-                "const": "bare",
+                "enum": [
+                  "bare"
+                ],
                 "x-kind": "attribute"
               },
               "spacing": {
@@ -1285,7 +1287,7 @@
         "type": "object",
         "title": "cre8-list-item",
         "x-category": "Data",
-        "description": "List Item component.",
+        "description": "One item in a `cre8-list`; it takes the `listitem` role itself, so it must be a direct child of\n`cre8-list`. Put text or inline content in it as children: text passages, links, badges, tags,\nicons, tooltips, or a nested `cre8-list`.",
         "required": [
           "component"
         ],
@@ -1439,7 +1441,7 @@
         "type": "object",
         "title": "cre8-table",
         "x-category": "Data",
-        "description": "Table component.",
+        "description": "A data table rendered as a native `<table>`, with an optional `caption`, striped or hoverable\nrows, and a `responsive` behavior that stacks each cell under its column header on small\nscreens. Either compose it from a `cre8-table-header` and a `cre8-table-body` (each holding\n`cre8-table-row`s), or set `columns` and `rows` and let it generate that structure; never both.\nWrap it in `cre8-table-object` to add a toolbar above or pagination below.",
         "required": [
           "component"
         ],
@@ -1510,13 +1512,17 @@
               "behavior": {
                 "description": "Behavior variants\n<cre8-text-passage size=\"sm\">\n<ul>\n<li>**responsive** stacks column headers with respective table cells on small screens</li>\n</ul>\n</cre8-text-passage>",
                 "type": "string",
-                "const": "responsive",
+                "enum": [
+                  "responsive"
+                ],
                 "x-kind": "attribute"
               },
               "variant": {
                 "description": "Style variants\n<cre8-text-passage size=\"sm\">\n<ul>\n<li>**striped** add zebra-striping to table rows within the `<tbody>`</li>\n</ul>\n</cre8-text-passage>",
                 "type": "string",
-                "const": "striped",
+                "enum": [
+                  "striped"
+                ],
                 "x-kind": "attribute"
               },
               "isHoverable": {
@@ -1562,7 +1568,7 @@
         "type": "object",
         "title": "cre8-table-body",
         "x-category": "Data",
-        "description": "Table Body component.",
+        "description": "The body row group (`<tbody>`) of a `cre8-table`. Place it inside `cre8-table`, after any\n`cre8-table-header`, and put `cre8-table-row` elements in it as children.",
         "required": [
           "component"
         ],
@@ -1608,7 +1614,7 @@
         "type": "object",
         "title": "cre8-table-cell",
         "x-category": "Data",
-        "description": "Table Cell component.",
+        "description": "A data cell (`<td>`) in a `cre8-table-row`. Put the cell's text or a small inline component\n(badge, tag, link, button, field, progress meter, and so on) in it as children, and set\n`dataHeader` to the column label when the table uses `behavior=\"responsive\"`. Use `cre8-table-\nheader-cell` for column headings.",
         "required": [
           "component"
         ],
@@ -1629,7 +1635,9 @@
               "variant": {
                 "description": "Style variants\n<cre8-text-passage size=\"sm\">\n<ul>\n<li>**bare** renders a table cell without a border</li>\n</ul>\n</cre8-text-passage>",
                 "type": "string",
-                "const": "bare",
+                "enum": [
+                  "bare"
+                ],
                 "x-kind": "attribute"
               },
               "dataHeader": {
@@ -1750,7 +1758,7 @@
         "type": "object",
         "title": "cre8-table-header",
         "x-category": "Data",
-        "description": "Table Header component.",
+        "description": "The header row group (`<thead>`) of a `cre8-table`. Place it first inside `cre8-table` and put a\n`cre8-table-row` of `cre8-table-header-cell` elements in it as children.",
         "required": [
           "component"
         ],
@@ -1796,7 +1804,7 @@
         "type": "object",
         "title": "cre8-table-header-cell",
         "x-category": "Data",
-        "description": "Table Header Cell component.",
+        "description": "A column heading cell (`<th>` with the `columnheader` role) in the header row of a `cre8-table`.\nPut the heading text, optionally with an icon, badge or tooltip, in it as children; `width` sets\nthe width of the whole column. Use `cre8-table-cell` for data cells.",
         "required": [
           "component"
         ],
@@ -1880,7 +1888,7 @@
         "type": "object",
         "title": "cre8-table-object",
         "x-category": "Data",
-        "description": "Table Object component.",
+        "description": "A frame around a `cre8-table` that adds a toolbar above it and a footer below it. Put the\n`cre8-table` in the default slot, controls such as a heading, filters or buttons in the `header`\nslot, and `cre8-pagination` or related links in the `footer` slot; the header and footer regions\nrender only when their slots have content.",
         "required": [
           "component"
         ],
@@ -2026,7 +2034,7 @@
         "type": "object",
         "title": "cre8-table-row",
         "x-category": "Data",
-        "description": "Table Row component.",
+        "description": "A row (`<tr>`) in a `cre8-table-header` or `cre8-table-body`. Put `cre8-table-cell` or\n`cre8-table-header-cell` elements in its default slot. Set `isExpandable` to add a toggle button\nthat reveals the content placed in the `expandableContent` slot.",
         "required": [
           "component"
         ],
@@ -2042,7 +2050,9 @@
               "variant": {
                 "description": "Style variants\n<cre8-text-passage size=\"sm\">\n<ul>\n<li>**bare** renders a table row without a border</li>\n</ul>\n</cre8-text-passage>",
                 "type": "string",
-                "const": "bare",
+                "enum": [
+                  "bare"
+                ],
                 "x-kind": "attribute"
               },
               "isExpanded": {
@@ -2854,15 +2864,6 @@
                 "default": false,
                 "type": "boolean",
                 "x-kind": "property"
-              },
-              "open": {
-                "type": "boolean",
-                "x-kind": "property"
-              },
-              "dropdownContent": {
-                "type": "string",
-                "x-tsType": "HTMLElement",
-                "x-kind": "property"
               }
             }
           },
@@ -3635,7 +3636,7 @@
         "type": "object",
         "title": "cre8-submenu",
         "x-category": "Disclosure",
-        "description": "Submenu component.",
+        "description": "A vertical list of secondary navigation links or actions, typically shown in a `cre8-primary-\nnav-item` mega-menu panel or a `cre8-nav-container`. Put `cre8-submenu-item` elements in it as\nchildren. For a menu of actions opened from a button, use `cre8-dropdown` instead.",
         "required": [
           "component"
         ],
@@ -3681,7 +3682,7 @@
         "type": "object",
         "title": "cre8-submenu-item",
         "x-category": "Disclosure",
-        "description": "Submenu Item component.",
+        "description": "One entry in a `cre8-submenu`: rendered as a link when `href` is set, otherwise as a button. Put\nthe label text, optionally with an icon or badge, in it as children.",
         "required": [
           "component"
         ],
@@ -3978,7 +3979,7 @@
                 "x-kind": "attribute"
               },
               "emphasis": {
-                "description": "The alert emphasis. `strong` uses a filled background; pair contained buttons/links with their `inverted` prop.",
+                "description": "The alert emphasis. `strong` uses a filled background; pair contained buttons with `inverse` and links with `inverted` (not on the warning status, whose fill takes dark text).",
                 "default": "subtle",
                 "type": "string",
                 "enum": [
@@ -4126,7 +4127,6 @@
             "properties": {
               "text": {
                 "description": "The badge text",
-                "default": "undefined",
                 "type": "string",
                 "x-kind": "attribute"
               },
@@ -4926,7 +4926,6 @@
               "type": {
                 "description": "The type of form control (text, checkbox, radio, etc.)",
                 "type": "string",
-                "const": "checkbox",
                 "x-kind": "property"
               }
             }
@@ -5059,7 +5058,7 @@
                 "x-kind": "attribute"
               },
               "type": {
-                "description": "Type variants\n- **text** renders a standard text input\n- **email** renders a text input for an email format\n- **number** renders an input for number values only\n- **url** renders an input for urls only\n- **tel** renders an input for telephone number values only",
+                "description": "The type of the form field.\nFor Date Picker, this is always 'date'.",
                 "default": "date",
                 "type": "string",
                 "x-kind": "attribute"
@@ -5148,10 +5147,6 @@
               },
               "isSuccess": {
                 "description": "Changes the component's treatment to represent a success state",
-                "type": "boolean",
-                "x-kind": "property"
-              },
-              "showCalendar": {
                 "type": "boolean",
                 "x-kind": "property"
               }
@@ -5748,17 +5743,6 @@
                 "description": "The success field note that appears below the default field note",
                 "type": "string",
                 "x-kind": "property"
-              },
-              "selectedTagItems": {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                },
-                "x-kind": "property"
-              },
-              "dropdownOpen": {
-                "type": "boolean",
-                "x-kind": "property"
               }
             }
           },
@@ -6199,7 +6183,6 @@
               "type": {
                 "description": "The type of form control (text, checkbox, radio, etc.)",
                 "type": "string",
-                "const": "select",
                 "x-kind": "property"
               }
             }
@@ -6297,7 +6280,9 @@
               "align": {
                 "description": "Align variants\n<cre8-text-passage size=\"sm\">\n<ul>\n<li>**center** renders a select-tile that has center aligned content/text</li>\n</ul>\n</cre8-text-passage>",
                 "type": "string",
-                "const": "center",
+                "enum": [
+                  "center"
+                ],
                 "x-kind": "attribute"
               },
               "checked": {
@@ -6385,11 +6370,6 @@
               "isSuccess": {
                 "description": "Radio item fieldnote isSuccess",
                 "type": "boolean",
-                "x-kind": "property"
-              },
-              "shadowRootOptions": {
-                "type": "string",
-                "x-tsType": "{ delegatesFocus: boolean; mode: ShadowRootMode; slotAssignment?: SlotAssignmentMode; }",
                 "x-kind": "property"
               },
               "defaultChecked": {
@@ -6690,7 +6670,7 @@
         "type": "object",
         "title": "cre8-band",
         "x-category": "Layout",
-        "description": "Band component.",
+        "description": "A horizontal section with a subtle background and vertical padding that groups a run of page\ncontent. Put content such as a `cre8-layout-container`, `cre8-hero`, `cre8-grid`, cards,\nheadings or text in it as children. `variant=\"branded\"` gives it the brand background and puts\nits contents in inverse mode so they stay legible.",
         "required": [
           "component"
         ],
@@ -6706,7 +6686,9 @@
               "variant": {
                 "description": "Gradient variant\n<cre8-text-passage size=\"sm\">\n<ul>\n<li>**1** renders the band with the set gradient background</li>\n</ul>\n</cre8-text-passage>",
                 "type": "string",
-                "const": "branded",
+                "enum": [
+                  "branded"
+                ],
                 "x-kind": "attribute"
               },
               "fullHeight": {
@@ -6815,7 +6797,9 @@
               "align": {
                 "description": "Alignment variant\n- **center** renders a card that has center aligned content/text",
                 "type": "string",
-                "const": "center",
+                "enum": [
+                  "center"
+                ],
                 "x-kind": "attribute"
               },
               "fullHeight": {
@@ -7629,7 +7613,7 @@
         "type": "object",
         "title": "cre8-grid",
         "x-category": "Layout",
-        "description": "Grid component.",
+        "description": "A responsive CSS grid for laying out repeated items, such as cards or features, in columns. Put\n`cre8-grid-item` elements in it as children; `variant` picks the column pattern (for example\n`2up`, `3up`, `4up`), `gap` the gutter and `break` the breakpoints. Its breakpoints follow the\nviewport; use `cre8-container-grid` to respond to the container's own width instead.",
         "required": [
           "component"
         ],
@@ -7710,7 +7694,7 @@
         "type": "object",
         "title": "cre8-grid-item",
         "x-category": "Layout",
-        "description": "Grid Item component.",
+        "description": "One cell of a `cre8-grid`; it must be a direct child of `cre8-grid`. Put any content (cards,\nfeatures, text, forms, charts, and so on) in it as children; `fullHeight` stretches it to the\nheight of its row.",
         "required": [
           "component"
         ],
@@ -7985,7 +7969,7 @@
         "type": "object",
         "title": "cre8-hero",
         "x-category": "Layout",
-        "description": "Hero component.",
+        "description": "A large banner for the top of a page: a background image (`imgSrc`, `imgAlt`) with a heading,\ntext and calls to action laid over it. Put that content (heading, text passage, buttons, button\ngroup, links, badges, or a short form) in it as children; `align` positions it over the image\nand `hasOverlay` darkens the image for legibility. For a title block without an image, use\n`cre8-page-header`.",
         "required": [
           "component"
         ],
@@ -8109,7 +8093,7 @@
         "type": "object",
         "title": "cre8-layout",
         "x-category": "Layout",
-        "description": "Layout component.",
+        "description": "A page layout grid that arranges `cre8-layout-section` columns: stacked on small screens, and a\nmain column with a right-hand sidebar on large screens (`variant=\"left-sidebar\"` puts the\nsidebar on the left). Put one `cre8-layout-section` per column in it as children.",
         "required": [
           "component"
         ],
@@ -8125,7 +8109,9 @@
               "variant": {
                 "description": "Style variants\n<cre8-text-passage size=\"sm\">\n<ul>\n<li>Default is a right sidebar</li>\n<li>**left-sidebar** formats the first `layout-section` component as a left sidebar</li>\n</ul>\n</cre8-text-passage>",
                 "type": "string",
-                "const": "left-sidebar",
+                "enum": [
+                  "left-sidebar"
+                ],
                 "x-kind": "attribute"
               }
             }
@@ -8186,7 +8172,7 @@
         "type": "object",
         "title": "cre8-layout-container",
         "x-category": "Layout",
-        "description": "Layout Container component.",
+        "description": "Constrains content to the site's maximum width, centers it and adds side padding. Wrap page\ncontent in it inside `cre8-main`, `cre8-band` or a `cre8-layout-section`; it accepts any\ncomponents as children. `cre8-header`, `cre8-footer` and `cre8-hero` already wrap their content\nin one.",
         "required": [
           "component"
         ],
@@ -8461,7 +8447,7 @@
         "type": "object",
         "title": "cre8-layout-section",
         "x-category": "Layout",
-        "description": "Layout Section component.",
+        "description": "One column of a `cre8-layout`, such as the main column or the sidebar. Put any page content in\nit as children; `behavior=\"sticky\"` keeps it on screen while the page scrolls (offset by `top`),\nand `fullHeight` stretches it to the height of its row.",
         "required": [
           "component"
         ],
@@ -8477,7 +8463,9 @@
               "behavior": {
                 "description": "Behavioral variants\n- **sticky** allows the layout section to stick to the screen until the\n  section reaches the bottom of the layout or the next layout section.",
                 "type": "string",
-                "const": "sticky",
+                "enum": [
+                  "sticky"
+                ],
                 "x-kind": "attribute"
               },
               "top": {
@@ -8752,7 +8740,7 @@
         "type": "object",
         "title": "cre8-linelength-container",
         "x-category": "Layout",
-        "description": "Linelength Container component.",
+        "description": "Limits its content to a comfortable reading line length (the `--cre8-l-linelength-width` token).\nWrap long-form text (headings, text passages, lists, links, inline alerts) in it as children;\nuse `cre8-layout-container` for the overall page width instead.",
         "required": [
           "component"
         ],
@@ -8857,7 +8845,7 @@
         "type": "object",
         "title": "cre8-main",
         "x-category": "Layout",
-        "description": "Main component.",
+        "description": "The page's main content region, rendered as a `<main>` landmark; use one per page, between\n`cre8-header` and `cre8-footer`. Put page sections in it as children: `cre8-band`, `cre8-layout-\ncontainer`, `cre8-hero`, `cre8-page-header`, `cre8-section`, cards, forms and so on.",
         "required": [
           "component"
         ],
@@ -9297,7 +9285,7 @@
         "type": "object",
         "title": "cre8-feature",
         "x-category": "Marketing",
-        "description": "Feature component.",
+        "description": "A marketing block that pairs body content with an optional image: a heading, text and calls to\naction next to an image set with `imgSrc` and `imgAlt` (the image renders only when `imgAlt` is\nset). Put the body content (heading, text passage, buttons, links, badges, icon) in it as\nchildren; features are often repeated inside a `cre8-grid`. For a full-width banner with a\nbackground image, use `cre8-hero`.",
         "required": [
           "component"
         ],
@@ -9403,7 +9391,7 @@
         "type": "object",
         "title": "cre8-page-header",
         "x-category": "Marketing",
-        "description": "Page Header component.",
+        "description": "The title block at the top of a page: renders `heading` as the page's `<h1>`, with a description\narea below it. Put supporting content (text passage, breadcrumbs, badges, tags, buttons) in the\ndefault slot, and small items such as a badge or tooltip after the title in the `titleAfter`\nslot. Use one per page; for headings within the page use `cre8-heading`.",
         "required": [
           "component"
         ],
@@ -9546,7 +9534,7 @@
             "additionalProperties": false,
             "properties": {
               "focusable": {
-                "description": "Focusable",
+                "description": "Sets `focusable=\"true\"` on the rendered `<svg>` so it can take keyboard focus\n(legacy IE/Edge behaviour). Defaults to `false`, keeping decorative icons out of\nthe tab order. Applies to icons rendered from `name`; raw `svg` markup is left as passed.",
                 "type": "boolean",
                 "x-kind": "attribute"
               },
@@ -9589,7 +9577,7 @@
         "type": "object",
         "title": "cre8-logo",
         "x-category": "Media",
-        "description": "Logo component.",
+        "description": "The brand logo, rendered as a link to `href` (typically the home page); place it in\n`cre8-header`, `cre8-footer` or `cre8-nav-container`. Note that the current template renders an\nempty anchor with no slot, so child content is not displayed.",
         "required": [
           "component"
         ],
@@ -9725,7 +9713,7 @@
         "type": "object",
         "title": "cre8-breadcrumbs-item",
         "x-category": "Navigation",
-        "description": "Breadcrumbs Item component.",
+        "description": "One step in a `cre8-breadcrumbs` trail; it takes the `listitem` role and draws the separator\ncaret after its content. Put a `cre8-link` or `cre8-text-link` in it for earlier steps, and\nplain text for the current page.",
         "required": [
           "component"
         ],
@@ -9778,7 +9766,7 @@
         "type": "object",
         "title": "cre8-footer",
         "x-category": "Navigation",
-        "description": "Footer component.",
+        "description": "The page footer, rendered as a `<footer>` with the `contentinfo` role; use one per page, at the\nbottom. Put its main content (link lists, text, logo, utility nav) in the default slot, and\noptional rows above and below it in the `top` and `bottom` slots; each row is wrapped in a\n`cre8-layout-container`.",
         "required": [
           "component"
         ],
@@ -9979,7 +9967,7 @@
         "type": "object",
         "title": "cre8-global-nav",
         "x-category": "Navigation",
-        "description": "Global Nav component.",
+        "description": "A global navigation bar, rendered as a `<nav>` landmark (labelled by `navAriaLabel`, default\n\"global\") around a list of links. Put `cre8-global-nav-item` elements in it as children and\nplace it in `cre8-header` or a `cre8-nav-container`; `behavior` and `inverted` adjust its layout\nand colors. Use `cre8-primary-nav` for the site's main section navigation and `cre8-utility-nav`\nfor small utility links.",
         "required": [
           "component"
         ],
@@ -10000,7 +9988,9 @@
               "behavior": {
                 "description": "Behavior variant\n<cre8-text-passage size=\"sm\">\n<ul>\n<li>**side-by-side** keeps the primary nav item always in a horizontal pattern</li>\n</ul>\n</cre8-text-passage>",
                 "type": "string",
-                "const": "side-by-side",
+                "enum": [
+                  "side-by-side"
+                ],
                 "x-kind": "attribute"
               },
               "navAriaLabel": {
@@ -10043,7 +10033,7 @@
         "type": "object",
         "title": "cre8-global-nav-item",
         "x-category": "Navigation",
-        "description": "Global Nav Item component.",
+        "description": "One link in a `cre8-global-nav`. Its label is the `text` prop and its target is `href`;\n`itemBefore` and `itemAfter` hold an icon, badge or tag beside the label. With `megaMenu` set it\nrenders a toggle button instead of a link.",
         "required": [
           "component"
         ],
@@ -10093,7 +10083,7 @@
             "properties": {
               "default": {
                 "type": "array",
-                "description": "The label for the navigation item",
+                "description": "Not rendered; the item's label is the `text` prop",
                 "items": {
                   "oneOf": [
                     {
@@ -10174,7 +10164,7 @@
         },
         "additionalProperties": false,
         "x-slot-descriptions": {
-          "default": "The label for the navigation item",
+          "default": "Not rendered; the item's label is the `text` prop",
           "itemBefore": "Content rendered before the item label, such as an icon",
           "itemAfter": "Content rendered after the item label, such as an icon"
         }
@@ -10183,7 +10173,7 @@
         "type": "object",
         "title": "cre8-header",
         "x-category": "Navigation",
-        "description": "Header component.",
+        "description": "The page header (`<header>`); use one per page, at the top. Put the logo, navigation and header\nactions in the default slot, an optional row above it (alerts, utility links) in `top`, and an\noptional row below it (primary nav, breadcrumbs, tabs) in `bottom`; each row is wrapped in a\n`cre8-layout-container`.",
         "required": [
           "component"
         ],
@@ -10548,7 +10538,7 @@
         "type": "object",
         "title": "cre8-link-list",
         "x-category": "Navigation",
-        "description": "Link List component.",
+        "description": "A list of navigation links, such as related links, a footer column or a sidebar menu. Compose it\nfrom `cre8-link-list-item` children, or set `items` to generate them; `behavior` lays the links\nout horizontally, and `variant`, `size`, `spacing` and `inverted` adjust their look. For a list\nof ordinary content use `cre8-list`.",
         "required": [
           "component"
         ],
@@ -10578,13 +10568,17 @@
               "size": {
                 "description": "Size variants\n- **sm** renders a link list with a smaller typography",
                 "type": "string",
-                "const": "sm",
+                "enum": [
+                  "sm"
+                ],
                 "x-kind": "attribute"
               },
               "spacing": {
                 "description": "Spacing between link list items\n- **condensed** renders a link list with a more compact display",
                 "type": "string",
-                "const": "condensed",
+                "enum": [
+                  "condensed"
+                ],
                 "x-kind": "attribute"
               },
               "variant": {
@@ -10654,7 +10648,7 @@
         "type": "object",
         "title": "cre8-link-list-item",
         "x-category": "Navigation",
-        "description": "Link List Item component.",
+        "description": "One link in a `cre8-link-list`, rendered as a list item containing an anchor to `href`. Put the\nlink label in the default slot (the `text` prop is not rendered) and optional icons or badges in\n`itemBefore` and `itemAfter`; `isActive` marks the current page.",
         "required": [
           "component"
         ],
@@ -10793,7 +10787,7 @@
         "type": "object",
         "title": "cre8-nav-container",
         "x-category": "Navigation",
-        "description": "Nav Container component.",
+        "description": "Holds the header navigation that collapses into the small-screen menu: below the large\nbreakpoint it is a full-width panel under the header, and from that breakpoint up it lays its\nchildren out in a row. Place it in `cre8-header` and put `cre8-primary-nav`, `cre8-utility-nav`,\n`cre8-global-nav`, a search field or buttons in it as children.",
         "required": [
           "component"
         ],
@@ -10919,29 +10913,12 @@
                 "x-kind": "property"
               },
               "hideLastAndFirstButtons": {
+                "description": "Hides the First Page and Last Page buttons, leaving only the Previous and\nNext buttons around the page numbers.",
                 "type": "boolean",
                 "x-kind": "property"
               },
               "currentPage": {
                 "description": "The currently active page (1-based). Setting it programmatically navigates the pagination.",
-                "type": "number",
-                "x-kind": "property"
-              },
-              "elementDefinitions": {
-                "type": "string",
-                "x-tsType": "{ 'cre8-button': typeof Cre8Button; }",
-                "x-kind": "property"
-              },
-              "windowWidth": {
-                "type": "number",
-                "x-kind": "property"
-              },
-              "buttons": {
-                "type": "string",
-                "x-tsType": "(typeof Cre8Button)[]",
-                "x-kind": "property"
-              },
-              "maxVisiblePages": {
                 "type": "number",
                 "x-kind": "property"
               }
@@ -11012,7 +10989,7 @@
         "type": "object",
         "title": "cre8-primary-nav",
         "x-category": "Navigation",
-        "description": "Primary Nav component.",
+        "description": "The site's main navigation, rendered as a `<nav>` landmark (labelled by `navAriaLabel`, default\n\"main\") around a list of links. Put `cre8-primary-nav-item` elements in it as children and place\nit in `cre8-header` (or its `bottom` slot) or a `cre8-nav-container`; `behavior` and `inverted`\nadjust its layout and colors.",
         "required": [
           "component"
         ],
@@ -11033,7 +11010,9 @@
               "behavior": {
                 "description": "Behavior variant\n<cre8-text-passage size=\"sm\">\n<ul>\n<li>**side-by-side** keeps the primary nav item always in a horizontal pattern</li>\n</ul>\n</cre8-text-passage>",
                 "type": "string",
-                "const": "side-by-side",
+                "enum": [
+                  "side-by-side"
+                ],
                 "x-kind": "attribute"
               },
               "navAriaLabel": {
@@ -11076,7 +11055,7 @@
         "type": "object",
         "title": "cre8-primary-nav-item",
         "x-category": "Navigation",
-        "description": "Primary Nav Item component.",
+        "description": "One entry in a `cre8-primary-nav`. By default it is a link labelled by the `text` prop and\npointing at `href`; with `megaMenu` set it becomes a toggle button that opens a panel showing\nits default-slot content, such as a `cre8-submenu`. `itemBefore` and `itemAfter` hold an icon,\nbadge or tag beside the label.",
         "required": [
           "component"
         ],
@@ -11126,7 +11105,7 @@
             "properties": {
               "default": {
                 "type": "array",
-                "description": "The label for the navigation item",
+                "description": "Mega-menu panel content, shown when `megaMenu` is set and the item is open",
                 "items": {
                   "oneOf": [
                     {
@@ -11211,7 +11190,7 @@
         },
         "additionalProperties": false,
         "x-slot-descriptions": {
-          "default": "The label for the navigation item",
+          "default": "Mega-menu panel content, shown when `megaMenu` is set and the item is open",
           "itemBefore": "Content rendered before the item label, such as an icon",
           "itemAfter": "Content rendered after the item label, such as an icon"
         }
@@ -11220,7 +11199,7 @@
         "type": "object",
         "title": "cre8-tab",
         "x-category": "Navigation",
-        "description": "Tab component.",
+        "description": "One tab button in a `cre8-tabs` set; place it in the tabs' default slot, paired by order with a\n`cre8-tab-panel` in the `panel` slot. Put the tab label, optionally with an icon, badge or tag,\nin it as children; `cre8-tabs` sets `isActive`, `index` and `ariaLabelledBy` for you.",
         "required": [
           "component"
         ],
@@ -11236,7 +11215,9 @@
               "size": {
                 "description": "Tab sizes\n- **default** displays the tab text with cre8-typography-label-default\n- **sm** displays the tab text with cre8-typography-label-small and decrease padding\n\n_*This property is dynamically set_",
                 "type": "string",
-                "const": "sm",
+                "enum": [
+                  "sm"
+                ],
                 "x-kind": "attribute"
               },
               "index": {
@@ -11313,7 +11294,7 @@
         "type": "object",
         "title": "cre8-tab-panel",
         "x-category": "Navigation",
-        "description": "Tab Panel component.",
+        "description": "The content panel for one tab in a `cre8-tabs` set; place it in the tabs' `panel` slot, in the\nsame order as its `cre8-tab`. Put any content in it as children; only the active panel is shown,\nand `cre8-tabs` manages `isActive` and `index`.",
         "required": [
           "component"
         ],
@@ -11614,7 +11595,9 @@
               "size": {
                 "description": "Tab sizes\n- **default** displays the cre8-tab text with cre8-typography-label-default\n- **sm** displays the cre8-tab text with cre8-typography-label-small",
                 "type": "string",
-                "const": "sm",
+                "enum": [
+                  "sm"
+                ],
                 "x-kind": "attribute"
               },
               "items": {
@@ -11669,26 +11652,6 @@
               "isRTL": {
                 "description": "Query the document direction value\n\n_*This property is dynamically set_",
                 "type": "boolean",
-                "x-kind": "property"
-              },
-              "handleScroll": {
-                "type": "string",
-                "x-kind": "property"
-              },
-              "handleResize": {
-                "type": "string",
-                "x-kind": "property"
-              },
-              "setIsStart": {
-                "type": "string",
-                "x-kind": "property"
-              },
-              "setIsEnd": {
-                "type": "string",
-                "x-kind": "property"
-              },
-              "emitEvent": {
-                "type": "string",
                 "x-kind": "property"
               },
               "tabId": {
@@ -11770,7 +11733,7 @@
         "type": "object",
         "title": "cre8-tertiary-nav",
         "x-category": "Navigation",
-        "description": "Tertiary Nav component.",
+        "description": "A local navigation list for moving between sibling pages or sections, rendered as a `<nav>`\nlandmark (labelled by `navAriaLabel`, default \"tertiary\"). Put `cre8-tertiary-nav-item` elements\nin it as children; `fullWidth` stretches it to its container.",
         "required": [
           "component"
         ],
@@ -11828,7 +11791,7 @@
         "type": "object",
         "title": "cre8-tertiary-nav-item",
         "x-category": "Navigation",
-        "description": "Tertiary Nav Item component.",
+        "description": "One link in a `cre8-tertiary-nav`, pointing at `href`. Put the label, optionally with an icon or\nbadge, or a nested `cre8-tertiary-nav` for a sub-level, in it as children; clicking it marks it\n`isCurrent` (`aria-current=\"page\"`) and clears its siblings.",
         "required": [
           "component"
         ],
@@ -11904,7 +11867,7 @@
         "type": "object",
         "title": "cre8-utility-nav",
         "x-category": "Navigation",
-        "description": "Utility Nav component.",
+        "description": "A compact navigation list for secondary utility links such as sign in or help, rendered as a\n`<nav>` landmark (labelled by `navAriaLabel`, default \"utility\"). Put `cre8-utility-nav-item`\nelements in it as children and place it in `cre8-header` (often its `top` slot), a `cre8-nav-\ncontainer` or `cre8-footer`.",
         "required": [
           "component"
         ],
@@ -11962,7 +11925,7 @@
         "type": "object",
         "title": "cre8-utility-nav-item",
         "x-category": "Navigation",
-        "description": "Utility Nav Item component.",
+        "description": "One link or action in a `cre8-utility-nav`: an anchor when `href` is set, otherwise a button. It\ntakes no content: the label is the `text` prop, with an optional icon (`iconName`,\n`iconPosition`), and `hideText` shows only the icon while keeping the label for screen readers.",
         "required": [
           "component"
         ],
@@ -12140,7 +12103,7 @@
         "type": "object",
         "title": "cre8-text-link",
         "x-category": "Typography",
-        "description": "Text Link component.",
+        "description": "An inline text link (an anchor to `href`) for use within or beside running text, such as in a\nparagraph, list item, breadcrumb or table cell. Put the link text in the default slot and an\noptional icon or badge in `linkAfter`. Use `cre8-link` for a standalone or call-to-action link,\nand `cre8-button` for an action that does not navigate.",
         "required": [
           "component"
         ],
@@ -12170,7 +12133,9 @@
               "size": {
                 "description": "Size variant\n<cre8-text-passage size=\"sm\">\n<ul>\n<li> **sm** renders a smaller typography preset than the default</li>\n</ul>\n</cre8-text-passage>",
                 "type": "string",
-                "const": "sm",
+                "enum": [
+                  "sm"
+                ],
                 "x-kind": "attribute"
               },
               "inverted": {

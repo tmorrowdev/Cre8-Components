@@ -4,6 +4,10 @@ import { Cre8Element } from '../cre8-element';
 import styles from './layout-section.styles.js';
 
 /**
+ * One column of a `cre8-layout`, such as the main column or the sidebar. Put any page content in
+ * it as children; `behavior="sticky"` keeps it on screen while the page scrolls (offset by `top`),
+ * and `fullHeight` stretches it to the height of its row.
+ *
  * @slot - The content of the layout section
  */
 export class Cre8LayoutSection extends Cre8Element {

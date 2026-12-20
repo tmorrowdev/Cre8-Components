@@ -12,9 +12,13 @@ export interface Cre8LinkData {
 }
 
 /**
+ * A list of navigation links, such as related links, a footer column or a sidebar menu. Compose it
+ * from `cre8-link-list-item` children, or set `items` to generate them; `behavior` lays the links
+ * out horizontally, and `variant`, `size`, `spacing` and `inverted` adjust their look. For a list
+ * of ordinary content use `cre8-list`.
+ *
  * @slot - The link list items
  */
-
 export class Cre8LinkList extends Cre8Element {
     static styles = [styles];
 

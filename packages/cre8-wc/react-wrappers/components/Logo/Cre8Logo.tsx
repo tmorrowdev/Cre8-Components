@@ -9,7 +9,7 @@ export interface Cre8LogoProps {
 }
 
 /**
- * Cre8Logo component
+ * The brand logo, rendered as a link to `href` (typically the home page); place it in
  */
 export const Cre8Logo = createComponent({
   react: React,

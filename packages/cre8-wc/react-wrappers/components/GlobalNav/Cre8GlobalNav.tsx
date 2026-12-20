@@ -13,7 +13,7 @@ export interface Cre8GlobalNavProps {
 }
 
 /**
- * Cre8GlobalNav component
+ * A global navigation bar, rendered as a `<nav>` landmark (labelled by `navAriaLabel`, default
  */
 export const Cre8GlobalNav = createComponent({
   react: React,

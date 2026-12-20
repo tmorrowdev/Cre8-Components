@@ -15,7 +15,7 @@ export interface Cre8HeroProps {
 }
 
 /**
- * Cre8Hero component
+ * A large banner for the top of a page: a background image (`imgSrc`, `imgAlt`) with a heading,
  */
 export const Cre8Hero = createComponent({
   react: React,

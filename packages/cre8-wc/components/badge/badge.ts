@@ -19,7 +19,7 @@ export class Cre8Badge extends Cre8Element {
    * The badge text
    */
   @property({ type: String })
-      text: string = undefined;
+      text?: string;
 
   /**
    * Status (a color variant prop)

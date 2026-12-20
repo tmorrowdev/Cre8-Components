@@ -4,6 +4,10 @@ import { Cre8Element } from '../cre8-element';
 import styles from './tertiary-nav.styles.js';
 
 /**
+ * A local navigation list for moving between sibling pages or sections, rendered as a `<nav>`
+ * landmark (labelled by `navAriaLabel`, default "tertiary"). Put `cre8-tertiary-nav-item` elements
+ * in it as children; `fullWidth` stretches it to its container.
+ *
  * @slot - The component content
  */
 export class Cre8TertiaryNav extends Cre8Element {

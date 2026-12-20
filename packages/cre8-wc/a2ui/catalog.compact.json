@@ -226,7 +226,9 @@
       "category": "Layout",
       "props": {
         "variant": {
-          "type": "string"
+          "enum": [
+            "branded"
+          ]
         },
         "fullHeight": {
           "type": "boolean"
@@ -414,10 +416,14 @@
       "category": "Actions",
       "props": {
         "orientation": {
-          "type": "string"
+          "enum": [
+            "responsive-full-width"
+          ]
         },
         "gap": {
-          "type": "string"
+          "enum": [
+            "sm"
+          ]
         },
         "fullWidth": {
           "type": "boolean"
@@ -450,7 +456,9 @@
           ]
         },
         "align": {
-          "type": "string"
+          "enum": [
+            "center"
+          ]
         },
         "fullHeight": {
           "type": "boolean"
@@ -1040,9 +1048,6 @@
         },
         "isSuccess": {
           "type": "boolean"
-        },
-        "showCalendar": {
-          "type": "boolean"
         }
       },
       "slots": [
@@ -1092,12 +1097,6 @@
         },
         "dropdownWithLink": {
           "type": "boolean"
-        },
-        "open": {
-          "type": "boolean"
-        },
-        "dropdownContent": {
-          "type": "string"
         }
       },
       "acceptsChildren": true,
@@ -1405,7 +1404,9 @@
           "type": "boolean"
         },
         "behavior": {
-          "type": "string"
+          "enum": [
+            "side-by-side"
+          ]
         },
         "navAriaLabel": {
           "type": "string"
@@ -1801,7 +1802,9 @@
       "category": "Layout",
       "props": {
         "variant": {
-          "type": "string"
+          "enum": [
+            "left-sidebar"
+          ]
         }
       },
       "acceptsChildren": true,
@@ -1895,7 +1898,9 @@
       "category": "Layout",
       "props": {
         "behavior": {
-          "type": "string"
+          "enum": [
+            "sticky"
+          ]
         },
         "top": {
           "type": "string"
@@ -2084,10 +2089,14 @@
           "type": "boolean"
         },
         "size": {
-          "type": "string"
+          "enum": [
+            "sm"
+          ]
         },
         "spacing": {
-          "type": "string"
+          "enum": [
+            "condensed"
+          ]
         },
         "variant": {
           "enum": [
@@ -2153,7 +2162,9 @@
       "category": "Data",
       "props": {
         "variant": {
-          "type": "string"
+          "enum": [
+            "bare"
+          ]
         },
         "spacing": {
           "enum": [
@@ -2417,12 +2428,6 @@
         },
         "successNote": {
           "type": "string"
-        },
-        "selectedTagItems": {
-          "type": "array"
-        },
-        "dropdownOpen": {
-          "type": "boolean"
         }
       },
       "slots": [
@@ -2523,18 +2528,6 @@
           "type": "boolean"
         },
         "currentPage": {
-          "type": "number"
-        },
-        "elementDefinitions": {
-          "type": "string"
-        },
-        "windowWidth": {
-          "type": "number"
-        },
-        "buttons": {
-          "type": "string"
-        },
-        "maxVisiblePages": {
           "type": "number"
         }
       },
@@ -2685,7 +2678,9 @@
           "type": "boolean"
         },
         "behavior": {
-          "type": "string"
+          "enum": [
+            "side-by-side"
+          ]
         },
         "navAriaLabel": {
           "type": "string"
@@ -3108,7 +3103,9 @@
           ]
         },
         "align": {
-          "type": "string"
+          "enum": [
+            "center"
+          ]
         },
         "checked": {
           "type": "boolean"
@@ -3164,9 +3161,6 @@
         },
         "isSuccess": {
           "type": "boolean"
-        },
-        "shadowRootOptions": {
-          "type": "string"
         },
         "defaultChecked": {
           "type": "boolean"
@@ -3296,9 +3290,6 @@
         },
         "buttonText": {
           "type": "string"
-        },
-        "dropdownOpen": {
-          "type": "boolean"
         }
       },
       "acceptsChildren": true,
@@ -3349,7 +3340,9 @@
       "category": "Navigation",
       "props": {
         "size": {
-          "type": "string"
+          "enum": [
+            "sm"
+          ]
         },
         "index": {
           "type": "number"
@@ -3469,10 +3462,14 @@
           "type": "string"
         },
         "behavior": {
-          "type": "string"
+          "enum": [
+            "responsive"
+          ]
         },
         "variant": {
-          "type": "string"
+          "enum": [
+            "striped"
+          ]
         },
         "isHoverable": {
           "type": "boolean"
@@ -3505,7 +3502,9 @@
           "type": "number"
         },
         "variant": {
-          "type": "string"
+          "enum": [
+            "bare"
+          ]
         },
         "dataHeader": {
           "type": "string"
@@ -3621,7 +3620,9 @@
       "category": "Data",
       "props": {
         "variant": {
-          "type": "string"
+          "enum": [
+            "bare"
+          ]
         },
         "isExpanded": {
           "type": "boolean"
@@ -3671,7 +3672,9 @@
       "category": "Navigation",
       "props": {
         "size": {
-          "type": "string"
+          "enum": [
+            "sm"
+          ]
         },
         "items": {
           "type": "array"
@@ -3693,21 +3696,6 @@
         },
         "isRTL": {
           "type": "boolean"
-        },
-        "handleScroll": {
-          "type": "string"
-        },
-        "handleResize": {
-          "type": "string"
-        },
-        "setIsStart": {
-          "type": "string"
-        },
-        "setIsEnd": {
-          "type": "string"
-        },
-        "emitEvent": {
-          "type": "string"
         },
         "tabId": {
           "type": "string"
@@ -3866,7 +3854,9 @@
           ]
         },
         "size": {
-          "type": "string"
+          "enum": [
+            "sm"
+          ]
         },
         "inverted": {
           "type": "boolean"

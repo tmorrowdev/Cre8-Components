@@ -1,6 +1,6 @@
 import { css } from 'lit';
 const styles = css`.cre8-u-content-knockout-brand {
-  color: var(--cre8-color-content-knockout-brand);
+  color: var(--cre8-content-brand-knockout);
 }
 
 .cre8-u-is-hidden {
@@ -603,7 +603,7 @@ span.ripple {
 }
 
 .cre8-c-accordion-item {
-  border-bottom: var(--cre8-accordion-item-border-bottom);
+  border-bottom: var(--cre8-accordion-item-border-bottom, var(--cre8-border-width-none));
   border-radius: var(--cre8-border-radius-none);
   --cre8-u-icon-display: flex;
   --cre8-u-icon-align-items: center;
@@ -723,14 +723,14 @@ cre8-icon {
 .cre8-c-accordion-item.cre8-is-active .cre8-c-accordion-item__icon:focus .cre8-c-accordion-item__tertiary-icon {
   border-color: var(--cre8-color-border-transparent);
   color: var(--cre8-color-button-tertiary-content-active);
-  background-color: var(--cre8-color-bg-transparent);
+  background-color: var(--cre8-bg-opacity-transparent);
 }
 
 .cre8-c-accordion-item__button {
   color: var(--cre8-color-content-default);
   display: block;
   appearance: none;
-  background-color: var(--cre8-color-bg-transparent);
+  background-color: var(--cre8-bg-opacity-transparent);
   border: var(--cre8-border-width-none);
   cursor: pointer;
   padding: var(--cre8-padding-4) var(--cre8-padding-8);
@@ -760,7 +760,7 @@ cre8-icon {
 .cre8-c-accordion-item__button:hover .cre8-c-accordion-item__tertiary-icon {
   border-color: var(--cre8-color-border-transparent);
   color: var(--cre8-color-button-tertiary-content-hover);
-  background-color: var(--cre8-color-bg-transparent);
+  background-color: var(--cre8-bg-opacity-transparent);
 }
 .cre8-c-accordion-item__button:focus {
   border-radius: var(--cre8-border-radius-default);
@@ -775,7 +775,7 @@ cre8-icon {
 .cre8-c-accordion-item__button:focus .cre8-c-accordion-item__tertiary-icon {
   border-color: var(--cre8-color-border-transparent);
   color: var(--cre8-color-button-tertiary-content-active);
-  background-color: var(--cre8-color-bg-transparent);
+  background-color: var(--cre8-bg-opacity-transparent);
 }
 
 .cre8-c-accordion-item--icon-before .cre8-c-accordion-item__body {
