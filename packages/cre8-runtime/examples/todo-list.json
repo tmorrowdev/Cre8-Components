@@ -1,0 +1,55 @@
+{
+  "request": "A to-do list where I can add tasks, tick them off and clear finished ones",
+  "program": {
+    "title": "To-do list",
+    "state": {
+      "draft": "",
+      "todos": [
+        { "id": "t1", "title": "Book the dentist", "done": false },
+        { "id": "t2", "title": "Renew the parking permit", "done": true }
+      ]
+    },
+    "derived": {
+      "/left": { "$fn": "count", "args": [{ "$ref": "/todos" }, "done", false] },
+      "/leftText": { "$fn": "concat", "args": [{ "$ref": "/left" }, { "$fn": "plural", "args": [{ "$ref": "/left" }, " task left", " tasks left"] }] },
+      "/hasDone": { "$fn": "gt", "args": [{ "$fn": "count", "args": [{ "$ref": "/todos" }, "done", true] }, 0] }
+    },
+    "tools": [
+      { "name": "add_todo", "description": "Add the typed task to the list", "kind": "state", "steps": [
+        { "op": "guard", "cond": { "$fn": "not", "args": [{ "$fn": "empty", "args": [{ "$ref": "/draft" }] }] }, "message": "Type a task first." },
+        { "op": "append", "path": "/todos", "value": { "id": { "$fn": "uuid" }, "title": { "$fn": "trim", "args": [{ "$ref": "/draft" }] }, "done": false } },
+        { "op": "set", "path": "/draft", "value": "" }
+      ] },
+      { "name": "toggle_todo", "description": "Tick or untick one task", "kind": "state", "steps": [ { "op": "toggle", "path": "$item/done" } ] },
+      { "name": "remove_todo", "description": "Delete one task", "kind": "state", "steps": [ { "op": "remove", "path": "$item" } ] },
+      { "name": "clear_done", "description": "Remove every finished task", "kind": "state", "steps": [
+        { "op": "removeWhere", "path": "/todos", "where": { "$ref": "$item/done" } } ] }
+    ],
+    "ui": {
+      "component": "cre8-layout-container",
+      "children": [
+        { "component": "cre8-card", "slots": {
+          "header": [ { "component": "cre8-heading", "props": { "tagVariant": "h2", "type": "title-large" }, "children": ["To-do list"] } ],
+          "default": [
+            { "component": "cre8-grid", "props": { "variant": "side-by-side", "gap": "sm" }, "children": [
+              { "component": "cre8-grid-item", "children": [
+                { "component": "cre8-field", "props": { "label": "New task", "placeholder": "What needs doing?", "value": { "$bind": "/draft" } },
+                  "events": { "input": "set:/draft" } } ] },
+              { "component": "cre8-grid-item", "children": [
+                { "component": "cre8-button", "props": { "text": "Add", "variant": "primary" }, "events": { "click": "add_todo" } } ] }
+            ] },
+            { "$if": { "$ref": "/error" }, "then": { "component": "cre8-inline-alert", "props": { "status": "warning" }, "children": ["{{/error}}"] } },
+            { "component": "cre8-checkbox-field", "props": { "label": "{{/leftText}}" }, "children": [
+              { "$each": "/todos",
+                "node": { "component": "cre8-checkbox-field-item",
+                  "props": { "label": "{{$item/title}}", "checked": { "$bind": "$item/done" }, "value": "{{$item/id}}" },
+                  "events": { "change": "toggle_todo" } } }
+            ] },
+            { "$if": { "$ref": "/hasDone" }, "then": {
+              "component": "cre8-button", "props": { "text": "Clear finished", "variant": "tertiary" }, "events": { "click": "clear_done" } } }
+          ]
+        } }
+      ]
+    }
+  }
+}

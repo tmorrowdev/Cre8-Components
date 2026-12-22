@@ -1,0 +1,265 @@
+{
+  "request": "A tip calculator that splits the bill between friends",
+  "program": {
+    "title": "Tip splitter",
+    "state": {
+      "bill": "86.40",
+      "tipPct": "18",
+      "people": "3"
+    },
+    "derived": {
+      "/tip": {
+        "$fn": "mul",
+        "args": [
+          {
+            "$fn": "number",
+            "args": [
+              {
+                "$ref": "/bill"
+              }
+            ]
+          },
+          {
+            "$fn": "div",
+            "args": [
+              {
+                "$ref": "/tipPct"
+              },
+              100
+            ]
+          }
+        ]
+      },
+      "/total": {
+        "$fn": "add",
+        "args": [
+          {
+            "$ref": "/bill"
+          },
+          {
+            "$ref": "/tip"
+          }
+        ]
+      },
+      "/each": {
+        "$fn": "div",
+        "args": [
+          {
+            "$ref": "/total"
+          },
+          {
+            "$fn": "max",
+            "args": [
+              1,
+              {
+                "$ref": "/people"
+              }
+            ]
+          }
+        ]
+      },
+      "/summary": {
+        "$fn": "concat",
+        "args": [
+          {
+            "$fn": "if",
+            "args": [
+              {
+                "$fn": "gt",
+                "args": [
+                  {
+                    "$ref": "/people"
+                  },
+                  1
+                ]
+              },
+              "Each person pays ",
+              "You pay "
+            ]
+          },
+          {
+            "$fn": "currency",
+            "args": [
+              {
+                "$ref": "/each"
+              },
+              "USD"
+            ]
+          }
+        ]
+      },
+      "/breakdown": {
+        "$fn": "concat",
+        "args": [
+          {
+            "$fn": "currency",
+            "args": [
+              {
+                "$ref": "/bill"
+              }
+            ]
+          },
+          " bill + ",
+          {
+            "$fn": "currency",
+            "args": [
+              {
+                "$ref": "/tip"
+              }
+            ]
+          },
+          " tip = ",
+          {
+            "$fn": "currency",
+            "args": [
+              {
+                "$ref": "/total"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "tools": [
+      {
+        "name": "set_tip",
+        "description": "Pick a common tip percentage",
+        "kind": "state",
+        "steps": [
+          {
+            "op": "set",
+            "path": "/tipPct",
+            "value": "{{$event}}"
+          }
+        ]
+      }
+    ],
+    "ui": {
+      "component": "cre8-layout-container",
+      "children": [
+        {
+          "component": "cre8-card",
+          "slots": {
+            "header": [
+              {
+                "component": "cre8-heading",
+                "props": {
+                  "tagVariant": "h2",
+                  "type": "title-large"
+                },
+                "children": [
+                  "Split the bill"
+                ]
+              }
+            ],
+            "default": [
+              {
+                "component": "cre8-grid",
+                "props": {
+                  "variant": "3up",
+                  "gap": "sm"
+                },
+                "children": [
+                  {
+                    "component": "cre8-grid-item",
+                    "children": [
+                      {
+                        "component": "cre8-field",
+                        "props": {
+                          "label": "Bill",
+                          "type": "number",
+                          "value": {
+                            "$bind": "/bill"
+                          }
+                        },
+                        "events": {
+                          "input": "set:/bill"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "component": "cre8-grid-item",
+                    "children": [
+                      {
+                        "component": "cre8-select",
+                        "props": {
+                          "label": "Tip",
+                          "value": {
+                            "$bind": "/tipPct"
+                          },
+                          "items": [
+                            {
+                              "label": "15%",
+                              "value": "15"
+                            },
+                            {
+                              "label": "18%",
+                              "value": "18"
+                            },
+                            {
+                              "label": "20%",
+                              "value": "20"
+                            },
+                            {
+                              "label": "25%",
+                              "value": "25"
+                            }
+                          ]
+                        },
+                        "events": {
+                          "change": "set_tip"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "component": "cre8-grid-item",
+                    "children": [
+                      {
+                        "component": "cre8-field",
+                        "props": {
+                          "label": "People",
+                          "type": "number",
+                          "min": "1",
+                          "value": {
+                            "$bind": "/people"
+                          }
+                        },
+                        "events": {
+                          "input": "set:/people"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "component": "cre8-divider"
+              },
+              {
+                "component": "cre8-heading",
+                "props": {
+                  "tagVariant": "h3",
+                  "type": "headline-default"
+                },
+                "children": [
+                  "{{/summary}}"
+                ]
+              },
+              {
+                "component": "cre8-text-passage",
+                "props": {
+                  "size": "small"
+                },
+                "children": [
+                  "{{/breakdown}}"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

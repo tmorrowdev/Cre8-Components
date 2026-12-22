@@ -1,0 +1,55 @@
+{
+  "request": "Check the weather for any city",
+  "program": {
+    "title": "Weather check",
+    "state": { "city": "Fort Lauderdale", "place": null, "forecast": null, "loading": false },
+    "derived": {
+      "/hasForecast": { "$fn": "not", "args": [{ "$fn": "empty", "args": [{ "$ref": "/forecast" }] }] },
+      "/placeName": { "$fn": "concat", "args": [{ "$ref": "/place/name" }, ", ", { "$ref": "/place/country" }] },
+      "/nowText": { "$fn": "concat", "args": [{ "$fn": "round", "args": [{ "$ref": "/forecast/current/temperature_2m" }] }, "°C now"] },
+      "/rows": { "$fn": "range", "args": [{ "$fn": "len", "args": [{ "$ref": "/forecast/daily/time" }] }] },
+      "/chart": {
+        "labels": { "$ref": "/forecast/daily/time" },
+        "datasets": [
+          { "label": "High °C", "data": { "$ref": "/forecast/daily/temperature_2m_max" } },
+          { "label": "Low °C", "data": { "$ref": "/forecast/daily/temperature_2m_min" } }
+        ]
+      }
+    },
+    "tools": [
+      { "name": "find_place", "description": "Look the city up, then fetch its forecast", "kind": "http",
+        "url": "https://geocoding-api.open-meteo.com/v1/search?name={{/city}}&count=1",
+        "loadingPath": "/loading",
+        "then": [
+          { "op": "guard", "cond": { "$fn": "len", "args": [{ "$ref": "$result/results" }] }, "message": "I couldn't find that place." },
+          { "op": "set", "path": "/place", "value": { "$fn": "first", "args": [{ "$ref": "$result/results" }] } },
+          { "op": "call", "tool": "get_forecast" }
+        ] },
+      { "name": "get_forecast", "description": "Fetch a 7-day forecast for the current place", "kind": "http",
+        "url": "https://api.open-meteo.com/v1/forecast?latitude={{/place/latitude}}&longitude={{/place/longitude}}&current=temperature_2m&daily=temperature_2m_max,temperature_2m_min&timezone=auto",
+        "loadingPath": "/loading", "resultPath": "/forecast" }
+    ],
+    "init": ["find_place"],
+    "ui": {
+      "component": "cre8-layout-container",
+      "children": [
+        { "component": "cre8-card", "slots": {
+          "header": [ { "component": "cre8-heading", "props": { "tagVariant": "h2", "type": "title-large" }, "children": ["Weather"] } ],
+          "default": [
+            { "component": "cre8-grid", "props": { "variant": "side-by-side", "gap": "sm" }, "children": [
+              { "component": "cre8-grid-item", "children": [
+                { "component": "cre8-field", "props": { "label": "City", "value": { "$bind": "/city" } }, "events": { "input": "set:/city" } } ] },
+              { "component": "cre8-grid-item", "children": [
+                { "component": "cre8-button", "props": { "text": "Check", "variant": "primary", "loading": { "$bind": "/loading" } }, "events": { "click": "find_place" } } ] }
+            ] },
+            { "$if": { "$ref": "/error" }, "then": { "component": "cre8-inline-alert", "props": { "status": "error" }, "children": ["{{/error}}"] } },
+            { "$if": { "$ref": "/hasForecast" }, "then": [
+              { "component": "cre8-heading", "props": { "tagVariant": "h3", "type": "headline-default" }, "children": ["{{/placeName}}: {{/nowText}}"] },
+              { "component": "cre8-chart", "props": { "type": "line", "height": 260, "data": { "$bind": "/chart" } } }
+            ] }
+          ]
+        } }
+      ]
+    }
+  }
+}

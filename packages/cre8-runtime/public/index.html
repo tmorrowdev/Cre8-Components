@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>cre8 runtime</title>
+    <link id="brand-css" rel="stylesheet" href="/cre8-wc/brands/cre8-a2ui/css/tokens_cre8-a2ui.css" />
+    <link rel="stylesheet" href="/app.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="brandmark">
+        <cre8-heading tagVariant="h1" type="title-large">cre8 runtime</cre8-heading>
+        <cre8-text-passage size="small">Describe a task. Claude builds the interface and the tools it needs, from your cre8 components, while you watch.</cre8-text-passage>
+      </div>
+      <div class="top-controls">
+        <cre8-badge id="model-badge" status="info" variant="light" text="…"></cre8-badge>
+        <cre8-select id="brand" label="Theme"></cre8-select>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel ask" aria-labelledby="ask-title">
+        <cre8-heading id="ask-title" tagVariant="h2" type="title-default">What do you need?</cre8-heading>
+        <cre8-field id="prompt" label="Ask for an app" placeholder="A packing list for a beach weekend, with a weather check"></cre8-field>
+        <div class="row">
+          <cre8-button id="build" text="Build it" variant="primary"></cre8-button>
+          <cre8-button id="reset" text="Start over" variant="tertiary" hidden></cre8-button>
+        </div>
+        <cre8-inline-alert id="notice" status="warning" hidden></cre8-inline-alert>
+
+        <div class="examples">
+          <cre8-heading tagVariant="h3" type="label-default">Or open an example</cre8-heading>
+          <div id="examples" class="row wrap"></div>
+        </div>
+
+        <div class="activity" aria-live="polite">
+          <cre8-heading tagVariant="h3" type="label-default">What Claude is doing</cre8-heading>
+          <ol id="activity"></ol>
+          <p id="thinking" class="thinking" hidden></p>
+        </div>
+      </section>
+
+      <section class="panel stage" aria-labelledby="app-title">
+        <div class="stage-head">
+          <cre8-heading id="app-title" tagVariant="h2" type="title-default">Your app appears here</cre8-heading>
+          <div class="row">
+            <cre8-button id="download" text="Download program" variant="tertiary" size="sm" hidden></cre8-button>
+          </div>
+        </div>
+        <div id="surface" class="surface"></div>
+
+        <details class="drawer" id="tools-drawer">
+          <summary>Tools this app made <span id="tool-count"></span></summary>
+          <cre8-table id="tools-table" behavior="responsive" variant="striped"></cre8-table>
+          <ol id="tool-log" class="tool-log"></ol>
+        </details>
+        <details class="drawer">
+          <summary>State</summary>
+          <pre id="state-view"></pre>
+        </details>
+      </section>
+    </main>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

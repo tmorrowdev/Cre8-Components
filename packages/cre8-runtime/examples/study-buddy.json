@@ -1,0 +1,58 @@
+{
+  "request": "Quiz me on any topic, and let me check my answers",
+  "program": {
+    "title": "Study buddy",
+    "state": { "topic": "The water cycle", "level": "beginner", "quiz": { "questions": [] }, "thinking": false },
+    "derived": {
+      "/count": { "$fn": "len", "args": [{ "$ref": "/quiz/questions" }] },
+      "/revealed": { "$fn": "count", "args": [{ "$ref": "/quiz/questions" }, "revealed", true] },
+      "/progress": { "$fn": "concat", "args": [{ "$ref": "/revealed" }, " of ", { "$ref": "/count" }, " answers checked"] }
+    },
+    "tools": [
+      { "name": "make_quiz", "description": "Ask Claude for four questions on the topic at the chosen level", "kind": "llm",
+        "prompt": "Write 4 multiple-choice questions about \"{{/topic}}\" for a {{/level}} learner. Each has 3 or 4 short choices, exactly one correct answer (copied exactly from the choices) and a one-sentence explanation.",
+        "output": { "type": "object", "properties": {
+          "questions": { "type": "array", "items": { "type": "object", "properties": {
+            "q": { "type": "string" }, "choices": { "type": "array", "items": { "type": "string" } },
+            "answer": { "type": "string" }, "why": { "type": "string" } }, "required": ["q", "choices", "answer", "why"] } } },
+          "required": ["questions"] },
+        "resultPath": "/quiz", "loadingPath": "/thinking" },
+      { "name": "reveal", "description": "Show the answer to one question", "kind": "state",
+        "steps": [ { "op": "set", "path": "$item/revealed", "value": true } ] }
+    ],
+    "ui": {
+      "component": "cre8-layout-container",
+      "children": [
+        { "component": "cre8-card", "slots": {
+          "header": [ { "component": "cre8-heading", "props": { "tagVariant": "h2", "type": "title-large" }, "children": ["Study buddy"] } ],
+          "default": [
+            { "component": "cre8-grid", "props": { "variant": "side-by-side", "gap": "sm" }, "children": [
+              { "component": "cre8-grid-item", "children": [
+                { "component": "cre8-field", "props": { "label": "Topic", "value": { "$bind": "/topic" } }, "events": { "input": "set:/topic" } } ] },
+              { "component": "cre8-grid-item", "children": [
+                { "component": "cre8-select", "props": { "label": "Level", "value": { "$bind": "/level" },
+                  "items": [ { "label": "Beginner", "value": "beginner" }, { "label": "Intermediate", "value": "intermediate" }, { "label": "Expert", "value": "expert" } ] },
+                  "events": { "change": "set:/level" } } ] }
+            ] },
+            { "component": "cre8-button", "props": { "text": "Make a quiz", "variant": "primary", "loading": { "$bind": "/thinking" } }, "events": { "click": "make_quiz" } },
+            { "$if": { "$ref": "/error" }, "then": { "component": "cre8-inline-alert", "props": { "status": "error" }, "children": ["{{/error}}"] } },
+            { "$if": { "$ref": "/count" }, "then": { "component": "cre8-text-passage", "props": { "size": "small" }, "children": ["{{/progress}}"] } }
+          ]
+        } },
+        { "component": "cre8-grid", "props": { "variant": "2up", "gap": "sm" }, "children": [
+          { "$each": "/quiz/questions",
+            "node": { "component": "cre8-grid-item", "children": [
+              { "component": "cre8-card", "slots": {
+                "header": [ { "component": "cre8-heading", "props": { "tagVariant": "h3", "type": "title-default" }, "children": ["{{$item/q}}"] } ],
+                "default": [
+                  { "component": "cre8-list", "children": [ { "$each": "$item/choices", "node": { "component": "cre8-list-item", "children": ["{{$item}}"] } } ] },
+                  { "$if": { "$ref": "$item/revealed" },
+                    "then": { "component": "cre8-inline-alert", "props": { "status": "success" }, "children": ["{{$item/answer}}: {{$item/why}}"] },
+                    "else": { "component": "cre8-button", "props": { "text": "Show answer", "variant": "secondary", "size": "sm" }, "events": { "click": "reveal" } } }
+                ] } } ] },
+            "empty": [ { "component": "cre8-grid-item", "children": [ { "component": "cre8-text-passage", "children": ["Pick a topic and press Make a quiz."] } ] } ] }
+        ] }
+      ]
+    }
+  }
+}

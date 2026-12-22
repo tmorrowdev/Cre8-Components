@@ -1,0 +1,29 @@
+{
+  "name": "@tmorrow/cre8-runtime",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A runtime UI site: describe a task, and Claude builds the cre8 UI and the tools that task needs, live.",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "start": "tsx src/server.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test test/*.test.ts"
+  },
+  "dependencies": {
+    "@ag-ui/core": "^1.0.7",
+    "@ag-ui/encoder": "^1.0.7",
+    "@anthropic-ai/sdk": "^1.25.0",
+    "express": "^5.2.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "jsdom": "^27.4.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.6.3",
+    "@types/express": "^5.0.0"
+  },
+  "engines": {
+    "node": "22.x"
+  }
+}

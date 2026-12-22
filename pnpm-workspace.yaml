@@ -5,3 +5,4 @@ packages:
   - packages/cre8-agent-core
   - packages/cre8-key-custody
   - packages/cre8-studio
+  - packages/cre8-runtime

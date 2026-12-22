@@ -27,7 +27,9 @@
     "build:agent": "pnpm --filter @tmorrow/cre8-agent-core build",
     "test:a2ui": "pnpm --filter @tmorrow/cre8-wc test:a2ui",
     "audit:render": "pnpm --filter @tmorrow/cre8-wc audit:render",
-    "check:parity": "pnpm --filter @tmorrow/cre8-wc check:parity"
+    "check:parity": "pnpm --filter @tmorrow/cre8-wc check:parity",
+    "runtime": "pnpm --filter @tmorrow/cre8-runtime start",
+    "test:runtime": "pnpm --filter @tmorrow/cre8-runtime test"
   },
   "devDependencies": {
     "concurrently": "^9.1.2"
