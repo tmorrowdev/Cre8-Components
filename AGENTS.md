@@ -7,7 +7,7 @@ at the root.
 |---|---|
 | `packages/cre8-wc` | Lit web components, React wrappers, A2UI catalog, design tokens and brands. **Read [`packages/cre8-wc/AGENTS.md`](packages/cre8-wc/AGENTS.md) before changing UI, tokens or the catalog.** |
 | `packages/cre8-mcp` | The MCP server agents use: catalog, composition, validation, brand/token tools, live UI surfaces. `pnpm --filter @tmorrow/cre8-mcp test` |
-| `packages/cre8-runtime` | Runtime UI site: a request becomes a cre8 A2UI app plus the declarative tools it needs, streamed over AG-UI from an Express server. See its [README](packages/cre8-runtime/README.md). `pnpm test:runtime` |
+| `packages/cre8-runtime` | Runtime UI site: a request becomes a cre8 A2UI app plus the declarative tools it needs, streamed over AG-UI from an Express server. See its [README](packages/cre8-runtime/README.md). `pnpm test:runtime`; run it with `pnpm dev:runtime` |
 
 Where to look:
 

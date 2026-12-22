@@ -1,0 +1,3 @@
+node_modules/
+# Created when the package is installed on its own with npm (see README).
+package-lock.json

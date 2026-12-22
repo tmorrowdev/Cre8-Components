@@ -28,11 +28,25 @@ your request ──── AG-UI RunAgentInput ──▶ POST /agui
 
 ## Run it
 
+The package has no workspace dependencies (it reads `../cre8-wc` by path), so
+the simplest way in is plain npm, which works on any Node from 22 up:
+
 ```bash
-pnpm install                       # from the repo root
-ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
-pnpm runtime                       # http://127.0.0.1:8790
+cd packages/cre8-runtime
+npm install
+export ANTHROPIC_API_KEY=sk-ant-...   # or `ant auth login`, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
+npm start                             # http://127.0.0.1:8790
 ```
+
+Or from the repo root with the pinned toolchain (Node 22 and pnpm 8 through
+corepack, which the root `engines` and `packageManager` fields require):
+
+```bash
+corepack enable && pnpm install && pnpm dev:runtime
+```
+
+On a Mac with Apache Ant installed, `ant` may be the Java build tool rather than
+the Anthropic CLI ("Buildfile: build.xml does not exist"); use the API key.
 
 The four bundled examples (tip splitter, to-do list, weather check, study buddy)
 open without any Claude call, so the page is useful before credentials are set.

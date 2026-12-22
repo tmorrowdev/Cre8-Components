@@ -328,5 +328,5 @@ els.brand.addEventListener('change', (e) => {
 });
 
 if (!info.credentials) {
-  showNotice('No Claude credentials on this server yet, so building new apps will fail. The examples still work. Run `ant auth login` (or set ANTHROPIC_API_KEY) and restart.', 'info');
+  showNotice('No Claude credentials on this server yet, so building new apps will fail. The examples still work. Set ANTHROPIC_API_KEY (or run the Anthropic CLI\'s `ant auth login`) and restart.', 'info');
 }

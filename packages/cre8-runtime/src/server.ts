@@ -173,7 +173,7 @@ function explain(error: unknown): string {
   if (error instanceof Anthropic.RateLimitError) return 'Claude is rate limiting this server. Try again shortly.';
   if (error instanceof Anthropic.APIError) return `Claude API error ${error.status ?? ''}: ${error.message}`.trim();
   if (error instanceof Error && /credentials|api key|apiKey|authToken/i.test(error.message)) {
-    return 'No Claude credentials on the server. Run `ant auth login` or set ANTHROPIC_API_KEY, then restart.';
+    return 'No Claude credentials on the server. Set ANTHROPIC_API_KEY (or run the Anthropic CLI\'s `ant auth login`), then restart.';
   }
   return error instanceof Error ? error.message : String(error);
 }
@@ -193,7 +193,7 @@ const server = app.listen(PORT, HOST, () => {
   const where = `http://${HOST === '0.0.0.0' ? 'localhost' : HOST}:${PORT}`;
   console.log(`cre8 runtime on ${where}  (model ${BUILD_MODEL}, cre8-wc ${libraryVersion})`);
   if (!credentialsLikelyPresent()) {
-    console.log('  No Claude credentials found. The bundled examples work; building new apps needs `ant auth login` or ANTHROPIC_API_KEY.');
+    console.log('  No Claude credentials found. The bundled examples work; building new apps needs ANTHROPIC_API_KEY, or a sign-in with the Anthropic CLI (`ant auth login`).');
   }
   if (HOST !== '127.0.0.1' && HOST !== 'localhost' && !ACCESS_TOKEN) {
     console.log(`  ⚠ Listening on ${HOST} with no CRE8_RUNTIME_TOKEN: anyone who can reach this port can spend your Claude credits.`);
