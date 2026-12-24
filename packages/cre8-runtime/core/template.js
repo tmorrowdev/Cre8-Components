@@ -235,7 +235,8 @@ export function collectHandlers(ui) {
     if (o.events && typeof o.events === 'object') {
       for (const b of Object.values(o.events)) {
         const h = typeof b === 'string' ? b : b && typeof b === 'object' ? b.handler : undefined;
-        if (typeof h === 'string') found.push({ handler: h, inList });
+        // "a+b" runs a, then b, on the same event (see ProgramRuntime.onEvent).
+        if (typeof h === 'string') for (const part of h.split('+')) found.push({ handler: part, inList });
       }
     }
     walk(o.children, inList);

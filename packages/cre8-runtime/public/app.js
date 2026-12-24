@@ -1,9 +1,12 @@
-// The site shell: asks the AG-UI endpoint for a program, narrates the run, and
-// hands the finished program to ProgramRuntime, which renders it with cre8-wc.
+// The site shell: asks the AG-UI endpoint for an app, draws the interface as
+// its A2UI messages stream in (compiled from Claude's A2UI Express), narrates
+// the run, and hands the checked program to ProgramRuntime, which renders it
+// with cre8-wc and runs its tools.
 
 import '/cre8-wc/cdn/cre8-wc.esm.js';
 import { registerCatalog } from '/core/cre8.js';
 import { ProgramRuntime } from '/core/runtime.js';
+import { applyMessages, createSurface, surfaceToProgram } from '/core/a2ui-v1.js';
 
 const $ = (id) => document.getElementById(id);
 const els = {
@@ -26,7 +29,10 @@ const els = {
 };
 
 const catalog = registerCatalog(await (await fetch('/cre8-wc/a2ui/catalog.json')).json());
+const catalogMap = await (await fetch('/catalog/cre8-wc.runtime.map.json')).json();
 const info = await (await fetch('/api/info')).json();
+/** The accepted app's A2UI messages, sent back with the next change. */
+let currentA2ui = null;
 
 let token = sessionStorage.getItem('cre8-runtime-token') ?? '';
 const threadId = crypto.randomUUID();
@@ -54,11 +60,16 @@ const runtime = new ProgramRuntime({
     els.stateView.textContent = JSON.stringify(state, null, 2);
   },
   onLog: (entry) => logTool(entry),
-  onError: (message) => showNotice(`The app hit a problem: ${message}`, 'error'),
+  // While the interface streams in, a half-written frame can fail cre8's
+  // checks; the page keeps the last good frame and the final check decides.
+  onError: (message) => {
+    if (!streaming) showNotice(`The app hit a problem: ${message}`, 'error');
+  },
 });
 
-function loadProgram(program) {
-  runtime.load(program);
+function loadProgram(program, options = {}) {
+  if (options.update) runtime.update(program, { runInit: true });
+  else runtime.load(program);
   els.title.textContent = program.title ?? 'Your app';
   els.reset.hidden = false;
   els.download.hidden = false;
@@ -117,7 +128,7 @@ async function build() {
   const body = {
     threadId,
     runId: crypto.randomUUID(),
-    state: runtime.program ? { program: runtime.program } : {},
+    state: runtime.program ? { program: runtime.program, ...(currentA2ui ? { a2ui: currentA2ui } : {}) } : {},
     messages,
     tools: [],
     context: [],
@@ -162,9 +173,10 @@ async function readEvents(body, onEvent) {
 }
 
 // What the person sees of the run: one line per meaningful thing.
-const calls = new Map();
 let summary = '';
 let reasoning = '';
+/** The surface streaming in now (A2UI v1.0), and the line that counts its parts. */
+let streaming = null;
 
 function onAgentEvent(e) {
   switch (e.type) {
@@ -178,67 +190,79 @@ function onAgentEvent(e) {
       els.thinking.hidden = false;
       els.thinking.textContent = reasoning.slice(-600);
       break;
-    case 'TOOL_CALL_START': {
-      const line = step(e.toolCallName === 'submit_program' ? 'Writing the program' : 'Looking things up', 'working');
-      calls.set(e.toolCallId, { name: e.toolCallName, args: '', line });
-      break;
-    }
-    case 'TOOL_CALL_ARGS': {
-      const call = calls.get(e.toolCallId);
-      if (!call) break;
-      call.args += e.delta;
-      if (call.name === 'submit_program') setStep(call.line, `Writing the program (${(call.args.length / 1024).toFixed(1)} KB)`, 'working');
-      break;
-    }
-    case 'TOOL_CALL_END': {
-      const call = calls.get(e.toolCallId);
-      if (!call) break;
-      let args = {};
-      try {
-        args = JSON.parse(call.args || '{}');
-      } catch {}
-      if (call.name === 'get_component') setStep(call.line, `Looked up ${(args.names ?? []).join(', ')}`, 'done');
-      if (call.name === 'get_example') setStep(call.line, `Read the ${args.name} example`, 'done');
-      if (call.name === 'submit_program') setStep(call.line, 'Checking it against the cre8 catalog', 'working');
-      break;
-    }
-    case 'TOOL_CALL_RESULT': {
-      const call = calls.get(e.toolCallId);
-      if (!call || call.name !== 'submit_program') break;
-      if (e.content === 'accepted') setStep(call.line, 'Passed validation', 'done');
-      else {
-        const n = (e.content.match(/\n- /g) ?? []).length;
-        setStep(call.line, `Validator found ${n} ${n === 1 ? 'problem' : 'problems'}, fixing`, 'error');
-      }
-      break;
-    }
-    case 'STATE_SNAPSHOT':
-      if (e.snapshot?.program) {
-        loadProgram(e.snapshot.program);
-        step(`Built "${e.snapshot.program.title}" with ${(e.snapshot.program.tools ?? []).length} tools`, 'done');
-      }
-      break;
     case 'TEXT_MESSAGE_CONTENT':
       summary += e.delta;
+      break;
+    case 'ACTIVITY_SNAPSHOT':
+      if (e.activityType !== 'a2ui-surface') break;
+      els.thinking.hidden = true;
+      streaming = { surface: createSurface(), parts: 0, drawn: false, line: step('Drawing the interface as Claude writes it', 'working') };
+      drawStream(e.content?.operations ?? []);
+      break;
+    case 'ACTIVITY_DELTA':
+      if (e.activityType !== 'a2ui-surface' || !streaming) break;
+      drawStream((e.patch ?? []).filter((op) => op.op === 'add').map((op) => op.value));
+      break;
+    case 'CUSTOM':
+      if (e.name === 'cre8.rejected') {
+        const n = e.value?.errors?.length ?? 0;
+        if (streaming) setStep(streaming.line, `Drew ${streaming.parts} parts`, 'done');
+        step(`The checks found ${n} ${n === 1 ? 'problem' : 'problems'}, so Claude is fixing ${n === 1 ? 'it' : 'them'}`, 'error');
+      }
+      break;
+    case 'STATE_SNAPSHOT':
+      if (e.snapshot?.program) {
+        currentA2ui = e.snapshot.a2ui ?? null;
+        if (streaming) setStep(streaming.line, `Drew ${streaming.parts} parts`, 'done');
+        const drawn = Boolean(streaming?.drawn);
+        streaming = null;
+        loadProgram(e.snapshot.program, { update: drawn });
+        step(`Built "${e.snapshot.program.title}" with ${(e.snapshot.program.tools ?? []).length} tools, checked against the cre8 catalog`, 'done');
+      }
       break;
     case 'RUN_FINISHED': {
       els.thinking.hidden = true;
       const u = e.result?.usage;
       if (summary.trim()) {
-        step(summary.trim(), 'done');
-        messages.push({ id: crypto.randomUUID(), role: 'assistant', content: summary.trim() });
+        const last = summary.trim().split('\n').filter(Boolean).at(-1);
+        step(last, 'done');
+        messages.push({ id: crypto.randomUUID(), role: 'assistant', content: last });
       }
-      if (u) step(`${u.turns} turns · ${fmt(u.inputTokens)} in (${fmt(u.cacheReadTokens)} cached) · ${fmt(u.outputTokens)} out`, 'meta');
+      if (u) step(`${u.turns} ${u.turns === 1 ? 'pass' : 'passes'} · ${fmt(u.inputTokens)} in (${fmt(u.cacheReadTokens)} cached) · ${fmt(u.outputTokens)} out`, 'meta');
       for (const li of els.activity.querySelectorAll('[data-state="working"]')) li.dataset.state = 'done';
       break;
     }
     case 'RUN_ERROR':
       els.thinking.hidden = true;
+      streaming = null;
       for (const li of els.activity.querySelectorAll('[data-state="working"]')) li.dataset.state = 'error';
       step(e.message, 'error');
       showNotice(e.message, 'error');
       break;
   }
+}
+
+/**
+ * Apply streamed A2UI messages and redraw. Tools arrive with the checked
+ * program at the end, so until then the app shows but its buttons wait.
+ */
+function drawStream(operations) {
+  if (!streaming || !operations.length) return;
+  applyMessages(streaming.surface, operations);
+  streaming.parts += operations.length;
+  const { ui, state } = surfaceToProgram(streaming.surface, catalogMap, { partial: true });
+  if (!ui) return;
+  const program = { title: 'Your app', state, derived: {}, tools: [], init: [], ui };
+  try {
+    if (!streaming.drawn) {
+      runtime.load(program);
+      streaming.drawn = true;
+      els.title.textContent = 'Your app is appearing';
+    } else runtime.update(program);
+  } catch {
+    // a half-written frame; the next one or the final program replaces it
+  }
+  setStep(streaming.line, `Drawing the interface as Claude writes it (${streaming.parts} parts so far)`, 'working');
 }
 
 const fmt = (n) => new Intl.NumberFormat(undefined, { notation: 'compact' }).format(n ?? 0);
@@ -279,6 +303,8 @@ els.prompt.addEventListener('keydown', (e) => {
 });
 els.reset.addEventListener('click', () => {
   runtime.program = null;
+  runtime.model = null;
+  currentA2ui = null;
   els.surface.replaceChildren();
   els.title.textContent = 'Your app appears here';
   els.prompt.label = 'Ask for an app';
@@ -314,6 +340,7 @@ for (const ex of info.examples) {
     hideNotice();
     messages.length = 0;
     messages.push({ id: crypto.randomUUID(), role: 'user', content: data.request });
+    currentA2ui = null;
     loadProgram(data.program);
   });
   els.examples.append(b);

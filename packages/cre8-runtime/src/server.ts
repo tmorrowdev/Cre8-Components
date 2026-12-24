@@ -2,14 +2,16 @@
  * cre8 runtime — the server.
  *
  *   POST /agui              AG-UI run: RunAgentInput in, an SSE stream of AG-UI
- *                           events out. The finished program arrives as a
- *                           STATE_SNAPSHOT; the agent's thinking, text and tool
- *                           calls stream as REASONING_*, TEXT_MESSAGE_* and
- *                           TOOL_CALL_* events.
+ *                           events out. The interface streams as A2UI v1.0
+ *                           messages (ACTIVITY_SNAPSHOT / ACTIVITY_DELTA,
+ *                           activityType "a2ui-surface") compiled from Claude's
+ *                           A2UI Express; the checked program arrives as a
+ *                           STATE_SNAPSHOT; thinking and narration stream as
+ *                           REASONING_* and TEXT_MESSAGE_* events.
  *   POST /api/tools/llm     run one program's llm tool (Claude, structured output)
  *   POST /api/tools/http    run one program's http tool (allowlisted GET proxy)
  *   GET  /api/info          credentials present, brands, bundled examples
- *   GET  /                  the site; /core, /cre8-wc/* and /examples are static
+ *   GET  /                  the site; /core, /catalog, /cre8-wc/* and /examples are static
  */
 
 import Anthropic from '@anthropic-ai/sdk';
@@ -79,7 +81,11 @@ app.post('/agui', requireToken, rateLimit(8), async (req, res) => {
     : Array.isArray(lastUser?.content)
       ? lastUser.content.map((p: { type: string; text?: string }) => (p.type === 'text' ? p.text ?? '' : '')).join('\n')
       : '';
-  const current = input.state && typeof input.state === 'object' ? (input.state as { program?: Record<string, unknown> }).program : undefined;
+  const state = input.state && typeof input.state === 'object' ? (input.state as { program?: unknown; a2ui?: unknown }) : {};
+  const current =
+    state.program && typeof state.program === 'object'
+      ? { program: state.program as Record<string, unknown>, a2ui: Array.isArray(state.a2ui) ? state.a2ui : undefined }
+      : undefined;
 
   const encoder = new EventEncoder({ accept: req.get('accept') ?? undefined });
   res.status(200);
@@ -159,6 +165,7 @@ app.get('/api/info', (_req, res) => {
 
 const staticOptions = { fallthrough: true, index: false, dotfiles: 'deny' as const };
 app.use('/core', express.static(path.join(PACKAGE_DIR, 'core'), staticOptions));
+app.use('/catalog', express.static(path.join(PACKAGE_DIR, 'catalog'), staticOptions));
 app.use('/examples', express.static(path.join(PACKAGE_DIR, 'examples'), staticOptions));
 app.use('/cre8-wc/a2ui', express.static(path.join(CRE8_WC_DIR, 'a2ui'), staticOptions));
 app.use('/cre8-wc/cdn', express.static(path.join(CRE8_WC_DIR, 'cdn'), staticOptions));

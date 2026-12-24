@@ -148,3 +148,77 @@ test('study buddy: llm result renders as cards, reveal works per question', asyn
   assert.match(root.textContent ?? '', /1 of 2 answers checked/);
   assert.deepEqual(errors, []);
 });
+
+test('express: the to-do app draws while it streams, then works once checked', async () => {
+  const { ExpressReader, assemble, catalogMap } = await import('../src/express.ts');
+  const { EXAMPLE_RESPONSE } = await import('../src/prompt.ts');
+  const { applyMessages, createSurface, surfaceToProgram } = await import('../core/a2ui-v1.js');
+
+  const root = document.createElement('div');
+  document.body.append(root);
+  const errors: string[] = [];
+  const runtime = new ProgramRuntime({ catalog, root, services: { llm: async () => ({}), http: async () => ({}) }, onError: (m: string) => errors.push(m) });
+
+  // What the page does with each streamed batch (public/app.js drawStream).
+  const surface = createSurface();
+  const counts: number[] = [];
+  let drawn = false;
+  const reader = new ExpressReader({
+    messages: (batch) => {
+      applyMessages(surface, batch);
+      const { ui, state } = surfaceToProgram(surface, catalogMap, { partial: true });
+      if (!ui) return;
+      const program = { title: 'Your app', state, derived: {}, tools: [], init: [], ui };
+      if (!drawn) {
+        runtime.load(program);
+        drawn = true;
+      } else runtime.update(program);
+      counts.push(root.querySelectorAll('*').length);
+    },
+  });
+  const layout = { first: null as Element | null };
+  for (let i = 0; i < EXAMPLE_RESPONSE.length; i += 31) {
+    reader.feed(EXAMPLE_RESPONSE.slice(i, i + 31));
+    layout.first ??= root.querySelector('cre8-layout-container');
+  }
+  reader.close();
+  assert.ok(counts.length >= 10);
+  assert.ok(counts[0] < counts.at(-1)!, 'the page grows as statements arrive');
+  assert.ok(layout.first, 'the root was on the page before the stream ended');
+
+  const out = assemble(reader);
+  assert.ok(out.ok);
+  runtime.update(out.program, { runInit: true });
+  assert.equal(root.querySelector('cre8-layout-container'), layout.first, 'the checked program updates the streamed page in place');
+
+  const items = () => root.querySelectorAll('cre8-checkbox-field-item');
+  assert.equal(items().length, 2);
+  assert.equal(root.querySelector('cre8-checkbox-field')?.getAttribute('label'), '1 task left');
+  assert.equal(root.querySelector('cre8-inline-alert'), null);
+
+  const field = root.querySelector('cre8-field')!;
+  const add = [...root.querySelectorAll('cre8-button')].find((b) => b.getAttribute('text') === 'Add')!;
+  fire(add, 'click');
+  await tick();
+  assert.match(root.querySelector('cre8-inline-alert')?.textContent ?? '', /Type a task first/);
+
+  fire(field, 'input', { value: 'Water the plants' });
+  assert.equal(runtime.state.draft, 'Water the plants', 'a bound value writes back by itself');
+  fire(add, 'click');
+  await tick();
+  assert.equal(items().length, 3);
+  assert.equal(runtime.state.draft, '');
+
+  // cre8-checkbox-field-item flips its own checked property, then fires change.
+  (items()[0] as unknown as { checked: boolean }).checked = true;
+  fire(items()[0], 'change', { detail: { name: '', value: 't1' } });
+  await tick();
+  assert.equal(runtime.state.todos[0].done, true, 'a bound checkbox writes back by itself');
+
+  const clear = [...root.querySelectorAll('cre8-button')].find((b) => b.getAttribute('text') === 'Clear finished')!;
+  fire(clear, 'click');
+  await tick();
+  assert.equal(items().length, 1);
+  assert.equal(root.querySelector('cre8-checkbox-field')?.getAttribute('label'), '1 task left');
+  assert.deepEqual(errors, []);
+});

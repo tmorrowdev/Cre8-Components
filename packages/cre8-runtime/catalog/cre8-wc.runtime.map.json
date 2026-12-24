@@ -1,0 +1,1303 @@
+{
+  "catalogId": "https://cre8.dev/a2ui/v1_0/catalogs/cre8-wc/3.0.1",
+  "nativeEvents": {
+    "on_click": "click",
+    "on_keydown": "keydown",
+    "on_focus": "focus",
+    "on_blur": "blur",
+    "on_input": "input",
+    "on_change": "change",
+    "on_submit": "submit"
+  },
+  "components": {
+    "Cre8Button": {
+      "tag": "cre8-button",
+      "props": {
+        "text": "text",
+        "variant": "variant",
+        "neutral": "neutral",
+        "inverse": "inverse",
+        "href": "href",
+        "target": "target",
+        "rel": "rel",
+        "svg": "svg",
+        "size": "size",
+        "loading": "loading",
+        "type": "type",
+        "name": "name",
+        "disabled": "disabled",
+        "required": "required",
+        "value": "value",
+        "iconName": "iconName",
+        "iconRotateDegree": "iconRotateDegree",
+        "iconFlipDirection": "iconFlipDirection",
+        "iconPosition": "iconPosition",
+        "hideText": "hideText",
+        "fullWidth": "fullWidth",
+        "loadingComplete": "loadingComplete",
+        "ariaLive": "ariaLive",
+        "splitButtonType": "splitButtonType",
+        "buttonAriaExpanded": "buttonAriaExpanded",
+        "isError": "isError",
+        "isSuccess": "isSuccess"
+      },
+      "slots": {
+        "slot_before": "before",
+        "slot_after": "after"
+      },
+      "events": {},
+      "children": false
+    },
+    "Cre8ButtonGroup": {
+      "tag": "cre8-button-group",
+      "props": {
+        "orientation": "orientation",
+        "gap": "gap",
+        "fullWidth": "fullWidth"
+      },
+      "slots": {},
+      "events": {},
+      "children": true
+    },
+    "Cre8DangerButton": {
+      "tag": "cre8-danger-button",
+      "props": {
+        "text": "text",
+        "variant": "variant",
+        "href": "href",
+        "target": "target",
+        "rel": "rel",
+        "svg": "svg",
+        "size": "size",
+        "loading": "loading",
+        "inverted": "inverted",
+        "type": "type",
+        "name": "name",
+        "disabled": "disabled",
+        "required": "required",
+        "value": "value",
+        "iconRotateDegree": "iconRotateDegree",
+        "iconFlipDirection": "iconFlipDirection",
+        "iconPosition": "iconPosition",
+        "hideText": "hideText",
+        "fullWidth": "fullWidth",
+        "loadingComplete": "loadingComplete",
+        "ariaLive": "ariaLive",
+        "buttonAriaExpanded": "buttonAriaExpanded",
+        "isError": "isError",
+        "isSuccess": "isSuccess"
+      },
+      "slots": {},
+      "events": {},
+      "children": false
+    },
+    "Cre8SplitButton": {
+      "tag": "cre8-split-button",
+      "props": {
+        "disabled": "disabled",
+        "size": "size",
+        "buttonText": "buttonText"
+      },
+      "slots": {},
+      "events": {
+        "on_split_button_text_click": "split-button-text-click",
+        "on_split_button_dropdown_click": "split-button-dropdown-click"
+      },
+      "children": true
+    },
+    "Cre8Chart": {
+      "tag": "cre8-chart",
+      "props": {
+        "type": "type",
+        "width": "width",
+        "height": "height",
+        "maintainAspectRatio": "maintain-aspect-ratio",
+        "responsive": "responsive",
+        "loading": "loading",
+        "ariaLabel": "aria-label",
+        "showLegend": "show-legend",
+        "legendPosition": "legend-position",
+        "enableAnimation": "enable-animation",
+        "animationDuration": "animation-duration",
+        "data": "data",
+        "options": "options",
+        "colors": "colors"
+      },
+      "slots": {},
+      "events": {
+        "on_chart_click": "chart-click",
+        "on_chart_hover": "chart-hover",
+        "on_chart_ready": "chart-ready"
+      },
+      "children": false
+    },
+    "Cre8List": {
+      "tag": "cre8-list",
+      "props": {
+        "variant": "variant",
+        "spacing": "spacing",
+        "items": "items"
+      },
+      "slots": {},
+      "events": {},
+      "children": true
+    },
+    "Cre8ListItem": {
+      "tag": "cre8-list-item",
+      "props": {},
+      "slots": {},
+      "events": {},
+      "children": true
+    },
+    "Cre8RemoveTag": {
+      "tag": "cre8-remove-tag",
+      "props": {
+        "text": "text",
+        "color": "color",
+        "shape": "shape",
+        "disabled": "disabled"
+      },
+      "slots": {},
+      "events": {
+        "on_remove_tag_click": "remove-tag-click"
+      },
+      "children": false
+    },
+    "Cre8Table": {
+      "tag": "cre8-table",
+      "props": {
+        "columns": "columns",
+        "rows": "rows",
+        "caption": "caption",
+        "behavior": "behavior",
+        "variant": "variant",
+        "isHoverable": "isHoverable"
+      },
+      "slots": {},
+      "events": {},
+      "children": true
+    },
+    "Cre8TableBody": {
+      "tag": "cre8-table-body",
+      "props": {},
+      "slots": {},
+      "events": {},
+      "children": true
+    },
+    "Cre8TableCell": {
+      "tag": "cre8-table-cell",
+      "props": {
+        "colspan": "colspan",
+        "variant": "variant",
+        "dataHeader": "dataHeader"
+      },
+      "slots": {},
+      "events": {},
+      "children": true
+    },
+    "Cre8TableHeader": {
+      "tag": "cre8-table-header",
+      "props": {},
+      "slots": {},
+      "events": {},
+      "children": true
+    },
+    "Cre8TableHeaderCell": {
+      "tag": "cre8-table-header-cell",
+      "props": {
+        "colspan": "colspan",
+        "width": "width"
+      },
+      "slots": {},
+      "events": {},
+      "children": true
+    },
+    "Cre8TableObject": {
+      "tag": "cre8-table-object",
+      "props": {},
+      "slots": {
+        "slot_default": "default",
+        "slot_header": "header",
+        "slot_footer": "footer"
+      },
+      "events": {},
+      "children": false
+    },
+    "Cre8TableRow": {
+      "tag": "cre8-table-row",
+      "props": {
+        "variant": "variant",
+        "isExpanded": "isExpanded",
+        "isExpandable": "isExpandable",
+        "expandedButtonText": "expandedButtonText",
+        "collapsedButtonText": "collapsedButtonText"
+      },
+      "slots": {
+        "slot_default": "default",
+        "slot_expandableContent": "expandableContent"
+      },
+      "events": {},
+      "children": false
+    },
+    "Cre8Tag": {
+      "tag": "cre8-tag",
+      "props": {
+        "text": "text",
+        "variant": "variant",
+        "shape": "shape",
+        "type": "type",
+        "name": "name",
+        "disabled": "disabled",
+        "required": "required",
+        "value": "value",
+        "isDisabled": "isDisabled",
+        "isSelected": "isSelected",
+        "fieldId": "fieldId",
+        "isError": "isError",
+        "isSuccess": "isSuccess"
+      },
+      "slots": {},
+      "events": {},
+      "children": false
+    },
+    "Cre8TagList": {
+      "tag": "cre8-tag-list",
+      "props": {
+        "label": "label",
+        "tags": "tags",
+        "fieldId": "fieldId"
+      },
+      "slots": {},
+      "events": {},
+      "children": true
+    },
+    "Cre8Accordion": {
+      "tag": "cre8-accordion",
+      "props": {
+        "items": "items",
+        "borderType": "borderType",
+        "hasDivider": "hasDivider"
+      },
+      "slots": {},
+      "events": {},
+      "children": true
+    },
+    "Cre8AccordionItem": {
+      "tag": "cre8-accordion-item",
+      "props": {
+        "size": "size",
+        "heading": "heading",
+        "isActive": "isActive",
+        "iconBefore": "iconBefore",
+        "tertiaryIcon": "tertiaryIcon",
+        "headingTagVariant": "headingTagVariant",
+        "brandHeader": "brandHeader",
+        "accordionItemId": "accordionItemId"
+      },
+      "slots": {
+        "slot_default": "default",
+        "slot_heading": "heading"
+      },
+      "events": {},
+      "children": false
+    },
+    "Cre8Dropdown": {
+      "tag": "cre8-dropdown",
+      "props": {
+        "items": "items",
+        "buttonText": "buttonText",
+        "maxHeight": "maxHeight",
+        "dropdownWithLink": "dropdownWithLink"
+      },
+      "slots": {},
+      "events": {},
+      "children": true
+    },
+    "Cre8DropdownItem": {
+      "tag": "cre8-dropdown-item",
+      "props": {
+        "ariaLabel": "ariaLabel"
+      },
+      "slots": {},
+      "events": {
+        "on_dropdown_item_select": "dropdown-item-select"
+      },
+      "children": true
+    },
+    "Cre8Modal": {
+      "tag": "cre8-modal",
+      "props": {
+        "status": "status",
+        "isActive": "isActive",
+        "utilityModalTitle": "utilityModalTitle",
+        "notDismissible": "notDismissible",
+        "closeButtonText": "closeButtonText",
+        "closeButtonIcon": "closeButtonIcon",
+        "ariaLabel": "ariaLabel",
+        "mapStatusToIconModal": "mapStatusToIconModal"
+      },
+      "slots": {
+        "slot_default": "default",
+        "slot_header": "header",
+        "slot_footer": "footer"
+      },
+      "events": {
+        "on_modal_close": "modal-close"
+      },
+      "children": false
+    },
+    "Cre8Popover": {
+      "tag": "cre8-popover",
+      "props": {
+        "heading": "heading",
+        "position": "position",
+        "isVisibleOnScroll": "isVisibleOnScroll",
+        "isDynamic": "isDynamic",
+        "isActiveDynamic": "isActiveDynamic",
+        "isActive": "isActive",
+        "isRTL": "isRTL",
+        "handleOnClickOutside": "handleOnClickOutside",
+        "removeActiveOnScroll": "removeActiveOnScroll",
+        "removeActive": "removeActive"
+      },
+      "slots": {
+        "slot_default": "default",
+        "slot_trigger": "trigger",
+        "slot_header": "header",
+        "slot_footer": "footer"
+      },
+      "events": {
+        "on_popover_open": "popover-open",
+        "on_popover_close": "popover-close"
+      },
+      "children": false
+    },
+    "Cre8Submenu": {
+      "tag": "cre8-submenu",
+      "props": {},
+      "slots": {},
+      "events": {},
+      "children": true
+    },
+    "Cre8SubmenuItem": {
+      "tag": "cre8-submenu-item",
+      "props": {
+        "href": "href"
+      },
+      "slots": {},
+      "events": {},
+      "children": true
+    },
+    "Cre8Tooltip": {
+      "tag": "cre8-tooltip",
+      "props": {
+        "position": "position",
+        "knockout": "knockout",
+        "svg": "svg",
+        "isDynamic": "isDynamic",
+        "isActiveDynamic": "isActiveDynamic",
+        "isActive": "isActive",
+        "ariaDescribes": "ariaDescribes",
+        "iconRotateDegree": "iconRotateDegree",
+        "iconFlipDirection": "iconFlipDirection",
+        "isRTL": "isRTL",
+        "removeActive": "removeActive"
+      },
+      "slots": {
+        "slot_default": "default",
+        "slot_trigger": "trigger"
+      },
+      "events": {
+        "on_tooltip_open": "tooltip-open",
+        "on_tooltip_close": "tooltip-close"
+      },
+      "children": false
+    },
+    "Cre8Alert": {
+      "tag": "cre8-alert",
+      "props": {
+        "status": "status",
+        "variant": "variant",
+        "emphasis": "emphasis",
+        "dismissed": "dismissed",
+        "iconAlert": "iconAlert",
+        "iconTitle": "iconTitle",
+        "headerText": "headerText",
+        "ctaBody": "ctaBody",
+        "notDismissible": "notDismissible"
+      },
+      "slots": {
+        "slot_default": "default",
+        "slot_cta": "cta"
+      },
+      "events": {},
+      "children": false
+    },
+    "Cre8Badge": {
+      "tag": "cre8-badge",
+      "props": {
+        "text": "text",
+        "status": "status",
+        "variant": "variant",
+        "svg": "svg"
+      },
+      "slots": {},
+      "events": {},
+      "children": false
+    },
+    "Cre8InlineAlert": {
+      "tag": "cre8-inline-alert",
+      "props": {
+        "variant": "variant",
+        "status": "status",
+        "iconName": "iconName",
+        "fullWidth": "fullWidth",
+        "iconTitle": "iconTitle"
+      },
+      "slots": {},
+      "events": {},
+      "children": true
+    },
+    "Cre8LoadingSpinner": {
+      "tag": "cre8-loading-spinner",
+      "props": {
+        "determinate": "determinate",
+        "inverse": "inverse",
+        "neutral": "neutral",
+        "label": "label",
+        "progress": "progress",
+        "size": "size",
+        "buttonVariant": "buttonVariant"
+      },
+      "slots": {},
+      "events": {},
+      "children": false
+    },
+    "Cre8PercentBar": {
+      "tag": "cre8-percent-bar",
+      "props": {
+        "value": "value",
+        "max": "max",
+        "disableActionLeft": "disableActionLeft"
+      },
+      "slots": {},
+      "events": {
+        "on_percent_bar_left_action_click": "percent-bar-left-action-click"
+      },
+      "children": false
+    },
+    "Cre8ProgressMeter": {
+      "tag": "cre8-progress-meter",
+      "props": {
+        "status": "status",
+        "knockout": "knockout",
+        "max": "max",
+        "value": "value",
+        "name": "name",
+        "label": "label",
+        "fieldId": "fieldId"
+      },
+      "slots": {},
+      "events": {},
+      "children": false
+    },
+    "Cre8ProgressSteps": {
+      "tag": "cre8-progress-steps",
+      "props": {
+        "steps": "steps"
+      },
+      "slots": {},
+      "events": {},
+      "children": true
+    },
+    "Cre8ProgressStepsItem": {
+      "tag": "cre8-progress-steps-item",
+      "props": {
+        "state": "state",
+        "message": "message",
+        "name": "name",
+        "svg": "svg"
+      },
+      "slots": {},
+      "events": {},
+      "children": true
+    },
+    "Cre8SkeletonLoader": {
+      "tag": "cre8-skeleton-loader",
+      "props": {
+        "variant": "variant",
+        "height": "height",
+        "width": "width"
+      },
+      "slots": {},
+      "events": {},
+      "children": false
+    },
+    "Cre8CheckboxField": {
+      "tag": "cre8-checkbox-field",
+      "props": {
+        "label": "label",
+        "items": "items",
+        "name": "name",
+        "fieldNote": "fieldNote",
+        "ariaDescribedBy": "ariaDescribedBy",
+        "fieldNoteIconName": "fieldNoteIconName",
+        "fieldNoteKnockout": "fieldNoteKnockout",
+        "fieldNoteIsSuccess": "fieldNoteIsSuccess",
+        "fieldNoteIsError": "fieldNoteIsError"
+      },
+      "slots": {},
+      "events": {},
+      "children": true
+    },
+    "Cre8CheckboxFieldItem": {
+      "tag": "cre8-checkbox-field-item",
+      "props": {
+        "label": "label",
+        "checked": "checked",
+        "name": "name",
+        "disabled": "disabled",
+        "required": "required",
+        "value": "value",
+        "errorText": "errorText",
+        "errorNote": "errorNote",
+        "successText": "successText",
+        "successNote": "successNote",
+        "fieldId": "fieldId",
+        "fieldNote": "fieldNote",
+        "ariaDescribedBy": "ariaDescribedBy",
+        "validationAriaDescribedBy": "validationAriaDescribedBy",
+        "fieldNoteIconName": "fieldNoteIconName",
+        "isError": "isError",
+        "isSuccess": "isSuccess",
+        "type": "type"
+      },
+      "slots": {
+        "slot_fieldNote": "fieldNote"
+      },
+      "events": {},
+      "children": false
+    },
+    "Cre8DatePicker": {
+      "tag": "cre8-date-picker",
+      "props": {
+        "autocomplete": "autocomplete",
+        "pattern": "pattern",
+        "placeholder": "placeholder",
+        "label": "label",
+        "max": "max",
+        "min": "min",
+        "maxlength": "maxlength",
+        "readonly": "readonly",
+        "type": "type",
+        "name": "name",
+        "disabled": "disabled",
+        "required": "required",
+        "value": "value",
+        "hasShortcuts": "hasShortcuts",
+        "fieldId": "fieldId",
+        "fieldNote": "fieldNote",
+        "ariaLive": "ariaLive",
+        "ariaDescribedBy": "ariaDescribedBy",
+        "errorText": "errorText",
+        "errorNote": "errorNote",
+        "validationAriaDescribedBy": "validationAriaDescribedBy",
+        "successText": "successText",
+        "successNote": "successNote",
+        "isError": "isError",
+        "isSuccess": "isSuccess"
+      },
+      "slots": {
+        "slot_fieldNote": "fieldNote"
+      },
+      "events": {},
+      "children": false
+    },
+    "Cre8Field": {
+      "tag": "cre8-field",
+      "props": {
+        "autocomplete": "autocomplete",
+        "pattern": "pattern",
+        "placeholder": "placeholder",
+        "label": "label",
+        "max": "max",
+        "min": "min",
+        "maxlength": "maxlength",
+        "readonly": "readonly",
+        "type": "type",
+        "name": "name",
+        "disabled": "disabled",
+        "required": "required",
+        "value": "value",
+        "fieldId": "fieldId",
+        "fieldNote": "fieldNote",
+        "ariaLive": "ariaLive",
+        "ariaDescribedBy": "ariaDescribedBy",
+        "errorText": "errorText",
+        "errorNote": "errorNote",
+        "validationAriaDescribedBy": "validationAriaDescribedBy",
+        "successText": "successText",
+        "successNote": "successNote",
+        "isError": "isError",
+        "isSuccess": "isSuccess"
+      },
+      "slots": {
+        "slot_fieldNote": "fieldNote"
+      },
+      "events": {},
+      "children": false
+    },
+    "Cre8FieldNote": {
+      "tag": "cre8-field-note",
+      "props": {
+        "isError": "isError",
+        "isSuccess": "isSuccess",
+        "iconName": "iconName"
+      },
+      "slots": {},
+      "events": {},
+      "children": true
+    },
+    "Cre8Form": {
+      "tag": "cre8-form",
+      "props": {
+        "novalidate": "novalidate",
+        "disabled": "disabled",
+        "controls": "controls",
+        "values": "values"
+      },
+      "slots": {},
+      "events": {
+        "on_form_submit": "form-submit",
+        "on_form_reset": "form-reset",
+        "on_form_invalid": "form-invalid"
+      },
+      "children": true
+    },
+    "Cre8MultiSelect": {
+      "tag": "cre8-multi-select",
+      "props": {
+        "items": "items",
+        "label": "label",
+        "disabled": "disabled",
+        "preselectedItems": "preselectedItems",
+        "fieldId": "fieldId",
+        "fieldNote": "fieldNote",
+        "ariaDescribedBy": "ariaDescribedBy",
+        "validationAriaDescribedBy": "validationAriaDescribedBy",
+        "isError": "isError",
+        "errorNote": "errorNote",
+        "isSuccess": "isSuccess",
+        "successNote": "successNote"
+      },
+      "slots": {
+        "slot_fieldNote": "fieldNote"
+      },
+      "events": {
+        "on_multi_select_change": "multi-select-change"
+      },
+      "children": false
+    },
+    "Cre8RadioField": {
+      "tag": "cre8-radio-field",
+      "props": {
+        "label": "label",
+        "items": "items",
+        "name": "name",
+        "fieldNote": "fieldNote",
+        "ariaDescribedBy": "ariaDescribedBy",
+        "fieldNoteIconName": "fieldNoteIconName",
+        "fieldNoteKnockout": "fieldNoteKnockout",
+        "isSuccess": "isSuccess",
+        "isError": "isError"
+      },
+      "slots": {},
+      "events": {},
+      "children": true
+    },
+    "Cre8RadioFieldItem": {
+      "tag": "cre8-radio-field-item",
+      "props": {
+        "checked": "checked",
+        "label": "label",
+        "name": "name",
+        "disabled": "disabled",
+        "required": "required",
+        "value": "value",
+        "ariaDescribedBy": "ariaDescribedBy",
+        "fieldId": "fieldId",
+        "fieldNote": "fieldNote",
+        "fieldNoteIconName": "fieldNoteIconName",
+        "fieldNoteKnockout": "fieldNoteKnockout",
+        "fieldNoteIsError": "fieldNoteIsError",
+        "isError": "isError",
+        "isSuccess": "isSuccess",
+        "type": "type"
+      },
+      "slots": {},
+      "events": {},
+      "children": false
+    },
+    "Cre8Select": {
+      "tag": "cre8-select",
+      "props": {
+        "items": "items",
+        "label": "label",
+        "name": "name",
+        "disabled": "disabled",
+        "required": "required",
+        "value": "value",
+        "fieldId": "fieldId",
+        "fieldNote": "fieldNote",
+        "ariaDescribedBy": "ariaDescribedBy",
+        "validationAriaDescribedBy": "validationAriaDescribedBy",
+        "errorNote": "errorNote",
+        "successNote": "successNote",
+        "isError": "isError",
+        "isSuccess": "isSuccess",
+        "type": "type"
+      },
+      "slots": {
+        "slot_fieldNote": "fieldNote"
+      },
+      "events": {},
+      "children": false
+    },
+    "Cre8SelectTile": {
+      "tag": "cre8-select-tile",
+      "props": {
+        "variant": "variant",
+        "align": "align",
+        "checked": "checked",
+        "type": "type",
+        "name": "name",
+        "disabled": "disabled",
+        "required": "required",
+        "value": "value",
+        "variantBreakToVertical": "variantBreakToVertical",
+        "checkPosition": "checkPosition",
+        "radioVariant": "radioVariant",
+        "fieldId": "fieldId",
+        "isError": "isError",
+        "isSuccess": "isSuccess",
+        "defaultChecked": "defaultChecked"
+      },
+      "slots": {
+        "slot_default": "default",
+        "slot_header": "header",
+        "slot_footer": "footer",
+        "slot_title": "title",
+        "slot_body": "body"
+      },
+      "events": {},
+      "children": false
+    },
+    "Cre8SelectTileList": {
+      "tag": "cre8-select-tile-list",
+      "props": {
+        "variant": "variant",
+        "label": "label",
+        "fieldNote": "fieldNote",
+        "ariaDescribedBy": "ariaDescribedBy",
+        "fieldNoteIconName": "fieldNoteIconName",
+        "fieldNoteKnockout": "fieldNoteKnockout",
+        "fieldNoteIsSuccess": "fieldNoteIsSuccess",
+        "fieldNoteIsError": "fieldNoteIsError"
+      },
+      "slots": {},
+      "events": {},
+      "children": true
+    },
+    "Cre8Band": {
+      "tag": "cre8-band",
+      "props": {
+        "variant": "variant",
+        "fullHeight": "fullHeight"
+      },
+      "slots": {},
+      "events": {},
+      "children": true
+    },
+    "Cre8Card": {
+      "tag": "cre8-card",
+      "props": {
+        "variant": "variant",
+        "align": "align",
+        "fullHeight": "fullHeight"
+      },
+      "slots": {
+        "slot_default": "default",
+        "slot_header": "header",
+        "slot_footer": "footer"
+      },
+      "events": {},
+      "children": false
+    },
+    "Cre8Container": {
+      "tag": "cre8-container",
+      "props": {
+        "type": "type",
+        "name": "name"
+      },
+      "slots": {},
+      "events": {},
+      "children": true
+    },
+    "Cre8ContainerGrid": {
+      "tag": "cre8-container-grid",
+      "props": {
+        "variant": "variant",
+        "gap": "gap",
+        "break": "break"
+      },
+      "slots": {},
+      "events": {},
+      "children": true
+    },
+    "Cre8Divider": {
+      "tag": "cre8-divider",
+      "props": {
+        "variant": "variant",
+        "status": "status"
+      },
+      "slots": {},
+      "events": {},
+      "children": false
+    },
+    "Cre8Grid": {
+      "tag": "cre8-grid",
+      "props": {
+        "variant": "variant",
+        "gap": "gap",
+        "break": "break"
+      },
+      "slots": {},
+      "events": {},
+      "children": true
+    },
+    "Cre8GridItem": {
+      "tag": "cre8-grid-item",
+      "props": {
+        "fullHeight": "fullHeight"
+      },
+      "slots": {},
+      "events": {},
+      "children": true
+    },
+    "Cre8Hero": {
+      "tag": "cre8-hero",
+      "props": {
+        "align": "align",
+        "imgSrc": "imgSrc",
+        "imgAlt": "imgAlt",
+        "hasOverlay": "hasOverlay"
+      },
+      "slots": {},
+      "events": {},
+      "children": true
+    },
+    "Cre8Layout": {
+      "tag": "cre8-layout",
+      "props": {
+        "variant": "variant"
+      },
+      "slots": {},
+      "events": {},
+      "children": true
+    },
+    "Cre8LayoutContainer": {
+      "tag": "cre8-layout-container",
+      "props": {
+        "fullHeight": "fullHeight"
+      },
+      "slots": {},
+      "events": {},
+      "children": true
+    },
+    "Cre8LayoutSection": {
+      "tag": "cre8-layout-section",
+      "props": {
+        "behavior": "behavior",
+        "top": "top",
+        "fullHeight": "fullHeight"
+      },
+      "slots": {},
+      "events": {},
+      "children": true
+    },
+    "Cre8LinelengthContainer": {
+      "tag": "cre8-linelength-container",
+      "props": {},
+      "slots": {},
+      "events": {},
+      "children": true
+    },
+    "Cre8Main": {
+      "tag": "cre8-main",
+      "props": {
+        "fullHeight": "fullHeight"
+      },
+      "slots": {},
+      "events": {},
+      "children": true
+    },
+    "Cre8Section": {
+      "tag": "cre8-section",
+      "props": {
+        "headline": "headline"
+      },
+      "slots": {
+        "slot_default": "default",
+        "slot_header": "header"
+      },
+      "events": {},
+      "children": false
+    },
+    "Cre8Feature": {
+      "tag": "cre8-feature",
+      "props": {
+        "inverted": "inverted",
+        "imgSrc": "imgSrc",
+        "imgAlt": "imgAlt",
+        "aspectRatio": "aspectRatio"
+      },
+      "slots": {},
+      "events": {},
+      "children": true
+    },
+    "Cre8PageHeader": {
+      "tag": "cre8-page-header",
+      "props": {
+        "heading": "heading"
+      },
+      "slots": {
+        "slot_default": "default",
+        "slot_titleAfter": "titleAfter"
+      },
+      "events": {},
+      "children": false
+    },
+    "Cre8Icon": {
+      "tag": "cre8-icon",
+      "props": {
+        "focusable": "focusable",
+        "name": "name",
+        "svg": "svg",
+        "iconUrl": "iconUrl",
+        "iconTitle": "iconTitle"
+      },
+      "slots": {},
+      "events": {},
+      "children": false
+    },
+    "Cre8Logo": {
+      "tag": "cre8-logo",
+      "props": {
+        "href": "href"
+      },
+      "slots": {},
+      "events": {},
+      "children": true
+    },
+    "Cre8Breadcrumbs": {
+      "tag": "cre8-breadcrumbs",
+      "props": {
+        "items": "items",
+        "navAriaLabel": "navAriaLabel"
+      },
+      "slots": {},
+      "events": {},
+      "children": true
+    },
+    "Cre8BreadcrumbsItem": {
+      "tag": "cre8-breadcrumbs-item",
+      "props": {},
+      "slots": {},
+      "events": {},
+      "children": true
+    },
+    "Cre8Footer": {
+      "tag": "cre8-footer",
+      "props": {},
+      "slots": {
+        "slot_default": "default",
+        "slot_top": "top",
+        "slot_bottom": "bottom"
+      },
+      "events": {},
+      "children": false
+    },
+    "Cre8GlobalNav": {
+      "tag": "cre8-global-nav",
+      "props": {
+        "inverted": "inverted",
+        "behavior": "behavior",
+        "navAriaLabel": "navAriaLabel"
+      },
+      "slots": {},
+      "events": {},
+      "children": true
+    },
+    "Cre8GlobalNavItem": {
+      "tag": "cre8-global-nav-item",
+      "props": {
+        "text": "text",
+        "href": "href",
+        "iconName": "iconName",
+        "megaMenu": "megaMenu",
+        "isActive": "isActive"
+      },
+      "slots": {
+        "slot_default": "default",
+        "slot_itemBefore": "itemBefore",
+        "slot_itemAfter": "itemAfter"
+      },
+      "events": {},
+      "children": false
+    },
+    "Cre8Header": {
+      "tag": "cre8-header",
+      "props": {
+        "isActive": "isActive"
+      },
+      "slots": {
+        "slot_default": "default",
+        "slot_top": "top",
+        "slot_bottom": "bottom"
+      },
+      "events": {},
+      "children": false
+    },
+    "Cre8Link": {
+      "tag": "cre8-link",
+      "props": {
+        "href": "href",
+        "rel": "rel",
+        "target": "target",
+        "svg": "svg",
+        "size": "size",
+        "inverted": "inverted",
+        "iconName": "iconName",
+        "iconRotateDegree": "iconRotateDegree",
+        "iconFlipDirection": "iconFlipDirection",
+        "iconPosition": "iconPosition",
+        "ctaIcon": "ctaIcon",
+        "ctaLink": "ctaLink",
+        "noUnderline": "noUnderline"
+      },
+      "slots": {
+        "slot_default": "default",
+        "slot_badge": "badge"
+      },
+      "events": {},
+      "children": false
+    },
+    "Cre8LinkList": {
+      "tag": "cre8-link-list",
+      "props": {
+        "behavior": "behavior",
+        "inverted": "inverted",
+        "size": "size",
+        "spacing": "spacing",
+        "variant": "variant",
+        "items": "items"
+      },
+      "slots": {},
+      "events": {},
+      "children": true
+    },
+    "Cre8LinkListItem": {
+      "tag": "cre8-link-list-item",
+      "props": {
+        "text": "text",
+        "href": "href",
+        "isActive": "isActive"
+      },
+      "slots": {
+        "slot_default": "default",
+        "slot_itemBefore": "itemBefore",
+        "slot_itemAfter": "itemAfter"
+      },
+      "events": {},
+      "children": false
+    },
+    "Cre8NavContainer": {
+      "tag": "cre8-nav-container",
+      "props": {},
+      "slots": {},
+      "events": {},
+      "children": true
+    },
+    "Cre8Pagination": {
+      "tag": "cre8-pagination",
+      "props": {
+        "display": "display",
+        "totalResults": "totalResults",
+        "pageSize": "pageSize",
+        "visiblePages": "visiblePages",
+        "hideLastAndFirstButtons": "hideLastAndFirstButtons",
+        "currentPage": "currentPage"
+      },
+      "slots": {},
+      "events": {
+        "on_pagination_change": "pagination-change"
+      },
+      "children": true
+    },
+    "Cre8PrimaryNav": {
+      "tag": "cre8-primary-nav",
+      "props": {
+        "inverted": "inverted",
+        "behavior": "behavior",
+        "navAriaLabel": "navAriaLabel"
+      },
+      "slots": {},
+      "events": {},
+      "children": true
+    },
+    "Cre8PrimaryNavItem": {
+      "tag": "cre8-primary-nav-item",
+      "props": {
+        "text": "text",
+        "href": "href",
+        "iconName": "iconName",
+        "megaMenu": "megaMenu",
+        "isActive": "isActive"
+      },
+      "slots": {
+        "slot_default": "default",
+        "slot_itemBefore": "itemBefore",
+        "slot_itemAfter": "itemAfter"
+      },
+      "events": {},
+      "children": false
+    },
+    "Cre8Tab": {
+      "tag": "cre8-tab",
+      "props": {
+        "size": "size",
+        "index": "index",
+        "isActive": "isActive",
+        "ariaLabelledBy": "ariaLabelledBy"
+      },
+      "slots": {},
+      "events": {
+        "on_tab_select": "tab-select"
+      },
+      "children": true
+    },
+    "Cre8TabPanel": {
+      "tag": "cre8-tab-panel",
+      "props": {
+        "index": "index",
+        "skipFocusOnPanel": "skipFocusOnPanel",
+        "isActive": "isActive"
+      },
+      "slots": {},
+      "events": {},
+      "children": true
+    },
+    "Cre8Tabs": {
+      "tag": "cre8-tabs",
+      "props": {
+        "size": "size",
+        "items": "items",
+        "fullWidth": "fullWidth",
+        "activeIndex": "activeIndex",
+        "isStart": "isStart",
+        "isEnd": "isEnd",
+        "activeTab": "activeTab",
+        "isRTL": "isRTL",
+        "tabId": "tabId"
+      },
+      "slots": {
+        "slot_default": "default",
+        "slot_panel": "panel"
+      },
+      "events": {
+        "on_tab_change": "tab-change"
+      },
+      "children": false
+    },
+    "Cre8TertiaryNav": {
+      "tag": "cre8-tertiary-nav",
+      "props": {
+        "fullWidth": "fullWidth",
+        "navAriaLabel": "navAriaLabel"
+      },
+      "slots": {},
+      "events": {},
+      "children": true
+    },
+    "Cre8TertiaryNavItem": {
+      "tag": "cre8-tertiary-nav-item",
+      "props": {
+        "href": "href",
+        "isCurrent": "isCurrent"
+      },
+      "slots": {},
+      "events": {},
+      "children": true
+    },
+    "Cre8UtilityNav": {
+      "tag": "cre8-utility-nav",
+      "props": {
+        "inverted": "inverted",
+        "navAriaLabel": "navAriaLabel"
+      },
+      "slots": {},
+      "events": {},
+      "children": true
+    },
+    "Cre8UtilityNavItem": {
+      "tag": "cre8-utility-nav-item",
+      "props": {
+        "href": "href",
+        "text": "text",
+        "hideText": "hideText",
+        "iconName": "iconName",
+        "iconPosition": "iconPosition"
+      },
+      "slots": {},
+      "events": {},
+      "children": false
+    },
+    "Cre8Heading": {
+      "tag": "cre8-heading",
+      "props": {
+        "type": "type",
+        "inverted": "inverted",
+        "tagVariant": "tagVariant",
+        "brandColor": "brandColor"
+      },
+      "slots": {},
+      "events": {},
+      "children": true
+    },
+    "Cre8TextLink": {
+      "tag": "cre8-text-link",
+      "props": {
+        "href": "href",
+        "variant": "variant",
+        "size": "size",
+        "inverted": "inverted"
+      },
+      "slots": {
+        "slot_default": "default",
+        "slot_linkAfter": "linkAfter"
+      },
+      "events": {},
+      "children": false
+    },
+    "Cre8TextPassage": {
+      "tag": "cre8-text-passage",
+      "props": {
+        "inverted": "inverted",
+        "size": "size"
+      },
+      "slots": {},
+      "events": {},
+      "children": true
+    }
+  }
+}

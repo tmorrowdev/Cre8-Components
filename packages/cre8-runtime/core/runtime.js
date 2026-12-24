@@ -65,6 +65,25 @@ export class ProgramRuntime {
     for (const name of program.init ?? []) void this.run(name, {});
   }
 
+  /**
+   * Swap in a new version of the program without remounting: the live surface
+   * is diffed to the new ui, so a field keeps its focus while the rest of the
+   * app streams in around it.
+   * @param {Program} program @param {{ runInit?: boolean }} [options]
+   */
+  update(program, options = {}) {
+    if (!this.model) {
+      if (!options.runInit) this.load({ ...program, init: [] });
+      else this.load(program);
+      return;
+    }
+    this.program = program;
+    this.state = JSON.parse(JSON.stringify(program.state ?? {}));
+    if (program.title && this.model.title !== program.title) this.model.title = program.title;
+    this.commit();
+    if (options.runInit) for (const name of program.init ?? []) void this.run(name, {});
+  }
+
   /** Re-derive, re-expand, diff, patch. */
   commit() {
     if (!this.program || !this.model) return;
@@ -101,19 +120,25 @@ export class ProgramRuntime {
   onEvent(evt) {
     const { name, itemPath, index } = parseHandler(evt.handler);
     const value = eventValue(evt);
-    /** @type {Partial<import('./expr.js').Scope>} */
-    const scope = itemPath ? { item: pointerGet(this.state, itemPath), itemPath, index, event: value } : { event: value };
+    // "set:/draft+search" writes the value, then runs the search tool.
+    void this.runHandlers(name.split('+'), itemPath, index, value);
+  }
 
-    if (name.startsWith('set:')) {
+  /** @param {string[]} names @param {string | undefined} itemPath @param {number | undefined} index @param {unknown} value */
+  async runHandlers(names, itemPath, index, value) {
+    for (const name of names) {
+      /** @type {Partial<import('./expr.js').Scope>} */
+      const scope = itemPath ? { item: pointerGet(this.state, itemPath), itemPath, index, event: value } : { event: value };
       try {
-        pointerSet(this.state, resolvePath(name.slice(4), { ...scope, state: this.state }), value);
-        this.commit();
+        if (name.startsWith('set:')) {
+          pointerSet(this.state, resolvePath(name.slice(4), { ...scope, state: this.state }), value);
+          this.commit();
+        } else await this.run(name, scope);
       } catch (error) {
         this.options.onError?.(/** @type {Error} */ (error).message);
+        return;
       }
-      return;
     }
-    void this.run(name, scope).catch((error) => this.options.onError?.(error.message));
   }
 }
 

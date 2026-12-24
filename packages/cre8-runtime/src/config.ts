@@ -21,5 +21,5 @@ export const BUILD_EFFORT = (process.env.CRE8_RUNTIME_EFFORT ?? 'high') as 'low'
 export const TOOL_MODEL = process.env.CRE8_RUNTIME_TOOL_MODEL ?? BUILD_MODEL;
 export const TOOL_EFFORT = (process.env.CRE8_RUNTIME_TOOL_EFFORT ?? 'low') as 'low' | 'medium' | 'high' | 'xhigh' | 'max';
 
-/** How many submit_program attempts before giving up. */
-export const MAX_TURNS = 10;
+/** How many times Claude may write the app (the first try plus repairs). */
+export const MAX_TURNS = 4;
