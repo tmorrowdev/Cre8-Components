@@ -253,3 +253,30 @@ test('an item replaced in a branch is still the item afterwards', async () => {
   await runtime.run('go', { item: 'b', itemPath: '/xs/1', index: 1 });
   assert.deepEqual(runtime.state.xs, ['a', 'y']);
 });
+
+// ── names ─────────────────────────────────────────────────────────────────
+
+const pressed = (program: any, text: string) => {
+  const find = (n: any): any => (!n || typeof n !== 'object' ? undefined : n.props?.text === text ? n : Object.values(n).map(find).find(Boolean));
+  return find(program.ui).events.click;
+};
+
+test('actions whose names look alike each run their own steps', async () => {
+  const { runtime } = start('a = 0\nb = 0\n! addItem { a += 1 }\n! add_item { b += 1 }\n! both {\n  add_item\n  add_item\n}\n## a\n## b\n!! "One" addItem\n! "Two" add_item\n! "Both" both');
+  await runtime.run(pressed(runtime.program, 'Two'), {});
+  assert.deepEqual([runtime.state.a, runtime.state.b], [0, 1]);
+  await runtime.run(pressed(runtime.program, 'One'), {});
+  await runtime.run(pressed(runtime.program, 'Both'), {});
+  assert.deepEqual([runtime.state.a, runtime.state.b], [1, 3]);
+});
+
+test('an action may share a name with a tool the compiler makes', async () => {
+  const { runtime, calls } = start('ok = yes\nx = ""\nn = 0\n! first { ok -> x <~ "ask" }\n! step { n += 1 }\n! on_open { n += 10 }\n! { n += 100 }\n## n\n## x\n! "First" first\n! "Step" step');
+  assert.equal(runtime.state.n, 100);
+  await runtime.run(pressed(runtime.program, 'Step'), {});
+  assert.deepEqual([runtime.state.n, calls.length], [101, 0]);
+});
+
+test('defining an action twice is an error', () => {
+  assert.match(errorsOf('n = 0\n! go { n += 1 }\n! go { n += 2 }\n## n\n! "Go" go'), /line 3:1: the action "go" is already defined/);
+});

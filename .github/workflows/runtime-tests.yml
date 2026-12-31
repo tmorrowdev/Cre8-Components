@@ -1,0 +1,38 @@
+name: Runtime tests
+
+# Type-checks and tests packages/cre8-runtime. It runs on cre8-wc changes too,
+# because the runtime draws with that package's catalog, renderer and CDN bundle.
+
+on:
+  pull_request:
+    paths:
+      - 'packages/cre8-runtime/**'
+      - 'packages/cre8-wc/a2ui/**'
+      - 'packages/cre8-wc/cdn/**'
+      - 'pnpm-lock.yaml'
+      - '.github/workflows/runtime-tests.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: runtime-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 8.11.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @tmorrow/cre8-runtime typecheck
+      - run: pnpm --filter @tmorrow/cre8-runtime test

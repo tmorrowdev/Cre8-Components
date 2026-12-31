@@ -6,6 +6,7 @@ import { ProgramRuntime } from '/core/runtime.js';
 import { compilePartial, compileTelos } from '/core/telos.js';
 import { validateProgram } from '/core/validate.js';
 import { catalog, loadLibrary } from '/libraries.js';
+import { runAgent } from '/run.js';
 import { setPictureSource } from '/site.js';
 
 const $ = (id) => document.getElementById(id);
@@ -39,6 +40,8 @@ const threadId = crypto.randomUUID();
 /** AG-UI message history for this thread. */
 const messages = [];
 let busy = false;
+/** The build under way, so that it can be called off. @type {AbortController | undefined} */
+let run;
 /** True while a new app is drawing itself from unfinished source. */
 let drawing = false;
 
@@ -238,42 +241,29 @@ async function build() {
     forwardedProps: {},
   };
 
+  const mine = (run = new AbortController());
   try {
-    const res = await fetch('/agui', { method: 'POST', headers: headers(), body: JSON.stringify(body) });
-    if (!res.ok || !res.body) {
-      const data = await res.json().catch(() => ({}));
-      throw new Error(data.error ?? `The server answered ${res.status}`);
-    }
-    await readEvents(res.body, onAgentEvent);
+    await runAgent({ body, headers: headers(), signal: mine.signal, onEvent: onAgentEvent });
   } catch (error) {
     step(error.message, 'error');
     showNotice(error.message, 'error');
   } finally {
-    setBusy(false);
-    if (drawing) startOver();
+    if (run === mine) {
+      run = undefined;
+      setBusy(false);
+      if (drawing) startOver();
+    }
   }
 }
 
-/** Parse an SSE body into AG-UI events. */
-async function readEvents(body, onEvent) {
-  const reader = body.pipeThrough(new TextDecoderStream()).getReader();
-  let buffer = '';
-  for (;;) {
-    const { value, done } = await reader.read();
-    if (done) break;
-    buffer += value;
-    let cut;
-    while ((cut = buffer.indexOf('\n\n')) >= 0) {
-      const frame = buffer.slice(0, cut);
-      buffer = buffer.slice(cut + 2);
-      const data = frame
-        .split('\n')
-        .filter((l) => l.startsWith('data:'))
-        .map((l) => l.slice(5).trimStart())
-        .join('\n');
-      if (data) onEvent(JSON.parse(data));
-    }
-  }
+/** Call off the build under way: nothing more of it arrives, and the model stops. */
+function cancelBuild() {
+  if (!run) return;
+  run.abort();
+  run = undefined;
+  drawing = false;
+  els.thinking.hidden = true;
+  setBusy(false);
 }
 
 // What the person sees of the run: one line per meaningful thing.
@@ -382,6 +372,8 @@ function setBusy(on) {
   busy = on;
   els.build.loading = on;
   els.build.disabled = on;
+  // During a first build too, so there is always a way out.
+  if (on) els.reset.hidden = false;
   if (on && !drawing) els.surface.dataset.busy = '';
   else delete els.surface.dataset.busy;
 }
@@ -406,6 +398,7 @@ els.reset.addEventListener('click', () => {
 });
 
 function startOver() {
+  cancelBuild();
   drawing = false;
   runtime.stop();
   runtime.program = null;
@@ -461,6 +454,7 @@ for (const ex of info.examples) {
   b.addEventListener('click', async () => {
     const result = compile(await (await fetch(`/examples/${ex.file}`)).text());
     if (!result.ok) return showNotice(result.errors.join(' '), 'error');
+    cancelBuild();
     els.activity.replaceChildren();
     step(`Opened the "${ex.title}" example (built ahead of time, no model call)`, 'done');
     hideNotice();

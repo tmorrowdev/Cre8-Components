@@ -75,6 +75,8 @@ class Compiler {
     this.tools = [];
     /** @type {Set<string>} */
     this.names = new Set();
+    /** The tool each named action became: addItem and add_item are two. @type {Map<string, string>} */
+    this.toolOf = new Map();
     /** @type {Record<string, unknown>} */
     this.derived = {};
     /** @type {string[]} */
@@ -110,7 +112,11 @@ class Compiler {
       if (n.k === 'let') {
         if (this.vars.get(n.name)?.node) this.fail(`"${n.name}" is already defined`, n);
         this.vars.set(n.name, { type: ANY, node: n, changed: false });
-      } else if (n.k === 'action') this.actions.set(n.name, n);
+      } else if (n.k === 'action') {
+        if (this.actions.has(n.name)) this.fail(`the action "${n.name}" is already defined`, n);
+        else this.toolOf.set(n.name, this.reserve(slug(n.name)));
+        this.actions.set(n.name, n);
+      }
     }
     this.alertPlaced = mentions(ui, 'error');
     // Types settle in a few passes: a formula may read a name whose type an action reveals.
@@ -134,7 +140,7 @@ class Compiler {
     }
     for (const name of this.formulaOrder()) this.derived[`/${name}`] = this.expr(this.vars.get(name)?.node?.value, {});
 
-    for (const [name, n] of this.actions) this.tool(name, n.body, {}, humanize(name));
+    for (const [name, n] of this.actions) this.tool(name, n.body, {}, humanize(name), this.toolOf.get(name));
     const opened = [...opening, ...starts.flatMap((n) => n.body)];
     if (opened.length) this.init.push(this.tool('on_open', opened, {}, 'Runs when the app opens'));
 
@@ -414,16 +420,20 @@ class Compiler {
   /**
    * Compile an action to one tool, plus one more for each wait after the first
    * step, chained so nothing runs after a wait that failed. Returns its name.
-   * @param {string} wanted @param {Ast[]} body @param {Env} env @param {string} description
+   * @param {string} wanted @param {Ast[]} body @param {Env} env @param {string} description @param {string} [name]  already reserved
    */
-  tool(wanted, body, env, description) {
-    const base = slug(wanted);
-    let name = base;
-    for (let i = 2; this.names.has(name); i++) name = `${base}_${i}`;
-    this.names.add(name);
+  tool(wanted, body, env, description, name = this.reserve(slug(wanted))) {
     const place = this.tools.length;
     this.tools.push(null);
     this.tools[place] = this.lower(name, name, this.sequence(body, env), description);
+    return name;
+  }
+
+  /** A tool name nothing else has. @param {string} base */
+  reserve(base) {
+    let name = base;
+    for (let i = 2; this.names.has(name); i++) name = `${base}_${i}`;
+    this.names.add(name);
     return name;
   }
 
@@ -439,9 +449,7 @@ class Compiler {
   chain(name, busy, steps, description) {
     const at = steps.findIndex((s) => s.wait);
     if (at < 0) return steps;
-    let next = `${name}_then`;
-    for (let i = 2; this.names.has(next); i++) next = `${name}_then_${i}`;
-    this.names.add(next);
+    const next = this.reserve(`${name}_then`);
     this.tools.push(this.lower(next, busy, steps.slice(at), description));
     return [...steps.slice(0, at), { op: 'call', tool: next }];
   }
@@ -465,7 +473,7 @@ class Compiler {
           this.fail(`there is no action "${s.name}". Define it at the top: ! ${s.name} { … }`, s);
           return [];
         }
-        return [{ op: 'call', tool: slug(s.name) }];
+        return [{ op: 'call', tool: this.toolOf.get(s.name) }];
       case 'guard': {
         if (!s.cond) return [{ op: 'guard', cond: false, message: this.expr(s.message, env) }];
         const cond = this.expr(s.cond, env);
@@ -477,9 +485,7 @@ class Compiler {
         const branch = (body) => {
           const steps = this.sequence(body, env);
           if (!steps.some((x) => x.wait)) return steps;
-          let name = 'step';
-          for (let i = 2; this.names.has(name); i++) name = `step_${i}`;
-          this.names.add(name);
+          const name = this.reserve('step');
           this.tools.push(this.lower(name, name, steps, 'Part of a longer action'));
           return [{ op: 'call', tool: name }];
         };
@@ -941,7 +947,7 @@ class Compiler {
       this.fail('this action does nothing: give it { steps } or the name of an action', m);
       return node;
     }
-    const direct = body.length === 1 && body[0].k === 'run' && this.actions.has(body[0].name) ? slug(body[0].name) : undefined;
+    const direct = body.length === 1 && body[0].k === 'run' && this.actions.has(body[0].name) ? this.toolOf.get(body[0].name) : undefined;
     const words = m.label.k === 'str' ? m.label.parts.filter((/** @type {any} */ p) => typeof p === 'string').join(' ') : (m.label.name ?? '');
     const tool = direct ?? this.tool(words || 'act', body, env, typeof text === 'string' ? text : humanize(words || 'act'));
     node.events = { click: tool };
