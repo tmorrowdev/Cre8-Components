@@ -1,0 +1,22 @@
+// Check the weather for any city
+city = "Fort Lauderdale"
+found = nothing
+place = nothing
+forecast = nothing
+days = forecast.daily
+
+! find {
+  found <~ "https://geocoding-api.open-meteo.com/v1/search?name={city}&count=1"
+  found.results or stop "I couldn't find that place."
+  place = first(found.results)
+  forecast <~ "https://api.open-meteo.com/v1/forecast?latitude={place.latitude}&longitude={place.longitude}&current=temperature_2m&daily=temperature_2m_max,temperature_2m_min&timezone=auto"
+}
+! find
+
+[
+  ### "Weather"
+  ? city   !!! "Check" find
+  forecast ->
+    ### "{place.name}, {place.country}: {round(forecast.current.temperature_2m)}°C now"
+    ## days.temperature_2m_max, days.temperature_2m_min by days.time
+]

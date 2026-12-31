@@ -2,13 +2,15 @@
  * The server side of a program's llm and http tools.
  *
  * The browser never holds a key and never fetches another origin itself: an llm
- * tool is one Claude call with structured output, and an http tool is a GET
+ * tool is one model call with structured output, and an http tool is a GET
  * through this proxy, which only reaches the hosts in core/hosts.js.
  */
 
 import Anthropic from '@anthropic-ai/sdk';
 import { TOOL_EFFORT, TOOL_MODEL } from './config.js';
-import { httpHostAllowed } from '../core/hosts.js';
+import { DATA_ADDRESS, httpHostAllowed } from '../core/hosts.js';
+import { readData } from './data.js';
+import { setOutput, withSpan } from './telemetry.js';
 
 const MAX_PROMPT_CHARS = 24_000;
 const MAX_HTTP_BYTES = 2_000_000;
@@ -16,10 +18,17 @@ const MAX_HTTP_BYTES = 2_000_000;
 const TOOL_SYSTEM =
   'You are one tool inside a small app someone is using right now. Answer only with JSON that matches the schema. Be accurate, specific and concise. If something cannot be known, say so inside the JSON rather than inventing it.';
 
-export async function runLlmTool(
-  client: Anthropic,
-  request: { prompt: string; output?: Record<string, unknown> }
-): Promise<unknown> {
+type LlmToolRequest = { prompt: string; output?: Record<string, unknown> };
+
+export function runLlmTool(client: Anthropic, request: LlmToolRequest): Promise<unknown> {
+  return withSpan('app llm tool', 'TOOL', { 'tool.name': 'llm', 'input.value': String(request.prompt ?? '') }, async (span) => {
+    const result = await answerLlmTool(client, request);
+    setOutput(span, result);
+    return result;
+  });
+}
+
+async function answerLlmTool(client: Anthropic, request: LlmToolRequest): Promise<unknown> {
   const prompt = String(request.prompt ?? '').slice(0, MAX_PROMPT_CHARS);
   if (!prompt.trim()) throw new Error('empty prompt');
   const schema = request.output && typeof request.output === 'object' ? closeObjects(request.output) : undefined;
@@ -27,8 +36,6 @@ export async function runLlmTool(
   const base = {
     model: TOOL_MODEL,
     max_tokens: 16000,
-    betas: ['server-side-fallback-2026-07-01'],
-    fallbacks: 'default' as const,
     system: TOOL_SYSTEM,
   };
 
@@ -36,7 +43,8 @@ export async function runLlmTool(
   try {
     response = await client.beta.messages.create({
       ...base,
-      output_config: { effort: TOOL_EFFORT, ...(schema ? { format: { type: 'json_schema', schema } } : {}) },
+      ...(TOOL_EFFORT === 'none' ? { thinking: { type: 'disabled' as const } } : {}),
+      output_config: { ...(TOOL_EFFORT === 'none' ? {} : { effort: TOOL_EFFORT }), ...(schema ? { format: { type: 'json_schema', schema } } : {}) },
       messages: [{ role: 'user', content: prompt }],
     });
   } catch (error) {
@@ -45,7 +53,7 @@ export async function runLlmTool(
     if (!(error instanceof Anthropic.BadRequestError) || !schema) throw error;
     response = await client.beta.messages.create({
       ...base,
-      output_config: { effort: TOOL_EFFORT },
+      ...(TOOL_EFFORT === 'none' ? { thinking: { type: 'disabled' as const } } : { output_config: { effort: TOOL_EFFORT } }),
       messages: [
         {
           role: 'user',
@@ -55,7 +63,7 @@ export async function runLlmTool(
     });
   }
 
-  if (response.stop_reason === 'refusal') throw new Error('Claude declined this request.');
+  if (response.stop_reason === 'refusal') throw new Error('The model declined this request.');
   if ((response.stop_reason as string) === 'schema_enforcement_failed') throw new Error('The answer did not fit the expected shape. Try again.');
   if (response.stop_reason === 'max_tokens') throw new Error('The answer was too long.');
   const text = response.content
@@ -65,7 +73,15 @@ export async function runLlmTool(
   return parseJsonLoose(text);
 }
 
-export async function runHttpTool(url: string): Promise<unknown> {
+export function runHttpTool(url: string): Promise<unknown> {
+  return withSpan('app http tool', 'TOOL', { 'tool.name': 'http', 'input.value': url }, async (span) => {
+    const result = DATA_ADDRESS.test(url) ? readData(url).rows : await fetchJson(url);
+    setOutput(span, result);
+    return result;
+  });
+}
+
+async function fetchJson(url: string): Promise<unknown> {
   if (!httpHostAllowed(url)) throw new Error('That address is not one this app may call.');
   const res = await fetch(url, {
     headers: { accept: 'application/json', 'user-agent': 'cre8-runtime/0.1' },
@@ -108,6 +124,6 @@ export function parseJsonLoose(text: string): unknown {
     const start = trimmed.indexOf('{');
     const end = trimmed.lastIndexOf('}');
     if (start >= 0 && end > start) return JSON.parse(trimmed.slice(start, end + 1));
-    throw new Error('Claude did not answer with JSON.');
+    throw new Error('The model did not answer with JSON.');
   }
 }

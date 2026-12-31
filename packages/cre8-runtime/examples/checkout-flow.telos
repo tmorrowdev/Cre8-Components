@@ -1,0 +1,34 @@
+// How do shoppers move through my shop, and where do they turn back or leave?
+moves = [
+  { from: "Search", to: "Product", phone: 420, laptop: 510 }
+  { from: "Home", to: "Product", phone: 260, laptop: 240 }
+  { from: "Advert", to: "Product", phone: 310, laptop: 60 }
+  { from: "Product", to: "Basket", phone: 390, laptop: 460 }
+  { from: "Product", to: "Left", phone: 600, laptop: 350 }
+  { from: "Basket", to: "Checkout", phone: 210, laptop: 340 }
+  { from: "Basket", to: "Product", phone: 70, laptop: 55 }
+  { from: "Basket", to: "Left", phone: 110, laptop: 65 }
+  { from: "Checkout", to: "Bought", phone: 120, laptop: 285 }
+  { from: "Checkout", to: "Basket", phone: 45, laptop: 20 }
+  { from: "Checkout", to: "Left", phone: 45, laptop: 35 }
+]
+device = "Everyone"
+least = 0
+seen = map(moves, { from: from, to: to, visits: if(device == "Phone", phone, if(device == "Laptop", laptop, phone + laptop)) })
+bought = sum(filter(seen, to == "Bought").visits)
+came = sum(filter(seen, contains(["Search", "Home", "Advert"], from)).visits)
+
+### "Where shoppers go"
+?tabs device in ["Everyone", "Phone", "Laptop"] "Device"   ? least in 0..300 by 10 "Hide paths under"
+&&&flow seen by visits where visits >= least "How shoppers move through the shop"
+[
+  # "Visits to a product"
+  ### came
+]   [
+  # "Bought"
+  ### bought
+]   [
+  # "Of visits end in a sale"
+  ### percent(bought / came)
+]
+# "Sample numbers."

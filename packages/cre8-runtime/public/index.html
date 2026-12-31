@@ -4,18 +4,19 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>cre8 runtime</title>
+    <link rel="icon" href="data:," />
     <link id="brand-css" rel="stylesheet" href="/cre8-wc/brands/cre8-a2ui/css/tokens_cre8-a2ui.css" />
     <link rel="stylesheet" href="/app.css" />
+    <link rel="stylesheet" href="/site.css" />
   </head>
   <body>
     <header class="top">
       <div class="brandmark">
         <cre8-heading tagVariant="h1" type="title-large">cre8 runtime</cre8-heading>
-        <cre8-text-passage size="small">Describe a task. Claude builds the interface and the tools it needs, from your cre8 components, while you watch.</cre8-text-passage>
+        <cre8-text-passage size="small">Describe a task. A model writes the app in Telos, by Cre8, and it draws itself in cre8 as the lines arrive.</cre8-text-passage>
       </div>
-      <div class="top-controls">
+      <div class="top-controls" id="controls">
         <cre8-badge id="model-badge" status="info" variant="light" text="…"></cre8-badge>
-        <cre8-select id="brand" label="Theme"></cre8-select>
       </div>
     </header>
 
@@ -23,6 +24,14 @@
       <section class="panel ask" aria-labelledby="ask-title">
         <cre8-heading id="ask-title" tagVariant="h2" type="title-default">What do you need?</cre8-heading>
         <cre8-field id="prompt" label="Ask for an app" placeholder="A packing list for a beach weekend, with a weather check"></cre8-field>
+        <div class="row wrap">
+          <cre8-button id="add-logo" text="Add logo" variant="secondary" size="sm"></cre8-button>
+          <cre8-button id="add-pictures" text="Add pictures" variant="secondary" size="sm"></cre8-button>
+          <cre8-button id="add-data" text="Add data" variant="secondary" size="sm"></cre8-button>
+          <input id="data-files" type="file" accept=".csv,.tsv,.json,text/csv,application/json" aria-label="Choose a CSV or JSON file" hidden />
+          <input id="files" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml" aria-label="Choose pictures" hidden />
+        </div>
+        <ul id="supplied" class="supplied" hidden></ul>
         <div class="row">
           <cre8-button id="build" text="Build it" variant="primary"></cre8-button>
           <cre8-button id="reset" text="Start over" variant="tertiary" hidden></cre8-button>
@@ -35,7 +44,7 @@
         </div>
 
         <div class="activity" aria-live="polite">
-          <cre8-heading tagVariant="h3" type="label-default">What Claude is doing</cre8-heading>
+          <cre8-heading tagVariant="h3" type="label-default">What the model is doing</cre8-heading>
           <ol id="activity"></ol>
           <p id="thinking" class="thinking" hidden></p>
         </div>
@@ -45,11 +54,18 @@
         <div class="stage-head">
           <cre8-heading id="app-title" tagVariant="h2" type="title-default">Your app appears here</cre8-heading>
           <div class="row">
-            <cre8-button id="download" text="Download program" variant="tertiary" size="sm" hidden></cre8-button>
+            <cre8-button id="compare" text="Side by side" variant="tertiary" size="sm" hidden></cre8-button>
+            <cre8-button id="fullscreen" text="Full screen" variant="tertiary" size="sm" hidden></cre8-button>
+            <cre8-button id="download" text="Download source" variant="tertiary" size="sm" hidden></cre8-button>
           </div>
         </div>
         <div id="surface" class="surface"></div>
 
+        <details class="drawer" id="source-drawer" open>
+          <summary>Source (edit it and the app follows)</summary>
+          <textarea id="source-view" aria-label="Telos source of this app" aria-describedby="source-errors" spellcheck="false" rows="18"></textarea>
+          <p id="source-errors" role="status"></p>
+        </details>
         <details class="drawer" id="tools-drawer">
           <summary>Tools this app made <span id="tool-count"></span></summary>
           <cre8-table id="tools-table" behavior="responsive" variant="striped"></cre8-table>

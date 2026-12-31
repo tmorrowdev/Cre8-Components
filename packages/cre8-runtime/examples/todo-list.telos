@@ -1,0 +1,18 @@
+// A to-do list where I can add tasks, tick them off and clear finished ones
+draft = ""
+todos = [
+  { title: "Book the dentist", done: no }
+  { title: "Renew the parking permit", done: yes }
+]
+
+[
+  ### "To-do list"
+  ? draft "New task" "What needs doing?"   !!! "Add" {
+    draft or stop "Type a task first."
+    todos += { title: trim(draft), done: no }
+    draft = ""
+  }
+  * todos "{count(todos, not done)} left"
+    ? done title
+  todos.done -> ! "Clear finished" { todos -= done }
+]

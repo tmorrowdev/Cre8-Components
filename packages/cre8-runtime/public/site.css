@@ -1,0 +1,452 @@
+/* Sections, backgrounds, gaps, pictures and logos (public/site.js). Every value
+   is a --cre8-* token, so a brand restyles a site the way it restyles cre8. */
+
+telos-page,
+telos-section,
+telos-surface,
+telos-gap {
+  display: block;
+}
+.surface:has(> :is(telos-page, [data-page])) {
+  padding: 0;
+  border-style: solid;
+  overflow: clip;
+}
+.surface:fullscreen {
+  border: 0;
+  border-radius: 0;
+  overflow: auto;
+}
+
+/* ── sections: the rule's length is the space, its word the background ── */
+telos-section {
+  --space: var(--cre8-spacing-32);
+  padding: var(--space) max(var(--cre8-spacing-24), (100% - 68rem) / 2);
+  color: var(--cre8-color-content-default);
+  background: var(--cre8-color-bg-default);
+  scroll-margin-top: var(--cre8-spacing-16);
+}
+telos-section[size='4'] {
+  --space: var(--cre8-spacing-64);
+}
+telos-section[size='5'] {
+  --space: var(--cre8-spacing-120);
+}
+/* Brands may set their light brand surface to plain white, so the tint is mixed from the brand fill. */
+telos-section,
+telos-surface {
+  --tint: color-mix(in oklab, var(--cre8-color-bg-brand-strong) 12%, var(--cre8-color-bg-default));
+  --deep: var(--cre8-color-bg-brand-xstrong);
+  color: var(--cre8-color-content-default);
+}
+telos-section[tone='soft'] {
+  background: var(--cre8-color-bg-subtle);
+}
+telos-section[tone='tint'] {
+  background: var(--tint);
+}
+telos-section[tone='bold'] {
+  background: var(--deep);
+}
+telos-section[data-backed] {
+  background:
+    linear-gradient(color-mix(in oklab, var(--cre8-color-bg-default) 74%, transparent) 0 0),
+    var(--picture, linear-gradient(transparent 0 0)) center / cover,
+    var(--cre8-color-bg-default);
+}
+.surface telos-section > * + * {
+  margin-top: var(--cre8-spacing-24);
+}
+.surface telos-section > cre8-heading + cre8-text-passage {
+  margin-top: var(--cre8-spacing-12);
+}
+.surface telos-section :is(cre8-text-passage, cre8-heading) {
+  max-width: 65ch;
+}
+.surface telos-section[place='lead'] > cre8-heading {
+  max-width: none;
+}
+
+/* ── place ── */
+telos-section[place='head'] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--cre8-spacing-8);
+  padding-block: var(--cre8-spacing-12);
+  border-bottom: 1px solid var(--cre8-color-border-default);
+}
+.surface telos-section[place='head'] > * {
+  margin-block: 0;
+}
+@media (max-width: 767px) {
+  telos-section[place='head'] > telos-logo {
+    flex-basis: 100%;
+  }
+}
+telos-section[place='head'] > telos-logo {
+  margin-inline-end: auto;
+}
+telos-section[place='lead'],
+telos-section[place='lead'] > cre8-heading {
+  text-align: center;
+}
+telos-section[place='lead'] > cre8-heading {
+  text-wrap: balance;
+}
+.surface cre8-heading {
+  display: block;
+}
+.surface telos-section[place='lead'] > * {
+  margin-inline: auto;
+}
+.surface telos-section[place='lead'] > :is(cre8-button, cre8-button-group) {
+  display: block;
+  width: fit-content;
+}
+telos-section[place='foot'] {
+  background: var(--cre8-color-bg-subtle);
+  border-top: 1px solid var(--cre8-color-border-default);
+}
+
+/* ── surfaces ── */
+telos-page cre8-grid-item > :is(cre8-card, telos-surface):only-child,
+telos-page cre8-grid-item > telos-surface:only-child > cre8-card {
+  height: 100%;
+}
+telos-surface[tone='soft'] > cre8-card {
+  --cre8-card-bg: var(--cre8-color-bg-subtle);
+}
+telos-surface[tone='tint'] > cre8-card {
+  --cre8-card-bg: var(--tint);
+}
+telos-surface[tone='bold'] > cre8-card {
+  --cre8-card-bg: var(--deep);
+}
+
+/* ── gaps ── */
+telos-gap {
+  height: var(--cre8-spacing-8);
+}
+telos-gap[size='2'] {
+  height: var(--cre8-spacing-24);
+}
+telos-gap[size='3'] {
+  height: var(--cre8-spacing-64);
+}
+
+/* ── pictures: scale is size and shape ── */
+telos-picture {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--cre8-border-radius-container);
+  background: var(--tint, var(--cre8-color-bg-moderate));
+}
+telos-picture[size='1'] {
+  width: var(--cre8-spacing-64);
+  aspect-ratio: 1;
+  border-radius: var(--cre8-border-radius-small);
+}
+telos-picture[size='3'] {
+  aspect-ratio: 16 / 9;
+}
+telos-picture[size='4'] {
+  aspect-ratio: 21 / 9;
+}
+telos-picture[data-state='waiting'] {
+  animation: picture-wait 1.6s ease-in-out infinite;
+}
+@keyframes picture-wait {
+  50% {
+    opacity: 0.5;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  telos-picture[data-state='waiting'] {
+    animation: none;
+  }
+}
+@media (min-width: 768px) {
+  .surface telos-section[place='foot'] > cre8-grid > cre8-grid-item,
+  .surface telos-section > cre8-grid:has(> cre8-grid-item > telos-picture:only-child) > cre8-grid-item {
+    align-self: center;
+  }
+}
+
+/* ── logo ── */
+telos-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cre8-spacing-8);
+  font-family: var(--cre8-font-family-base, inherit);
+  font-weight: 700;
+  color: var(--cre8-color-content-default);
+}
+telos-logo::part(image) {
+  display: block;
+  height: var(--cre8-spacing-40);
+  max-width: 12rem;
+  object-fit: contain;
+}
+telos-logo::part(tile) {
+  display: grid;
+  place-items: center;
+  width: var(--cre8-spacing-32);
+  height: var(--cre8-spacing-32);
+  border-radius: var(--cre8-border-radius-small);
+  color: var(--cre8-color-content-knockout);
+  background: var(--cre8-color-bg-brand-strong);
+}
+
+/* ── lists in time: steps, slides, talk ── */
+telos-steps,
+telos-step,
+telos-slide,
+telos-said,
+telos-talk {
+  display: block;
+}
+telos-step {
+  position: relative;
+  padding: 0 0 var(--cre8-spacing-16) var(--cre8-spacing-32);
+}
+telos-step::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 5px;
+  z-index: 1;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 2px solid var(--cre8-color-border-strong);
+  background: var(--cre8-color-bg-default);
+}
+telos-step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 11px;
+  top: 14px;
+  bottom: -5px;
+  width: 2px;
+  background: var(--cre8-color-border-default);
+}
+telos-step[stage='done']::before {
+  border-color: var(--cre8-color-bg-success-strong);
+  background: var(--cre8-color-bg-success-strong);
+}
+telos-step[stage='failed']::before {
+  border-color: var(--cre8-color-bg-error-strong);
+  background: var(--cre8-color-bg-error-strong);
+}
+telos-step[stage='now']::before {
+  border-color: var(--cre8-color-bg-brand-strong);
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--cre8-color-bg-brand-strong) 25%, transparent);
+}
+telos-slides {
+  display: flex;
+  gap: var(--cre8-spacing-16);
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  padding-block-end: var(--cre8-spacing-8);
+}
+telos-slide {
+  flex: 0 0 min(18rem, 82%);
+  scroll-snap-align: start;
+}
+telos-talk {
+  max-height: 26rem;
+  overflow-y: auto;
+}
+telos-said {
+  width: fit-content;
+  max-width: 85%;
+  padding: var(--cre8-spacing-8) var(--cre8-spacing-14);
+  border-radius: var(--cre8-border-radius-container);
+  background: var(--cre8-color-bg-subtle);
+}
+.surface telos-said + telos-said {
+  margin-top: var(--cre8-spacing-8);
+}
+telos-said[mine] {
+  margin-inline-start: auto;
+  background: color-mix(in oklab, var(--cre8-color-bg-brand-strong) 14%, var(--cre8-color-bg-default));
+}
+.surface :is(telos-step, telos-said, telos-slide) > * + * {
+  margin-top: var(--cre8-spacing-4);
+}
+.surface telos-toast {
+  display: block;
+  position: sticky;
+  bottom: var(--cre8-spacing-16);
+  z-index: 5;
+  width: fit-content;
+  margin: var(--cre8-spacing-16) auto;
+  padding: var(--cre8-spacing-8) var(--cre8-spacing-16);
+  border-radius: var(--cre8-border-radius-container);
+  color: var(--cre8-color-content-knockout);
+  background: var(--cre8-color-bg-strong);
+}
+
+/* ── the plain HTML library (core/library.js), on the same tokens ── */
+[data-library='plain'] {
+  font-family: var(--cre8-font-family-base, inherit);
+  line-height: 1.5;
+}
+[data-library='plain'] :is(h1, h2, h3, h4, h5, h6, p, ul, fieldset) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+[data-library='plain'] .stack {
+  display: grid;
+  gap: var(--cre8-spacing-16);
+  align-content: start;
+}
+[data-library='plain'] .row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--cre8-spacing-8);
+}
+[data-library='plain'] .grid {
+  display: grid;
+  gap: var(--cre8-spacing-16);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+}
+[data-library='plain'] .grid:has(> .stack > .field) {
+  align-items: end;
+}
+[data-library='plain'] .grid > .stack > .card:only-child {
+  height: 100%;
+}
+[data-library='plain'] [place='lead'] .row {
+  justify-content: center;
+}
+[data-library='plain'] .card {
+  background: var(--cre8-color-bg-default);
+  padding: var(--cre8-spacing-24);
+  border: 1px solid var(--cre8-color-border-default);
+}
+[data-library='plain'] .small {
+  font-size: 0.8125rem;
+  color: var(--cre8-color-content-subtle);
+}
+[data-library='plain'] :is(.button, input, select) {
+  min-height: 2.5rem;
+  padding: var(--cre8-spacing-8) var(--cre8-spacing-12);
+  font: inherit;
+  color: inherit;
+  background: var(--cre8-color-bg-default);
+  border: 1px solid var(--cre8-color-border-strong);
+}
+[data-library='plain'] .button.primary {
+  color: var(--cre8-color-content-knockout);
+  background: var(--cre8-color-bg-brand-strong);
+}
+[data-library='plain'] .button.danger {
+  color: var(--cre8-color-content-knockout);
+  background: var(--cre8-color-bg-error-strong);
+}
+[data-library='plain'] :is(.display-small, .display-default) {
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+  line-height: 1.1;
+}
+[data-library='plain'] .button.tertiary {
+  background: transparent;
+  border-color: transparent;
+  text-decoration: underline;
+}
+[data-library='plain'] .button.danger.tertiary {
+  color: var(--cre8-color-content-error, var(--cre8-color-bg-error-strong));
+}
+[data-library='plain'] .field {
+  display: grid;
+  gap: var(--cre8-spacing-4);
+}
+[data-library='plain'] .tick {
+  display: flex;
+  align-items: center;
+  gap: var(--cre8-spacing-8);
+}
+[data-library='plain'] .tick input {
+  min-height: 0;
+}
+[data-library='plain'] :is(.note, .badge) {
+  width: fit-content;
+  padding: var(--cre8-spacing-4) var(--cre8-spacing-8);
+  border: 1px solid var(--cre8-color-border-strong);
+}
+[data-library='plain'] :is(.note, .badge).error {
+  background: var(--cre8-color-bg-error);
+}
+[data-library='plain'] :is(.note, .badge).success {
+  background: var(--cre8-color-bg-success);
+}
+[data-library='plain'] :is(table, progress) {
+  width: 100%;
+  border-collapse: collapse;
+}
+[data-library='plain'] :is(th, td) {
+  padding: var(--cre8-spacing-8);
+  text-align: start;
+  border-bottom: 1px solid var(--cre8-color-border-default);
+}
+
+/* A new line stacks: actions on lines of their own do not run together. */
+.surface :is(cre8-layout-container, cre8-card, telos-section, telos-step, telos-said) > :is(cre8-button, cre8-danger-button) {
+  display: block;
+  width: fit-content;
+}
+
+/* ── a line that is one thing: a thumbnail with its words, or words with their fine print ── */
+telos-line {
+  display: flex;
+  align-items: center;
+  gap: var(--cre8-spacing-12);
+}
+telos-line[by='words'] {
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--cre8-spacing-4) var(--cre8-spacing-8);
+}
+telos-line > cre8-grid-item {
+  display: block;
+  min-width: 0;
+}
+telos-line[by='picture'] > * {
+  flex: 1;
+}
+telos-line[by='picture'] > :is(:first-child, :has(> :is(cre8-button, cre8-danger-button, .button):only-child)) {
+  flex: none;
+}
+telos-empty {
+  display: grid;
+  place-items: center;
+  padding: var(--cre8-spacing-16);
+  color: var(--cre8-color-content-subtle);
+  border: 1px dashed var(--cre8-color-border-default);
+  border-radius: var(--cre8-border-radius-container);
+}
+
+/* Fields side by side: the cell padding that cre8-grid's default margin expects, kept from pulling neighbours in. */
+.surface cre8-grid:not([gap]) {
+  display: flow-root;
+}
+.surface cre8-grid:not([gap]) > cre8-grid-item {
+  padding: var(--cre8-spacing-12);
+}
+/* A control and its action share a line at every width: the action takes its own width, level with the control. */
+.surface cre8-grid[variant='side-by-side']:has(> cre8-grid-item > :is(cre8-button, cre8-danger-button):only-child) > cre8-grid-item:not(:has(> :is(cre8-button, cre8-danger-button):only-child)) {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.surface cre8-grid[variant='side-by-side'] > cre8-grid-item:has(> :is(cre8-button, cre8-danger-button):only-child) {
+  flex: none;
+  width: auto;
+}
+.surface cre8-grid[variant='side-by-side']:has(> cre8-grid-item > :is(cre8-field, cre8-select, cre8-date-picker)) > cre8-grid-item:nth-child(n) {
+  align-self: end;
+}

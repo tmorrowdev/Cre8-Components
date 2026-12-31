@@ -1,13 +1,14 @@
 /**
  * The build agent without the network: a scripted stand-in for the Messages API
- * stream drives buildProgram through lookup, a rejected submit, a repair and an
- * accepted submit. Every event it emits must parse as AG-UI.
+ * stream drives buildProgram through an unknown tool, a rejected submit, a repair
+ * and an accepted submit. Every event it emits must parse as AG-UI.
  */
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { EventSchemas } from '@ag-ui/core/schemas';
+import { readAnswers } from '../src/direction.ts';
 import { buildProgram } from '../src/generate.ts';
-import { clone, example } from './helpers.ts';
+import { clone, example, telos } from './helpers.ts';
 
 type Block = { type: 'text'; text: string } | { type: 'tool_use'; id: string; name: string; input: unknown };
 
@@ -35,16 +36,14 @@ function fakeStream(blocks: Block[], stop: string) {
   };
 }
 
-test('buildProgram: look up, get rejected, repair, get accepted', async () => {
-  const good = clone(example('todo-list').program);
-  const bad = clone(good);
-  // The classic mistake: a button label as a child.
-  bad.ui.children[0].slots.default[0].children[1].children[0] = { component: 'cre8-button', children: ['Add'], events: { click: 'add_todo' } };
+test('buildProgram: wrong tool, get rejected, repair, get accepted', async () => {
+  const good = telos('todo-list');
+  const bad = good.replace('? draft', '? drafft');
 
   const turns = [
-    fakeStream([{ type: 'text', text: 'Planning.' }, { type: 'tool_use', id: 'tu1', name: 'get_component', input: { names: ['cre8-nope'] } }], 'tool_use'),
-    fakeStream([{ type: 'tool_use', id: 'tu2', name: 'submit_program', input: { program: bad } }], 'tool_use'),
-    fakeStream([{ type: 'tool_use', id: 'tu3', name: 'submit_program', input: { program: good } }], 'tool_use'),
+    fakeStream([{ type: 'text', text: 'Planning.' }, { type: 'tool_use', id: 'tu1', name: 'get_component', input: {} }], 'tool_use'),
+    fakeStream([{ type: 'tool_use', id: 'tu2', name: 'submit_program', input: { source: bad } }], 'tool_use'),
+    fakeStream([{ type: 'tool_use', id: 'tu3', name: 'submit_program', input: { source: good } }], 'tool_use'),
     fakeStream([{ type: 'text', text: 'A to-do list with add, tick and clear.' }], 'end_turn'),
   ];
   const requests: Array<{ messages: Array<{ role: string; content: unknown }> }> = [];
@@ -72,8 +71,9 @@ test('buildProgram: look up, get rejected, repair, get accepted', async () => {
   }
 
   const results = events.filter((e) => e.type === 'TOOL_CALL_RESULT').map((e) => String(e.content));
-  assert.match(results[0], /no component/);
-  assert.match(results[1], /cre8-button does not accept/);
+  assert.match(results[0], /Unknown tool/);
+  assert.match(results[1], /line 10:5: "drafft" is not defined/);
+  assert.equal(result.program.source, good);
   assert.equal(results[2], 'accepted');
   assert.equal(events.filter((e) => e.type === 'STATE_SNAPSHOT').length, 1);
 
@@ -82,27 +82,55 @@ test('buildProgram: look up, get rejected, repair, get accepted', async () => {
   assert.equal(repairTurn[0].is_error, true);
 });
 
-test('buildProgram: an edit sends the current program with the request', async () => {
-  const current = clone(example('tip-calculator').program);
-  let firstUser = '';
-  const client = {
-    beta: {
-      messages: {
-        stream: (params: { messages: Array<{ role: string; content: unknown }> }) => {
-          firstUser ||= String(params.messages[0].content);
-          return params.messages.length === 1
-            ? fakeStream([{ type: 'tool_use', id: 'a', name: 'submit_program', input: { program: current } }], 'tool_use')
-            : fakeStream([{ type: 'text', text: 'Done.' }], 'end_turn');
-        },
-      },
-    },
+test('buildProgram: an edit sends the current source, or an older JSON app to rewrite', async () => {
+  const source = telos('tip-calculator');
+  const firstTurn = async (current: Record<string, unknown>) => {
+    let seen = '';
+    const stream = (params: { messages: Array<{ content: unknown }> }) => {
+      seen ||= String(params.messages[0].content);
+      return params.messages.length === 1
+        ? fakeStream([{ type: 'tool_use', id: 'a', name: 'submit_program', input: { source } }], 'tool_use')
+        : fakeStream([{ type: 'text', text: 'Done.' }], 'end_turn');
+    };
+    await buildProgram({ client: { beta: { messages: { stream } } } as never, request: 'Add a 30% option', current, emit: () => {} });
+    return seen;
   };
-  await buildProgram({ client: client as never, request: 'Add a 30% option', current, emit: () => {} });
-  assert.match(firstUser, /Here is the current program/);
-  assert.match(firstUser, /Add a 30% option/);
+  const fromTelos = await firstTurn({ title: 'Tip', source });
+  assert.ok(fromTelos.includes(source) && fromTelos.includes('Add a 30% option'));
+  assert.match(await firstTurn(clone(example('tip-calculator').program)), /older JSON form/);
 });
 
 test('buildProgram: a refusal ends the run with a plain message', async () => {
   const client = { beta: { messages: { stream: () => fakeStream([], 'refusal') } } };
   await assert.rejects(buildProgram({ client: client as never, request: 'x', emit: () => {} }), /declined/);
+});
+
+test('direction: sure picks steer a new app, unsure or unknown ones are dropped, edits skip it', async () => {
+  const direction = readAnswers([
+    { name: 'layout', choice: 'board', confidence: 0.9 },
+    { name: 'lead', choice: 'figure', confidence: 0.3 },
+    { name: 'density', choice: 'toString', confidence: 1 },
+  ]);
+  assert.deepEqual(direction?.picks, { layout: 'board' });
+  assert.equal(readAnswers([{ name: 'density', choice: 'regular', confidence: 1 }]), undefined);
+
+  const source = telos('todo-list');
+  const build = async (options: object) => {
+    let seen = '';
+    const events: Array<Record<string, unknown>> = [];
+    const stream = (params: { messages: Array<{ content: unknown }> }) => {
+      seen ||= String(params.messages[0].content);
+      return params.messages.length === 1
+        ? fakeStream([{ type: 'tool_use', id: 'a', name: 'submit_program', input: { source } }], 'tool_use')
+        : fakeStream([{ type: 'text', text: 'Done.' }], 'end_turn');
+    };
+    await buildProgram({ client: { beta: { messages: { stream } } } as never, request: 'A board', emit: (e) => events.push(e), ...options });
+    return { seen, custom: events.filter((e) => e.type === 'CUSTOM') };
+  };
+  const steered = await build({ decide: async () => direction });
+  assert.match(steered.seen, /^A board\n\nArt direction[^]*layout: groups side by side/);
+  assert.deepEqual(steered.custom.map((e) => e.value), [{ layout: 'board' }]);
+  assert.equal((await build({ decide: async () => undefined })).seen, 'A board');
+  const edited = await build({ current: { source }, decide: () => assert.fail('an edit keeps its form') });
+  assert.equal(edited.custom.length, 0);
 });

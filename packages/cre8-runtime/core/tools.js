@@ -6,7 +6,7 @@
  *
  *   state  steps that change the program's state, written in the expression
  *          language (expr.js). Runs in the browser, instantly.
- *   llm    a prompt template and an output schema. The server asks Claude and
+ *   llm    a prompt template and an output schema. The server asks a model and
  *          the JSON it returns lands at `resultPath`, then `then` steps run.
  *   http   a GET to one of the allowlisted public APIs (hosts.js), proxied by
  *          the server. Same `resultPath` / `then` shape.
@@ -19,14 +19,14 @@ import { evaluate, interpolate, resolvePath } from './expr.js';
 import { pointerGet, pointerRemove, pointerSet } from './pointer.js';
 
 export const TOOL_KINDS = ['state', 'llm', 'http'];
-export const STEP_OPS = ['set', 'append', 'prepend', 'remove', 'removeWhere', 'toggle', 'increment', 'merge', 'call', 'if', 'guard'];
+export const STEP_OPS = ['set', 'append', 'prepend', 'remove', 'removeWhere', 'toggle', 'increment', 'merge', 'call', 'if', 'guard', 'undo', 'say', 'copy', 'save'];
 const MAX_CALL_DEPTH = 6;
 
 /**
  * @typedef {import('./expr.js').Scope} Scope
- * @typedef {{ op: string, path?: string, value?: unknown, by?: unknown, where?: unknown, tool?: string, cond?: unknown, then?: Step[], else?: Step[], message?: unknown }} Step
+ * @typedef {{ op: string, path?: string, value?: unknown, by?: unknown, where?: unknown, tool?: string, cond?: unknown, then?: Step[], else?: Step[], message?: unknown, file?: string }} Step
  * @typedef {{ name: string, description?: string, kind: 'state'|'llm'|'http', steps?: Step[], prompt?: string, output?: Record<string, unknown>, url?: string, resultPath?: string, loadingPath?: string, errorPath?: string, then?: Step[] }} ToolDef
- * @typedef {{ title?: string, state?: Record<string, unknown>, derived?: Record<string, unknown>, tools?: ToolDef[], init?: string[], ui: unknown }} Program
+ * @typedef {{ title?: string, state?: Record<string, unknown>, derived?: Record<string, unknown>, tools?: ToolDef[], init?: string[], every?: { seconds: number, tool: string }[], ui: unknown }} Program
  * @typedef {{
  *   llm: (request: { tool: string, prompt: string, output?: Record<string, unknown> }) => Promise<unknown>,
  *   http: (url: string) => Promise<unknown>,
@@ -36,6 +36,7 @@ const MAX_CALL_DEPTH = 6;
  *   state: Record<string, unknown>,
  *   services: Services,
  *   commit: () => void,
+ *   effects?: { undo: () => void, say: (text: string) => void, copy: (text: string) => void, save: (value: unknown, file: string) => void },
  *   log?: (entry: { tool: string, kind: string, ok: boolean, message?: string, ms?: number }) => void,
  * }} RunContext
  */
@@ -140,7 +141,7 @@ async function runSteps(ctx, steps, scope, depth) {
           pointerSet(
             ctx.state,
             p,
-            list.filter((item, index) => !evaluate(step.where, { ...s, item, index, itemPath: `${p}/${index}` }))
+            list.filter((item, index) => !evaluate(step.where, { ...s, item, index, itemPath: `${p}/${index}`, outerPath: s.itemPath }))
           );
         }
         break;
@@ -164,10 +165,20 @@ async function runSteps(ctx, steps, scope, depth) {
         break;
       }
       case 'call':
-        await runTool(ctx, need(step.tool, 'tool'), { item: s.item, itemPath: s.itemPath, index: s.index, event: s.event }, depth + 1);
+        await runTool(ctx, need(step.tool, 'tool'), { item: s.item, itemPath: s.itemPath, outerPath: s.outerPath, index: s.index, event: s.event }, depth + 1);
         break;
       case 'if':
         await runSteps(ctx, truthy(evaluate(step.cond, s)) ? step.then ?? [] : step.else ?? [], scope, depth);
+        break;
+      case 'undo':
+        ctx.effects?.undo();
+        break;
+      case 'say':
+      case 'copy':
+        ctx.effects?.[step.op](String(evaluate(step.value, s) ?? ''));
+        break;
+      case 'save':
+        ctx.effects?.save(evaluate(step.value, s), step.file ?? 'download.txt');
         break;
       case 'guard':
         if (!truthy(evaluate(step.cond, s))) {

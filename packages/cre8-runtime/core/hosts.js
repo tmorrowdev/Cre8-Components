@@ -15,6 +15,9 @@ export const HTTP_HOSTS = Object.freeze({
   'hacker-news.firebaseio.com': 'Hacker News: /v0/topstories.json, /v0/item/{id}.json',
 });
 
+/** Rows kept by this site (src/data.ts), read the same way. */
+export const DATA_ADDRESS = /^\/data\/([a-z0-9-]+)\.json$/;
+
 /** @param {string} url */
 export function httpHostAllowed(url) {
   try {

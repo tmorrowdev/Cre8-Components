@@ -1,0 +1,68 @@
+/* Two views of one source (compare.html). */
+.compare {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cre8-spacing-12);
+  min-height: 100vh;
+  padding: var(--cre8-spacing-16) var(--cre8-spacing-24);
+  color: var(--cre8-color-content-default);
+}
+.compare :is(h1, h2, p) {
+  margin: 0;
+}
+.compare h1 {
+  font-size: 1.25rem;
+}
+.compare h2 {
+  font-size: 0.875rem;
+  margin-bottom: var(--cre8-spacing-8);
+}
+.compare header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--cre8-spacing-16);
+}
+.compare main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--cre8-spacing-16);
+}
+.compare section {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.pane {
+  flex: 1;
+  position: relative;
+  min-height: 80vh;
+  overflow: hidden;
+  border: 1px solid var(--cre8-color-border-default);
+  border-radius: var(--cre8-border-radius-container);
+  background: var(--cre8-color-bg-default);
+}
+.pane iframe {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  transform-origin: 0 0;
+}
+.compare pre {
+  overflow: auto;
+  padding: var(--cre8-spacing-16);
+  background: var(--cre8-color-bg-subtle);
+}
+#verdict[data-same='false'] {
+  padding: var(--cre8-spacing-4) var(--cre8-spacing-8);
+  background: var(--cre8-color-bg-error);
+}
+@media (max-width: 767px) {
+  .compare main {
+    grid-template-columns: 1fr;
+  }
+}

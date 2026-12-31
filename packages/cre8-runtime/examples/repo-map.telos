@@ -1,0 +1,37 @@
+// Which parts of my repo change together, and how did that grow?
+changes = []
+areas = []
+now = 22
+playing = no
+group = "Everything"
+span = "So far"
+months = ["Mar 2025", "Apr 2025", "May 2025", "Jun 2025", "Jul 2025", "Aug 2025", "Sep 2025", "Oct 2025", "Nov 2025", "Dec 2025", "Jan 2026", "Feb 2026", "Mar 2026", "Apr 2026", "May 2026", "Jun 2026", "Jul 2026", "Aug 2026", "Sep 2026", "Oct 2026", "Nov 2026", "Dec 2026"]
+
+! {
+  areas <~ "/data/repo-areas.json" as [{ name, kind, about, since: number, commits: number }]
+  changes <~ "/data/repo-changes.json" as [{ from, to, month: number, commits: number }]
+}
+every 1 { playing -> { now += 1  now >= 22 -> playing = no } }
+! play {
+  now >= 22 -> now = 1
+  playing = not playing
+}
+
+shown = filter(areas, since <= now and (group == "Everything" or kind == group))
+names = shown.name
+ties = filter(changes, month <= now and (span == "So far" or month == now) and contains(names, from) and contains(names, to))
+
+### "What changes together"
+"Two parts of the repo are tied when one commit touches both. Thicker means more often."
+!! if(playing, "Pause", "Play") play   ? now in 1..22 "Month"   ? group in ["Everything", "Design system", "Agents", "Apps", "Docs and checks"] "Show"   ? span in ["So far", "This month only"] "Count"
+&&&web ties by commits of shown "Parts of the repo changed in the same commit"
+[
+  # "Month"
+  ### at(months, now - 1)
+]   [
+  # "Parts"
+  ### count(shown)
+]   [
+  # "Shared commits, counted once per pair"
+  ### sum(ties.commits)
+]

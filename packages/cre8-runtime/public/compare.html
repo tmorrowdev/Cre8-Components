@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>One source, two libraries</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/cre8-wc/brands/cre8-a2ui/css/tokens_cre8-a2ui.css" />
+    <link rel="stylesheet" href="/app.css" />
+    <link rel="stylesheet" href="/compare.css" />
+  </head>
+  <body class="compare">
+    <header>
+      <div>
+        <h1>One source, two libraries</h1>
+        <p id="what">The same Telos file, drawn twice. Use either side; the other follows.</p>
+      </div>
+      <p id="verdict" role="status"></p>
+    </header>
+    <main>
+      <section aria-labelledby="left-name">
+        <h2 id="left-name">cre8</h2>
+        <div class="pane"><iframe id="left" title="Drawn with cre8" data-library="cre8"></iframe></div>
+      </section>
+      <section aria-labelledby="right-name">
+        <h2 id="right-name">shadcn/ui</h2>
+        <div class="pane"><iframe id="right" title="Drawn with shadcn/ui" data-library="shadcn"></iframe></div>
+      </section>
+    </main>
+    <details>
+      <summary>The source both sides run</summary>
+      <pre id="source"></pre>
+    </details>
+    <script type="module" src="/compare.js"></script>
+  </body>
+</html>

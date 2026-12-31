@@ -1,0 +1,20 @@
+// Quiz me on any topic, and let me check my answers
+topic = "The water cycle"
+level = "beginner"
+quiz = []
+
+[
+  ### "Study buddy"
+  ? topic   ? level in ["beginner", "intermediate", "expert"]
+  !!! "Make a quiz" {
+    quiz <~ "Write 4 multiple-choice questions about {topic} for a {level} learner. Each has 3 or 4 short choices, one correct answer copied exactly from the choices, and a one-sentence explanation." as [{ q, choices: [text], answer, why }]
+  }
+]
+** quiz
+  ### q
+  * choices
+    ! item { outer.picked = item }
+  item.picked ->
+    item.picked == answer -> ##+ "Right. {why}"
+    else ##- "It's {answer}. {why}"
+else "Pick a topic and press Make a quiz."

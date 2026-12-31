@@ -2,8 +2,11 @@
 // hands the finished program to ProgramRuntime, which renders it with cre8-wc.
 
 import '/cre8-wc/cdn/cre8-wc.esm.js';
-import { registerCatalog } from '/core/cre8.js';
 import { ProgramRuntime } from '/core/runtime.js';
+import { compilePartial, compileTelos } from '/core/telos.js';
+import { validateProgram } from '/core/validate.js';
+import { catalog, loadLibrary } from '/libraries.js';
+import { setPictureSource } from '/site.js';
 
 const $ = (id) => document.getElementById(id);
 const els = {
@@ -17,15 +20,18 @@ const els = {
   title: $('app-title'),
   surface: $('surface'),
   download: $('download'),
+  fullscreen: $('fullscreen'),
+  files: $('files'),
+  supplied: $('supplied'),
   toolsTable: $('tools-table'),
   toolCount: $('tool-count'),
   toolLog: $('tool-log'),
   stateView: $('state-view'),
-  brand: $('brand'),
+  source: $('source-view'),
+  sourceErrors: $('source-errors'),
   modelBadge: $('model-badge'),
 };
 
-const catalog = registerCatalog(await (await fetch('/cre8-wc/a2ui/catalog.json')).json());
 const info = await (await fetch('/api/info')).json();
 
 let token = sessionStorage.getItem('cre8-runtime-token') ?? '';
@@ -33,6 +39,8 @@ const threadId = crypto.randomUUID();
 /** AG-UI message history for this thread. */
 const messages = [];
 let busy = false;
+/** True while a new app is drawing itself from unfinished source. */
+let drawing = false;
 
 // ── the app runtime ───────────────────────────────────────────────────────
 
@@ -50,6 +58,7 @@ const runtime = new ProgramRuntime({
     llm: ({ prompt, output }) => postJson('/api/tools/llm', { prompt, output }),
     http: (url) => postJson('/api/tools/http', { url }),
   },
+  download: (name, text) => saveFile(name, text),
   onState: (state) => {
     els.stateView.textContent = JSON.stringify(state, null, 2);
   },
@@ -57,11 +66,110 @@ const runtime = new ProgramRuntime({
   onError: (message) => showNotice(`The app hit a problem: ${message}`, 'error'),
 });
 
+// ── pictures ──────────────────────────────────────────────────────────────
+
+// A described picture is made once its description is final, not while it is being written.
+setPictureSource(async ({ about, shape, signal }) => {
+  while (drawing && !signal.aborted) await new Promise((resolve) => setTimeout(resolve, 200));
+  if (signal.aborted) return undefined;
+  return (await postJson('/api/tools/picture', { about, shape })).url;
+});
+
+/** Pictures and logo the person added, sent along with each request. */
+let supplied = [];
+
+function showSupplied() {
+  els.supplied.hidden = !supplied.length;
+  els.supplied.replaceChildren(
+    ...supplied.map((file) => {
+      const li = document.createElement('li');
+      const img = document.createElement(file.kind === 'data' ? 'span' : 'img');
+      if (file.kind !== 'data') Object.assign(img, { src: file.url, alt: '' });
+      const remove = document.createElement('cre8-button');
+      remove.text = `Remove ${file.name}`;
+      remove.variant = 'tertiary';
+      remove.size = 'sm';
+      remove.addEventListener('click', () => {
+        supplied = supplied.filter((f) => f !== file);
+        showSupplied();
+      });
+      li.append(img, file.note ?? file.kind, remove);
+      return li;
+    })
+  );
+}
+
+function chooseFiles(kind) {
+  els.files.multiple = kind === 'picture';
+  els.files.onchange = async () => {
+    for (const file of els.files.files) {
+      try {
+        const res = await fetch('/api/files', { method: 'POST', headers: { ...headers(), 'content-type': file.type }, body: file });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error ?? 'That picture could not be added.');
+        if (kind === 'logo') supplied = supplied.filter((f) => f.kind !== 'logo');
+        supplied.push({ kind, name: file.name.replace(/["{}\n]/g, ''), url: data.result.url });
+      } catch (error) {
+        showNotice(error.message, 'error');
+      }
+    }
+    els.files.value = '';
+    showSupplied();
+  };
+  els.files.click();
+}
+$('data-files').addEventListener('change', async ({ target }) => {
+  const [file] = target.files;
+  target.value = '';
+  if (!file) return;
+  try {
+    const res = await fetch(`/api/data?name=${encodeURIComponent(file.name)}`, { method: 'POST', headers: { ...headers(), 'content-type': 'text/plain' }, body: file });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error ?? 'That file could not be added.');
+    const { url, kept, total } = data.result;
+    supplied.push({ kind: 'data', name: file.name.replace(/["{}\n]/g, ''), url, note: kept < total ? `data, first ${kept} of ${total} rows` : `data, ${total} rows` });
+    showSupplied();
+  } catch (error) {
+    showNotice(error.message, 'error');
+  }
+});
+$('add-data').addEventListener('click', () => $('data-files').click());
+$('add-logo').addEventListener('click', () => chooseFiles('logo'));
+$('add-pictures').addEventListener('click', () => chooseFiles('picture'));
+
+/** Telos source to a program the page may run, or the errors to show. */
+function compile(source) {
+  const compiled = compileTelos(source);
+  return compiled.ok ? validateProgram(compiled.program, catalog) : compiled;
+}
+
+/** Draw as much of the app as the source so far describes. */
+function draw(source) {
+  els.source.value = source;
+  els.source.scrollTop = els.source.scrollHeight;
+  if (!drawing) return;
+  const program = compilePartial(source);
+  if (program && validateProgram(program, catalog).ok) runtime.preview(program);
+}
+
+/** The source written so far, out of a tool call's unfinished JSON arguments. */
+function partialSource(args) {
+  const start = /"source"\s*:\s*"/.exec(args);
+  if (!start) return '';
+  const body = args.slice(start.index + start[0].length);
+  const text = /^(?:[^"\\]|\\u[0-9a-fA-F]{4}|\\[^u])*/.exec(body)[0];
+  return JSON.parse(`"${text}"`);
+}
+
 function loadProgram(program) {
   runtime.load(program);
+  els.source.value = program.source ?? '';
+  els.sourceErrors.textContent = '';
   els.title.textContent = program.title ?? 'Your app';
   els.reset.hidden = false;
   els.download.hidden = false;
+  els.fullscreen.hidden = false;
+  $('compare').hidden = false;
   els.prompt.label = 'Change this app';
   els.prompt.placeholder = 'Add a due date to each task';
   els.build.text = 'Change it';
@@ -69,7 +177,7 @@ function loadProgram(program) {
 }
 
 function renderTools(program) {
-  const kinds = { state: 'Instant', llm: 'Asks Claude', http: 'Live data' };
+  const kinds = { state: 'Instant', llm: 'Asks AI', http: 'Live data' };
   const tools = program.tools ?? [];
   els.toolCount.textContent = `(${tools.length})`;
   els.toolsTable.columns = [
@@ -108,16 +216,18 @@ async function build() {
     token = prompt('This server needs its access token') ?? '';
     sessionStorage.setItem('cre8-runtime-token', token);
   }
+  drawing = !runtime.program;
   setBusy(true);
   hideNotice();
   els.activity.replaceChildren();
-  const userMessage = { id: crypto.randomUUID(), role: 'user', content: request };
+  const files = supplied.map((f) => `- ${f.kind}: "${f.url}" (${f.name})`).join('\n');
+  const userMessage = { id: crypto.randomUUID(), role: 'user', content: files ? `${request}\n\nFiles the person supplied:\n${files}` : request };
   messages.push(userMessage);
 
   const body = {
     threadId,
     runId: crypto.randomUUID(),
-    state: runtime.program ? { program: runtime.program } : {},
+    state: !drawing ? { program: runtime.program } : {},
     messages,
     tools: [],
     context: [],
@@ -136,6 +246,7 @@ async function build() {
     showNotice(error.message, 'error');
   } finally {
     setBusy(false);
+    if (drawing) startOver();
   }
 }
 
@@ -171,7 +282,10 @@ function onAgentEvent(e) {
     case 'RUN_STARTED':
       summary = '';
       reasoning = '';
-      step(runtime.program ? 'Reading your app and the change you asked for' : 'Planning the app and the tools it needs', 'working');
+      step(runtime.program ? 'Reading your app and the change you asked for' : 'Planning the app', 'working');
+      break;
+    case 'CUSTOM':
+      if (e.name === 'direction') step(`Chose a form: ${Object.values(e.value).join(', ')}`, 'done');
       break;
     case 'REASONING_MESSAGE_CONTENT':
       reasoning += e.delta;
@@ -179,26 +293,28 @@ function onAgentEvent(e) {
       els.thinking.textContent = reasoning.slice(-600);
       break;
     case 'TOOL_CALL_START': {
-      const line = step(e.toolCallName === 'submit_program' ? 'Writing the program' : 'Looking things up', 'working');
-      calls.set(e.toolCallId, { name: e.toolCallName, args: '', line });
+      const line = step('Writing the app', 'working');
+      calls.set(e.toolCallId, { name: e.toolCallName, args: '', line, lines: 0 });
       break;
     }
     case 'TOOL_CALL_ARGS': {
       const call = calls.get(e.toolCallId);
       if (!call) break;
       call.args += e.delta;
-      if (call.name === 'submit_program') setStep(call.line, `Writing the program (${(call.args.length / 1024).toFixed(1)} KB)`, 'working');
+      if (e.delta.includes('\\n')) {
+        const source = partialSource(call.args);
+        const lines = source.split('\n').length;
+        if (lines > call.lines) {
+          call.lines = lines;
+          setStep(call.line, `Writing the app (${lines} lines)`, 'working');
+          draw(source);
+        }
+      }
       break;
     }
     case 'TOOL_CALL_END': {
       const call = calls.get(e.toolCallId);
       if (!call) break;
-      let args = {};
-      try {
-        args = JSON.parse(call.args || '{}');
-      } catch {}
-      if (call.name === 'get_component') setStep(call.line, `Looked up ${(args.names ?? []).join(', ')}`, 'done');
-      if (call.name === 'get_example') setStep(call.line, `Read the ${args.name} example`, 'done');
       if (call.name === 'submit_program') setStep(call.line, 'Checking it against the cre8 catalog', 'working');
       break;
     }
@@ -214,6 +330,7 @@ function onAgentEvent(e) {
     }
     case 'STATE_SNAPSHOT':
       if (e.snapshot?.program) {
+        drawing = false;
         loadProgram(e.snapshot.program);
         step(`Built "${e.snapshot.program.title}" with ${(e.snapshot.program.tools ?? []).length} tools`, 'done');
       }
@@ -261,7 +378,7 @@ function setBusy(on) {
   busy = on;
   els.build.loading = on;
   els.build.disabled = on;
-  if (on) els.surface.dataset.busy = '';
+  if (on && !drawing) els.surface.dataset.busy = '';
   else delete els.surface.dataset.busy;
 }
 function showNotice(text, status = 'warning') {
@@ -278,29 +395,55 @@ els.prompt.addEventListener('keydown', (e) => {
   if (e.key === 'Enter') build();
 });
 els.reset.addEventListener('click', () => {
+  startOver();
+  els.prompt.value = '';
+  els.activity.replaceChildren();
+  messages.length = 0;
+});
+
+function startOver() {
+  drawing = false;
+  runtime.stop();
   runtime.program = null;
+  els.source.value = '';
+  els.sourceErrors.textContent = '';
   els.surface.replaceChildren();
   els.title.textContent = 'Your app appears here';
   els.prompt.label = 'Ask for an app';
-  els.prompt.value = '';
   els.build.text = 'Build it';
   els.reset.hidden = true;
   els.download.hidden = true;
-  els.activity.replaceChildren();
+  els.fullscreen.hidden = true;
+  $('compare').hidden = true;
   els.toolsTable.rows = [];
   els.toolCount.textContent = '';
   els.stateView.textContent = '';
-  messages.length = 0;
+}
+
+els.source.addEventListener('input', () => {
+  const result = compile(els.source.value);
+  if (result.ok) {
+    const caret = els.source.selectionStart;
+    loadProgram(result.program);
+    els.source.setSelectionRange(caret, caret);
+  } else els.sourceErrors.textContent = result.errors.join('\n');
 });
+$('compare').addEventListener('click', () => {
+  localStorage.setItem('telos-compare', els.source.value);
+  window.open('/compare.html');
+});
+els.fullscreen.addEventListener('click', () => els.surface.requestFullscreen());
 els.download.addEventListener('click', () => {
   if (!runtime.program) return;
-  const blob = new Blob([JSON.stringify(runtime.program, null, 2)], { type: 'application/json' });
+  saveFile(`${(runtime.program.title ?? 'app').toLowerCase().replace(/[^a-z0-9]+/g, '-')}.telos`, runtime.program.source ?? '');
+});
+function saveFile(name, text) {
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = `${(runtime.program.title ?? 'app').toLowerCase().replace(/[^a-z0-9]+/g, '-')}.cre8.json`;
+  a.href = URL.createObjectURL(new Blob([text], { type: 'text/plain' }));
+  a.download = name;
   a.click();
   URL.revokeObjectURL(a.href);
-});
+}
 
 for (const ex of info.examples) {
   const b = document.createElement('cre8-button');
@@ -308,25 +451,41 @@ for (const ex of info.examples) {
   b.variant = 'secondary';
   b.size = 'sm';
   b.addEventListener('click', async () => {
-    const data = await (await fetch(`/examples/${ex.file}`)).json();
+    const result = compile(await (await fetch(`/examples/${ex.file}`)).text());
+    if (!result.ok) return showNotice(result.errors.join(' '), 'error');
     els.activity.replaceChildren();
-    step(`Opened the "${data.program.title}" example (built ahead of time, no Claude call)`, 'done');
+    step(`Opened the "${ex.title}" example (built ahead of time, no model call)`, 'done');
     hideNotice();
     messages.length = 0;
-    messages.push({ id: crypto.randomUUID(), role: 'user', content: data.request });
-    loadProgram(data.program);
+    messages.push({ id: crypto.randomUUID(), role: 'user', content: ex.request });
+    loadProgram(result.program);
   });
   els.examples.append(b);
 }
 
 els.modelBadge.text = info.model;
-els.brand.items = info.brands.map((b) => ({ label: b, value: b }));
-els.brand.value = info.brands.includes('cre8-a2ui') ? 'cre8-a2ui' : info.brands[0];
-els.brand.addEventListener('change', (e) => {
-  const b = e.detail?.value ?? els.brand.value;
+
+/** cre8-select reads its options once, as it first draws, so it joins the page with them. */
+function menu(id, label, items, value, onChange) {
+  const select = Object.assign(document.createElement('cre8-select'), { id, label, items, value });
+  select.addEventListener('change', (e) => onChange(e.detail?.value ?? select.value));
+  $('controls').append(select);
+}
+menu('library', 'Drawn with', [{ label: 'cre8', value: 'cre8' }, { label: 'shadcn/ui', value: 'shadcn' }, { label: 'Plain HTML', value: 'plain' }], 'cre8', async (name) => {
+  els.surface.dataset.wanted = name;
+  try {
+    const library = await loadLibrary(name);
+    if (els.surface.dataset.wanted !== name) return;
+    els.surface.dataset.library = name;
+    runtime.use(library);
+  } catch (error) {
+    showNotice(`That library could not be loaded: ${error.message}. Run "npm run build" and try again.`, 'error');
+  }
+});
+menu('brand', 'Theme', info.brands.map((b) => ({ label: b, value: b })), info.brands.includes('cre8-a2ui') ? 'cre8-a2ui' : info.brands[0], (b) => {
   $('brand-css').href = `/cre8-wc/brands/${b}/css/tokens_${b}.css`;
 });
 
 if (!info.credentials) {
-  showNotice('No Claude credentials on this server yet, so building new apps will fail. The examples still work. Set ANTHROPIC_API_KEY (or run the Anthropic CLI\'s `ant auth login`) and restart.', 'info');
+  showNotice('No LiteLLM key on this server yet, so building new apps will fail. The examples still work. Set LITELLM_API_KEY in .env and restart.', 'info');
 }

@@ -1,0 +1,35 @@
+# The gateway every model call in cre8-runtime goes through: npm run gateway
+# The site picks from these names with CRE8_RUNTIME_MODEL and CRE8_RUNTIME_TOOL_MODEL.
+# Keep each name the provider's own: replies carry it, and the trace viewer prices by it.
+model_list:
+  # Builds and edits programs: strong tool use, long JSON output.
+  - model_name: gpt-6.2-sol
+    litellm_params:
+      model: openai/gpt-6.2-sol
+      api_key: os.environ/OPENAI_API_KEY
+
+  # A program's own llm tools: short, structured, fast.
+  - model_name: gpt-6-luna
+    litellm_params:
+      model: openai/gpt-6-luna
+      api_key: os.environ/OPENAI_API_KEY
+
+  # Makes the pictures a page describes.
+  - model_name: gpt-image-2.6-flare
+    litellm_params:
+      model: openai/gpt-image-2.6-flare
+      api_key: os.environ/OPENAI_API_KEY
+    model_info:
+      mode: image_generation
+
+  - model_name: claude-opus-5-6
+    litellm_params:
+      model: anthropic/claude-opus-5-6
+      api_key: os.environ/ANTHROPIC_API_KEY
+
+litellm_settings:
+  # Leave out request fields the chosen model does not support.
+  drop_params: true
+
+general_settings:
+  master_key: os.environ/LITELLM_API_KEY

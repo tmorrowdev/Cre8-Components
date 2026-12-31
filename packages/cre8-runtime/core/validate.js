@@ -14,7 +14,7 @@
  */
 
 import { checkExpr } from './expr.js';
-import { HTTP_HOSTS, httpHostAllowed } from './hosts.js';
+import { DATA_ADDRESS, HTTP_HOSTS, httpHostAllowed } from './hosts.js';
 import { STEP_OPS, TOOL_KINDS, applyDerived } from './tools.js';
 import { collectHandlers, expand } from './template.js';
 import { validateSpec } from './cre8.js';
@@ -76,14 +76,14 @@ export function validateProgram(input, catalog) {
           checkExpr(t.url, `${at}.url`, errors);
           const literalBase = t.url.split('{{')[0];
           const host = /^https:\/\/([^/?#]+)/.exec(literalBase)?.[1];
-          if (!host || !httpHostAllowed(`https://${host}/`)) {
+          if (!DATA_ADDRESS.test(t.url) && (!host || !httpHostAllowed(`https://${host}/`))) {
             errors.push(`${at}.url: the host must be written literally and be one of ${Object.keys(HTTP_HOSTS).join(', ')}`);
           }
         }
         if (!t.resultPath && !t.then) errors.push(`${at}: set resultPath or then, or the result goes nowhere`);
       }
       for (const key of ['resultPath', 'loadingPath', 'errorPath']) {
-        if (t[key] !== undefined && (typeof t[key] !== 'string' || !/^(\/|\$item)/.test(t[key]))) {
+        if (t[key] !== undefined && (typeof t[key] !== 'string' || !/^(\/|\$item|\$up)/.test(t[key]))) {
           errors.push(`${at}.${key}: must be a "/pointer"`);
         }
       }
@@ -104,15 +104,20 @@ export function validateProgram(input, catalog) {
     else program.init.forEach((n, i) => !names.has(n) && errors.push(`init[${i}]: unknown tool "${n}"`));
   }
 
+  if (program.every !== undefined) {
+    if (!Array.isArray(program.every)) errors.push('every: must be an array');
+    else for (const e of program.every) if (!names.has(e?.tool) || !(e.seconds >= 0.2)) errors.push('every: needs a tool and at least 0.2 seconds');
+  }
+
   // ── handlers ───────────────────────────────────────────────────────────
   if (program.ui === undefined) errors.push('ui: missing');
   else {
     for (const { handler, inList } of collectHandlers(program.ui)) {
       if (handler.startsWith('set:')) {
         const target = handler.slice(4);
-        if (!target.startsWith('/') && !target.startsWith('$item')) {
+        if (!target.startsWith('/') && !/^\$(item|up)/.test(target)) {
           errors.push(`handler "${handler}": "set:" needs a "/pointer" or "$item/…" target`);
-        } else if (target.startsWith('$item') && !inList) {
+        } else if (/^\$(item|up)/.test(target) && !inList) {
           errors.push(`handler "${handler}": "$item" only works inside $each`);
         }
       } else if (!names.has(handler)) {
@@ -150,8 +155,8 @@ function checkSteps(steps, at, errors) {
     if (!isObject(step)) return errors.push(`${here}: must be an object`);
     const s = /** @type {Record<string, any>} */ (step);
     if (!STEP_OPS.includes(s.op)) return errors.push(`${here}.op: must be one of ${STEP_OPS.join(', ')}`);
-    const needsPath = !['call', 'if', 'guard'].includes(s.op);
-    if (needsPath && (typeof s.path !== 'string' || !/^(\/|\$item)/.test(s.path))) {
+    const needsPath = !['call', 'if', 'guard', 'undo', 'say', 'copy', 'save'].includes(s.op);
+    if (needsPath && (typeof s.path !== 'string' || !/^(\/|\$item|\$up)/.test(s.path))) {
       errors.push(`${here}.path: needs a "/pointer" or "$item/…"`);
     }
     if (s.op === 'call' && typeof s.tool !== 'string') errors.push(`${here}.tool: name the tool to call`);

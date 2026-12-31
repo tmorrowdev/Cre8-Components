@@ -1,3 +1,18 @@
 node_modules/
+# Local trace database (npm run traces).
+.phoenix/
 # Created when the package is installed on its own with npm (see README).
 package-lock.json
+# LITELLM_API_KEY, shared by the gateway and the site.
+.env
+# Pictures made for apps, and uploaded ones.
+.pictures/
+# Built from shadcn/ and links/ (npm run build).
+public/shadcn/
+public/links/
+# Data people add.
+.data/
+# Comparison runs (npm run eval).
+.eval/
+# The repo ignores evals/ elsewhere; this one is source.
+!evals/

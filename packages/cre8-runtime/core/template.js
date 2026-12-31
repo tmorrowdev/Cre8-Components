@@ -8,7 +8,7 @@
  * adds lives in four places:
  *
  *   prop values   { "$bind": "/ptr" }, { "$expr": … }, "text with {{/ptr}}"
- *   text nodes    "Total: {{/total}}"
+ *   text nodes    "Total: {{/total}}", { "$expr": … }
  *   content lists { "$each": "/todos", "where": …, "node": {…}, "empty": [...] }
  *                 { "$if": …, "then": {…} | [...], "else": {…} | [...] }
  *   handlers      inside $each, "remove_todo" becomes "remove_todo|/todos/2|2"
@@ -52,6 +52,7 @@ function expandChild(child, scope, options, at) {
     const o = /** @type {Record<string, unknown>} */ (child);
     if ('$each' in o) return expandEach(o, scope, options, at);
     if ('$if' in o) return expandIf(o, scope, options, at);
+    if ('$expr' in o) return [String(evaluate(o.$expr, scope) ?? '')];
     if (typeof o.component !== 'string') throw new Error('a node needs a "component" tag name');
     return [expandNode(/** @type {Node} */ (o), scope, options, at)];
   } catch (error) {
@@ -76,7 +77,7 @@ function expandEach(o, scope, options, at) {
   const out = [];
   list.forEach((item, index) => {
     /** @type {Scope} */
-    const itemScope = { ...scope, item, index, itemPath: `${listPath}/${index}` };
+    const itemScope = { ...scope, item, index, itemPath: `${listPath}/${index}`, outerPath: scope.itemPath };
     if (o.where !== undefined && !evaluate(o.where, itemScope)) return;
     out.push(...expandChild(o.node, itemScope, options, `${at}.$each[${index}]`));
   });
@@ -86,7 +87,7 @@ function expandEach(o, scope, options, at) {
     // validation always expands it once against a blank item.
     if (list.length === 0) {
       /** @type {Scope} */
-      const probe = { ...scope, item: {}, index: 0, itemPath: `${listPath}/0` };
+      const probe = { ...scope, item: {}, index: 0, itemPath: `${listPath}/0`, outerPath: scope.itemPath };
       if (o.where !== undefined) evaluate(o.where, probe);
       out.push(...expandChild(o.node, probe, options, `${at}.$each.node`));
     }
@@ -196,17 +197,17 @@ function rewriteEvents(events, scope) {
 /** @param {string} handler @param {Scope} scope */
 function tagHandler(handler, scope) {
   if (!scope.itemPath) return handler;
-  return [handler, scope.itemPath, String(scope.index ?? 0)].join(HANDLER_SEPARATOR);
+  return [handler, scope.itemPath, String(scope.index ?? 0), ...(scope.outerPath ? [scope.outerPath] : [])].join(HANDLER_SEPARATOR);
 }
 
 /**
  * Undo tagHandler: the tool (or "set:" target) plus which list item fired it.
  * @param {string} handler
- * @returns {{ name: string, itemPath?: string, index?: number }}
+ * @returns {{ name: string, itemPath?: string, index?: number, outerPath?: string }}
  */
 export function parseHandler(handler) {
-  const [name, itemPath, index] = handler.split(HANDLER_SEPARATOR);
-  return itemPath ? { name, itemPath, index: Number(index) } : { name };
+  const [name, itemPath, index, outerPath] = handler.split(HANDLER_SEPARATOR);
+  return itemPath ? { name, itemPath, index: Number(index), ...(outerPath ? { outerPath } : {}) } : { name };
 }
 
 /**

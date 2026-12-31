@@ -33,6 +33,7 @@ body {
 }
 .top-controls {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-end;
   gap: 16px;
 }
@@ -141,6 +142,23 @@ body {
   mask-image: linear-gradient(to bottom, transparent, #000 30%);
 }
 
+.supplied {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 13px;
+}
+.supplied li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.supplied img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
 .stage-head {
   display: flex;
   justify-content: space-between;
@@ -153,6 +171,36 @@ body {
   border-radius: var(--cre8-border-radius-container, 10px);
   padding: 16px;
   background: var(--cre8-color-bg-subtle, #fafafa);
+}
+/* Stacked things breathe; an action beside something else hugs the end of the row. */
+.surface :is(cre8-layout-container, cre8-card, cre8-grid-item, telos-section) > * + * {
+  margin-top: 12px;
+}
+.surface :is(cre8-text-passage, cre8-inline-alert) {
+  display: block;
+}
+.surface cre8-badge {
+  display: block;
+  width: fit-content;
+}
+.surface cre8-text-passage + cre8-progress-meter {
+  margin-top: 4px;
+}
+@media (min-width: 768px) {
+  .surface cre8-grid:has(> cre8-grid-item > :is(cre8-button, cre8-danger-button):only-child) > cre8-grid-item:not(:has(> :is(cre8-button, cre8-danger-button):only-child)) {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .surface cre8-grid:has(> cre8-grid-item > :is(cre8-button, cre8-danger-button):only-child) > cre8-grid-item {
+    align-self: center;
+  }
+  .surface cre8-grid > cre8-grid-item:has(> :is(cre8-button, cre8-danger-button):only-child) {
+    flex: none;
+    width: auto;
+  }
+  .surface cre8-grid:has(> cre8-grid-item > :is(cre8-field, cre8-select, cre8-date-picker)) > cre8-grid-item:nth-child(n) {
+    align-self: end;
+  }
 }
 .surface:empty::after {
   content: 'Ask for something on the left, or open an example.';
@@ -184,6 +232,28 @@ body {
   background: var(--cre8-color-bg-subtle, #f6f6f6);
   border-radius: var(--cre8-border-radius-default, 8px);
   padding: 12px;
+}
+.drawer textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 12px 0 0;
+  resize: vertical;
+  tab-size: 2;
+  font-family: var(--cre8-font-family-mono, ui-monospace, monospace);
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--cre8-color-content-default);
+  background: var(--cre8-color-bg-subtle, #f6f6f6);
+  border: 1px solid var(--cre8-color-border-default, #e5e5e5);
+  border-radius: var(--cre8-border-radius-default, 8px);
+  padding: 12px;
+}
+#source-errors {
+  margin: 8px 0 0;
+  white-space: pre-line;
+  font-size: 13px;
+  color: var(--cre8-color-content-error, #c62828);
 }
 .drawer cre8-table {
   margin-top: 12px;

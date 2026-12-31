@@ -1,0 +1,45 @@
+// Trip agent: a plan you approve, with reasons, and a way back.
+city = "Lisbon"
+budget = 900
+plan = [
+  { title: "Compare flights", cost: 180, status: "done", why: "The Tuesday flight is cheapest and lands before noon." }
+  { title: "Hold a hotel in Alfama", cost: 420, status: "now", why: "It is a short walk from everything on your list." }
+  { title: "Book the tile museum", cost: 24, status: "waiting", why: "You said you like quiet mornings." }
+]
+talk = [{ who: "me", text: "Three days, not too rushed." }, { who: "Planner", text: "I kept **one thing per day** and left the evenings free." }]
+note = ""
+ideas = ["Make it cheaper", "Add a day trip"]
+answer = nothing
+total = sum(plan.cost)
+
+[
+  ### "Three days in Lisbon"
+  (
+    # "Planned so far"
+    #### currency(total)
+  )   (
+    ? budget in 300..2000 by 50 "Budget"
+    total > budget -> #- "Over by {currency(total - budget)}"
+  )
+  *steps plan
+    ## title   # currency(cost)
+    ^ why
+    status == "now" -> !? "Approve" "This spends {currency(cost)} of your budget." { item.status = "done", say "Approved" }
+    status != "done" -> ! "Skip" { plan -= item }
+  else # "Nothing planned."
+  undoable -> ! "Undo" undo
+]
+[
+  ### "Talk it over"
+  *talk talk
+    #prose text
+  * ideas
+    ! item { note = item }
+  ? note "Message"   !!! "Send" {
+    note or stop "Write a message first."
+    talk += { who: "me", text: note }
+    answer <~ "You are a trip planner for {city}, budget {budget}, plan so far: {join(plan.title, ", ")}. Reply in at most two sentences to: {note}" as { reply: text }
+    talk += { who: "Planner", text: answer.reply }
+    note = ""
+  }
+]

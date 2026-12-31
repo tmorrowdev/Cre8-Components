@@ -1,0 +1,72 @@
+vendors = [{ name: "Clay & Kiln", id: "clay" }, { name: "Thread Studio", id: "thread" }, { name: "Paper Grove", id: "paper" }]
+goods = [{ title: "Speckled stoneware mug", maker: "Clay & Kiln", price: 28, look: "Hand-thrown speckled stoneware mug on a potter's workbench in daylight" }, { title: "Botanical embroidery kit", maker: "Thread Studio", price: 34, look: "Botanical embroidery hoop, linen and colorful threads laid out in soft daylight" }, { title: "Handbound pocket journal", maker: "Paper Grove", price: 18, look: "Handbound pocket journal with a marbled paper cover on a bookbinder's table" }]
+cart = []
+vote = ""
+shop = ""
+titleDraft = ""
+priceDraft = 0
+note = ""
+total = sum(cart.price)
+voteCounts = map(vendors, if(id == vote, 1, 0))
+@logo "Maker Row"   ! "Browse" "#market"   ! "Vote" "#vendors"   ! "Sell" "#sell"   !! "Bag" "#bag"
+===== bold @ "A lively craft market table with handmade ceramics, embroidered textiles and handbound books in warm afternoon light"
+#### "Find something made by hand"
+## "Shop crafts and creative projects, and vote for your favorite maker."
+!!! "Explore the market" "#market"
+==== "market"
+### "The market"
+# "Sample listings to get you started."
+*** goods
+  [
+    look -> @@ look
+    ### title
+    # maker
+    ## currency(price)
+    !! "Add to bag" { cart += item, say "Added to your bag" }
+  ]
+==== tint "vendors"
+### "Vote for your favorite maker"
+## "You get one vote. Pick a different maker to move it."
+* vendors
+  [
+    ## name   # "{if(vote == id, 1, 0)} {if(vote == id, "vote", "votes")}"
+    * goods where lower(maker) == lower(outer.name)
+      look -> @ look   # title
+      else # "{title} · No photo available"
+    vote == id -> ! "Remove my vote" { vote = "" }
+    else !! "Vote for {name}" { vote = id }
+  ]
+[
+  ### "Votes by maker"
+  ### voteCounts by vendors.name
+  # "Only votes in this tab are shown."
+]
+==== soft "sell"
+### "List your craft or project"
+[
+  ? shop "Vendor name"   ? titleDraft "Item name"
+  ? priceDraft "Price in USD"
+  !!! "Publish listing" {
+    trim(shop) or stop "Enter a vendor name."
+    trim(titleDraft) or stop "Enter an item name."
+    priceDraft > 0 or stop "Enter a price greater than zero."
+    lower(trim(shop)) != "clay & kiln" and lower(trim(shop)) != "thread studio" and lower(trim(shop)) != "paper grove" or stop "Choose a name other than the sample vendors."
+    not any(vendors, id == lower(trim(shop))) -> vendors += { name: trim(shop), id: lower(trim(shop)) }
+    goods += { title: trim(titleDraft), maker: trim(shop), price: round(priceDraft * 100) / 100, look: "" }
+    titleDraft = ""
+    priceDraft = 0
+    say "Your listing is live in this tab."
+  }
+]
+==== "bag"
+### "Your bag"
+* cart
+  ## title   # currency(price)   ! "Remove" { cart -= item }
+else # "Your bag is empty."
+count(cart) > 0 ->
+  ### "Subtotal: {currency(total)}"
+  !! "Download bag" { save cart "maker-row-bag.csv" }
+!!! "Keep browsing" "#market"
+=== foot
+@logo "Maker Row"
+# "Demo only: listings, votes and bags stay in this tab. No live checkout, payments or shared vote totals."

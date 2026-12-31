@@ -1,0 +1,15 @@
+// A tip calculator that splits the bill between friends
+bill = 86.40
+tip = 18%
+people = 3
+extra = bill * tip
+total = bill + extra
+each = total / max(1, people)
+
+[
+  ### "Split the bill"
+  ? bill   ? tip in [15%, 18%, 20%, 25%]   ? people
+  ---
+  ### "{if(people > 1, "Each person pays", "You pay")} {currency(each)}"
+  # "{currency(bill)} bill + {currency(extra)} tip = {currency(total)}"
+]

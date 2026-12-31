@@ -1,0 +1,52 @@
+// A website for a neighbourhood coffee bar
+
+name = ""
+guests = 2
+day = "2027-02-13"
+booked = no
+menu = [
+  { dish: "Cortado", note: "Double shot, steamed oat or whole milk", price: 4.2, look: "a cortado in a small glass on a stone counter" }
+  { dish: "Cardamom bun", note: "Baked here every morning at six", price: 4.8, look: "a glossy braided cardamom bun on a plate" }
+  { dish: "Cold brew", note: "Steeped eighteen hours, served over ice", price: 5, look: "cold brew coffee over ice in a tall glass" }
+]
+
+@logo "Halfmoon Coffee"   ! "Menu" "#menu"   ! "Our story" "#story"   !! "Book a table" "#book"
+
+===== dark @ "a small coffee bar at dawn, warm lamps, barista behind the counter, seen from the street"
+#### "Coffee worth getting up for"
+"Small-batch roasts and warm buns, on the corner since 2014."
+~
+!!! "Book a table" "#book"   !! "See the menu" "#menu"
+
+==== "Menu"
+### "What people come back for"
+*** menu
+  [
+    @@ look
+    ### "{dish}, {currency(price)}"
+    # note
+  ]
+
+==== soft "Story"
+@@@ "hands pouring latte art, close up, morning light"   (
+  ### "Roasted twelve steps from your cup"
+  "We buy from six farms, roast on Tuesdays and Fridays, and stop when it is gone."
+  # "Beans are sold by the bag at the counter."
+)
+
+==== tint "Book"
+(
+  ### "Save a seat"
+  "Tables are held for fifteen minutes."
+)   [
+  booked -> ##+ "See you on {date(day)}, {name}. Table for {guests}."
+  else ? name "Your name"
+  not booked -> ? guests   ? day
+  not booked -> !!! "Book it" {
+    name or stop "Tell us your name first."
+    booked = yes
+  }
+]
+
+=== foot
+@logo "Halfmoon Coffee"   # "14 Mill Lane. Open every day, 7 to 4."

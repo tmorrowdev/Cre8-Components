@@ -13,7 +13,11 @@
  *   { "$ref": "$item/price" }           a value from the current list item
  *   { "$fn": "sum", "args": [ {"$ref": "/items"}, "price" ] }
  *
- * Refs: "/pointer" (state), "$item" / "$item/x", "$index", "$event" (the value an
+ *   { "$where": list, "cond": expr }     the items for which cond holds
+ *   { "$map": list, "to": expr }         one value per item
+ *
+ * Refs: "/pointer" (state), "$item" / "$item/x", "$up/x" (the item around a
+ * nested list), "$index", "$event" (the value an
  * input event carried), "$result" / "$result/x" (what an llm or http tool got back).
  */
 
@@ -23,6 +27,8 @@ import { pointerGet } from './pointer.js';
  * @typedef {object} Scope
  * @property {Record<string, unknown>} state
  * @property {unknown} [item]
+ * @property {unknown} [outer]     inside $where or $map: the item around the list
+ * @property {string} [outerPath]  pointer to the item around the current one
  * @property {string} [itemPath]   pointer to the current item, e.g. "/todos/2"
  * @property {number} [index]
  * @property {unknown} [event]
@@ -58,6 +64,9 @@ const pick = (item, key) =>
 
 let uuidCounter = 0;
 
+/** Dates and other words compare in reading order; anything else as numbers. @param {unknown} a @param {unknown} b */
+const order = (a, b) => (typeof a === 'string' && typeof b === 'string' && a.trim() && b.trim() && (isNaN(Number(a)) || isNaN(Number(b))) ? (a < b ? -1 : a > b ? 1 : 0) : num(a) - num(b));
+
 /** Every function a generated tool can call. Pure, total, and small on purpose. */
 export const FUNCTIONS = /** @type {Record<string, (...a: any[]) => unknown>} */ ({
   // arithmetic
@@ -73,6 +82,7 @@ export const FUNCTIONS = /** @type {Record<string, (...a: any[]) => unknown>} */
   floor: (a) => Math.floor(num(a)),
   ceil: (a) => Math.ceil(num(a)),
   abs: (a) => Math.abs(num(a)),
+  pow: (a, b) => num(num(a) ** num(b)),
   min: (...a) => (a.length === 1 && Array.isArray(a[0]) ? Math.min(...a[0].map(num)) : Math.min(...a.map(num))),
   max: (...a) => (a.length === 1 && Array.isArray(a[0]) ? Math.max(...a[0].map(num)) : Math.max(...a.map(num))),
   number: (a) => num(a),
@@ -81,10 +91,10 @@ export const FUNCTIONS = /** @type {Record<string, (...a: any[]) => unknown>} */
   // comparison and logic
   eq: (a, b) => a === b || (typeof a !== 'object' && str(a) === str(b)),
   neq: (a, b) => !(a === b || (typeof a !== 'object' && str(a) === str(b))),
-  gt: (a, b) => num(a) > num(b),
-  gte: (a, b) => num(a) >= num(b),
-  lt: (a, b) => num(a) < num(b),
-  lte: (a, b) => num(a) <= num(b),
+  gt: (a, b) => order(a, b) > 0,
+  gte: (a, b) => order(a, b) >= 0,
+  lt: (a, b) => order(a, b) < 0,
+  lte: (a, b) => order(a, b) <= 0,
   and: (...a) => a.every(truthy),
   or: (...a) => a.some(truthy),
   not: (a) => !truthy(a),
@@ -156,13 +166,38 @@ export const FUNCTIONS = /** @type {Record<string, (...a: any[]) => unknown>} */
   now: () => new Date().toISOString(),
   today: () => new Date().toISOString().slice(0, 10),
   date: (iso, style = 'medium') => {
-    const d = new Date(str(iso));
+    // A plain date means that day here, not midnight in Greenwich.
+    const d = new Date(/^\d{4}-\d\d-\d\d$/.test(str(iso)) ? `${iso}T00:00` : str(iso));
     if (Number.isNaN(d.getTime())) return str(iso);
     const s = str(style);
     if (s === 'time') return d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
     if (s === 'weekday') return d.toLocaleDateString(undefined, { weekday: 'short' });
     return d.toLocaleDateString(undefined, { dateStyle: s === 'long' ? 'long' : s === 'short' ? 'short' : 'medium' });
   },
+  /** How a number moved: "▲ 12%". */
+  change: (now, before) => {
+    const [a, b] = [Number(now) || 0, Number(before) || 0];
+    if (a === b) return 'No change';
+    const size = b ? new Intl.NumberFormat(undefined, { style: 'percent', maximumFractionDigits: 1 }).format(Math.abs((a - b) / b)) : new Intl.NumberFormat().format(Math.abs(a - b));
+    return `${a > b ? '▲' : '▼'} ${size}`;
+  },
+  /** Whether a chart has anything to draw. */
+  _drawn: (...lists) => lists.some((l) => Array.isArray(l) && l.some((n) => Number(n))),
+  /** Decimals a chart's axis needs: none when it counts things. */
+  _decimals: (...lists) => (lists.every((l) => !Array.isArray(l) || l.every((n) => Number.isInteger(Number(n)))) ? 0 : null),
+  _sure: (n, part) => {
+    const share = Number(n) > 1 ? Number(n) / 100 : Number(n) || 0;
+    const [word, status] = share >= 0.8 ? ['High', 'success'] : share >= 0.5 ? ['Medium', 'warning'] : ['Low', 'error'];
+    return part === 'status' ? status : `${word} confidence, ${Math.round(share * 100)}%`;
+  },
+  _stage: (item) => {
+    const o = /** @type {Record<string, unknown>} */ (item && typeof item === 'object' ? item : {});
+    const word = String(o.status ?? o.state ?? o.stage ?? '').toLowerCase();
+    if (/fail|error|block/.test(word)) return 'failed';
+    if (/^(done|complete|finish|success|approved)/.test(word) || o.done === true) return 'done';
+    return /now|doing|running|active|current|progress|working/.test(word) ? 'now' : 'waiting';
+  },
+  _mine: (who) => /^(me|you|user|i)$/i.test(String(who ?? '').trim()),
   uuid: () => {
     const c = /** @type {{ randomUUID?: () => string }} */ (globalThis.crypto ?? {});
     return c.randomUUID ? c.randomUUID() : `id-${Date.now().toString(36)}-${(uuidCounter++).toString(36)}`;
@@ -180,6 +215,10 @@ export function readRef(ref, scope) {
   if (r === '$index') return scope.index;
   if (r === '$event') return scope.event;
   if (r === '$item' || r.startsWith('$item/')) return pointerGet(scope.item, r.slice('$item'.length));
+  if (r === '$up' || r.startsWith('$up/')) {
+    const rest = r.slice('$up'.length);
+    return scope.outer === undefined ? pointerGet(scope.state, outerPath(ref, scope) + rest) : pointerGet(scope.outer, rest);
+  }
   if (r === '$result' || r.startsWith('$result/')) return pointerGet(scope.result, r.slice('$result'.length));
   if (r.startsWith('/') || r === '') return pointerGet(scope.state, r);
   throw new Error(`unknown reference "${ref}" (use "/pointer", "$item/…", "$index", "$event" or "$result/…")`);
@@ -196,8 +235,16 @@ export function resolvePath(path, scope) {
     if (!scope.itemPath) throw new Error(`"${path}" used outside a list item`);
     return scope.itemPath + p.slice('$item'.length);
   }
+  if (p === '$up' || p.startsWith('$up/')) return outerPath(path, scope) + p.slice('$up'.length);
   if (!p.startsWith('/')) throw new Error(`path "${path}" must be a "/pointer" or "$item/…"`);
   return p;
+}
+
+/** The item around this one. Failing a recorded one, "/days/1/tasks/2" sits inside "/days/1". @param {string} ref @param {Scope} scope */
+function outerPath(ref, scope) {
+  const outer = scope.outerPath ?? scope.itemPath?.split('/').slice(0, -2).join('/');
+  if (!outer) throw new Error(`"${ref}" used outside a nested list`);
+  return outer;
 }
 
 /** @param {string} s @param {Scope} scope */
@@ -225,6 +272,15 @@ export function evaluate(expr, scope) {
     return v === undefined ? o.default : v;
   }
   if ('$expr' in o) return evaluate(o.$expr, scope);
+  if ('$where' in o || '$map' in o) {
+    const list = evaluate('$where' in o ? o.$where : o.$map, scope);
+    const items = Array.isArray(list) ? list : [];
+    /** @param {unknown} item @param {number} index */
+    const inside = (item, index) => ({ ...scope, item, index, itemPath: undefined, outer: scope.item });
+    return '$where' in o
+      ? items.filter((item, i) => truthy(evaluate(o.cond, inside(item, i))))
+      : items.map((item, i) => evaluate(o.to, inside(item, i)));
+  }
   if (typeof o.$fn === 'string') {
     const fn = Object.prototype.hasOwnProperty.call(FUNCTIONS, o.$fn) ? FUNCTIONS[o.$fn] : undefined;
     if (!fn) throw new Error(`unknown function "${o.$fn}"`);
@@ -273,7 +329,7 @@ export function checkExpr(expr, at, errors) {
 /** @param {string} ref @param {string} at @param {string[]} errors */
 function checkRef(ref, at, errors) {
   const r = ref.trim();
-  if (r === '$index' || r === '$event' || r === '$item' || r === '$result') return;
-  if (r.startsWith('$item/') || r.startsWith('$result/') || r.startsWith('/')) return;
+  if (r === '$index' || r === '$event' || r === '$item' || r === '$up' || r === '$result') return;
+  if (r.startsWith('$item/') || r.startsWith('$up/') || r.startsWith('$result/') || r.startsWith('/')) return;
   errors.push(`${at}: bad reference "${ref}" (use "/pointer", "$item/…", "$index", "$event" or "$result/…")`);
 }
