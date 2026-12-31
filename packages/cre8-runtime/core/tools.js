@@ -143,9 +143,12 @@ export async function runTool(ctx, name, extra = {}, depth = 0) {
     let result;
     try {
       if (tool.kind === 'llm') {
-        result = await ctx.services.llm({ tool: name, prompt: interpolate(tool.prompt ?? '', scope), output: tool.output });
+        const prompt = interpolate(tool.prompt ?? '', scope);
+        // A model would make up what it says there.
+        if (/^\s*https?:\/\/\S+\s*$/.test(prompt)) throw new Error('This app can only open a web address that is written out in it.');
+        result = await ctx.services.llm({ tool: name, prompt, output: tool.output });
       } else if (tool.kind === 'http') {
-        result = await ctx.services.http(interpolate(tool.url ?? '', scope));
+        result = await ctx.services.http(interpolate(tool.url ?? '', scope, encodeURIComponent));
       } else {
         throw new Error(`unknown tool kind "${tool.kind}"`);
       }

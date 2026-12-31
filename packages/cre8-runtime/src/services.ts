@@ -83,11 +83,15 @@ export function runHttpTool(url: string): Promise<unknown> {
 
 async function fetchJson(url: string): Promise<unknown> {
   if (!httpHostAllowed(url)) throw new Error('That address is not one this app may call.');
+  const { hostname } = new URL(url);
   const res = await fetch(url, {
     headers: { accept: 'application/json', 'user-agent': 'cre8-runtime/0.1' },
-    redirect: 'error',
+    redirect: 'manual', // never followed: it could lead off the list
     signal: AbortSignal.timeout(10_000),
+  }).catch((error: Error) => {
+    throw new Error(error.name === 'TimeoutError' ? `${hostname} took too long to answer.` : `${hostname} could not be reached.`);
   });
+  if (res.status >= 300 && res.status < 400) throw new Error(`What was asked of ${hostname} has moved, so it cannot be read.`);
   if (!res.ok) throw new Error(`The service answered ${res.status}.`);
   const length = Number(res.headers.get('content-length') ?? 0);
   if (length > MAX_HTTP_BYTES) throw new Error('The answer was too large.');

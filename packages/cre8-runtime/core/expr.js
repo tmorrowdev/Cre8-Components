@@ -63,6 +63,18 @@ const pick = (item, key) =>
       ? /** @type {Record<string, unknown>} */ (item)[String(key)]
       : undefined;
 
+/**
+ * The field a list's items keep something under, given its name or the words a
+ * menu shows for it: "Due date" finds dueDate and due_date.
+ * @param {unknown[]} list @param {unknown} key
+ */
+function fieldOf(list, key) {
+  const item = list.find((x) => x && typeof x === 'object');
+  if (!item || !key || Object.hasOwn(/** @type {object} */ (item), String(key))) return key;
+  const plain = (/** @type {string} */ s) => s.toLowerCase().replace(/[\s_-]/g, '');
+  return Object.keys(/** @type {object} */ (item)).find((k) => plain(k) === plain(String(key))) ?? key;
+}
+
 let uuidCounter = 0;
 
 /** Dates and other words compare in reading order; anything else as numbers. @param {unknown} a @param {unknown} b */
@@ -140,11 +152,13 @@ export const FUNCTIONS = /** @type {Record<string, (...a: any[]) => unknown>} */
   search: (a, key, q) => {
     const needle = str(q).toLowerCase().trim();
     if (!needle) return arr(a);
+    key = fieldOf(arr(a), key);
     return arr(a).filter((x) => str(pick(x, key)).toLowerCase().includes(needle));
   },
   pluck: (a, key) => arr(a).map((x) => pick(x, key)),
   sort: (a, key, dir = 'asc') => {
-    const sign = str(dir) === 'desc' ? -1 : 1;
+    const sign = /^desc/i.test(str(dir)) ? -1 : 1;
+    key = fieldOf(arr(a), key);
     return [...arr(a)].sort((x, y) => {
       const vx = pick(x, key);
       const vy = pick(y, key);
@@ -165,7 +179,11 @@ export const FUNCTIONS = /** @type {Record<string, (...a: any[]) => unknown>} */
 
   // time and ids
   now: () => new Date().toISOString(),
-  today: () => new Date().toISOString().slice(0, 10),
+  // The date here, as date() reads it, not in Greenwich.
+  today: () => {
+    const d = new Date();
+    return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
+  },
   date: (iso, style = 'medium') => {
     // A plain date means that day here, not midnight in Greenwich.
     const d = new Date(/^\d{4}-\d\d-\d\d$/.test(str(iso)) ? `${iso}T00:00` : str(iso));
@@ -248,9 +266,9 @@ function outerPath(ref, scope) {
   return outer;
 }
 
-/** @param {string} s @param {Scope} scope */
-export function interpolate(s, scope) {
-  return s.replace(TEMPLATE, (_, ref) => str(readRef(ref, scope)));
+/** @param {string} s @param {Scope} scope @param {(value: string) => string} [write]  how each value is written into the text */
+export function interpolate(s, scope, write = (value) => value) {
+  return s.replace(TEMPLATE, (_, ref) => write(str(readRef(ref, scope))));
 }
 
 /**

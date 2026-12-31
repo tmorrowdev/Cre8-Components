@@ -26,7 +26,7 @@ Values: "text", 12.5, 18% (= 0.18), yes, no, nothing, [a, b], { title: "x", done
 Text has holes: "Hi {name}, {count(todos)} left". A hole takes any expression.
 Operators: + - * / % == != < > <= >= and or not. \`name or "none"\` falls back.
 A field of a list: todos.price is every price (sum(todos.price)); todos.done, when done is yes/no, is the todos that are done.
-Per item, with the item's fields in reach: count(todos, not done), filter(list, price > 5), reject(list, done), sum(list, price * qty), map, any, all, find, avg, min, max. Inside * people, the person is in reach too: sum(expenses, if(paidBy == name, cost, 0)); write outer.name when both have the field. Also sort(list, field, desc), search(list, field, query).
+Per item, with the item's fields in reach: count(todos, not done), filter(list, price > 5), reject(list, done), sum(list, price * qty), map, any, all, find, avg, min, max. Inside * people, the person is in reach too: sum(expenses, if(paidBy == name, cost, 0)); write outer.name when both have the field. Also sort(list, field, desc), search(list, field, query); field and direction may be names the person picks: ? key in ["price", "title"], then sort(list, key).
 Other functions: ${FUNCTION_NAMES.join(', ')}. currency(n, "EUR"), fixed(n, 2), pow(1.05, years), percent(0.25), date(iso, "long"), plural(n, "item", "items") for the word alone ("{n} {plural(n, "item", "items")}"), if(cond, a, b).
 
 ## Marks

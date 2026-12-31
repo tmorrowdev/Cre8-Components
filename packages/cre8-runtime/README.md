@@ -332,6 +332,7 @@ pnpm --filter @tmorrow/cre8-runtime test
 - `links.test.ts`: the `&` mark, the flow and network layouts, and reading data files.
 - `safety.test.ts`: errors that can be repaired, stops, late answers, undo, editing without repeated calls, and imported numbers.
 - `server.test.ts`: requests from other websites and unknown host names are refused.
+- `meaning.test.ts`: sorting by a picked field, local dates, web addresses, service errors and access tokens.
 - `run.test.ts`: reading the event stream, and cancelling a build.
 - `agent.test.ts`: the build loop against a scripted stream (unknown tool, rejected submit, repair, accepted submit), checking every emitted event against the AG-UI schemas.
 

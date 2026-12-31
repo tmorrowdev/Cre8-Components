@@ -190,7 +190,7 @@ class Compiler {
         const list = this.typeOf(n.target, env);
         /** @type {Type} */
         const incoming =
-          n.k === 'wait' ? (n.shape ? shapeType(n.shape) : isUrl(n.from) || isData(n.from) ? ANY : TEXT)
+          n.k === 'wait' ? (n.shape ? shapeType(n.shape) : ADDRESS.test(this.opens(n.from)) ? ANY : TEXT)
           : n.k === 'ask' ? ANY
           : n.op === '=' ? this.typeOf(n.value, env)
           : n.op === '+=' && list.t === 'list' ? { t: 'list', of: this.typeOf(n.value, env) }
@@ -378,17 +378,36 @@ class Compiler {
       return n.name === 'map' ? mapped : { $fn: n.name, args: [mapped] };
     }
     if (n.name === 'sort' && second) {
-      const key = second.k === 'name' ? second.name : second.k === 'str' ? second.parts[0] : undefined;
-      if (!key) this.fail('sort takes a field name: sort(todos, title) or sort(todos, price, desc)', second);
-      const dir = n.args[2] && (n.args[2].name === 'desc' || n.args[2].parts?.[0] === 'desc') ? 'desc' : 'asc';
-      return { $fn: 'sort', args: [this.expr(first, env), key === 'item' ? '' : key, dir] };
+      const way = n.args[2];
+      const dir = !way ? 'asc' : way.k === 'name' && ['asc', 'desc'].includes(way.name) ? way.name : this.expr(way, env);
+      return { $fn: 'sort', args: [this.expr(first, env), this.field(n.name, first, second, env), dir] };
     }
-    if (n.name === 'search' && second?.k === 'name') return { $fn: 'search', args: [this.expr(first, env), second.name, n.args[2] ? this.expr(n.args[2], env) : ''] };
+    if (n.name === 'search' && second?.k === 'name') return { $fn: 'search', args: [this.expr(first, env), this.field(n.name, first, second, env), n.args[2] ? this.expr(n.args[2], env) : ''] };
     if (!Object.prototype.hasOwnProperty.call(FUNCTIONS, n.name)) {
       this.fail(`there is no function "${n.name}". Functions: ${[...new Set([...PER_ITEM, ...FUNCTION_NAMES])].join(', ')}`, n);
       return null;
     }
     return { $fn: n.name, args: n.args.map((/** @type {Ast} */ a) => this.expr(a, env)) };
+  }
+
+  /**
+   * Which field of a list's items to go by: one written out, sort(todos, price),
+   * or one held in a name the person can change, sort(todos, key).
+   * @param {string} does @param {Ast} list @param {Ast} n @param {Env} env @returns {any}
+   */
+  field(does, list, n, env) {
+    if (n.k === 'str' && n.parts.length === 1 && typeof n.parts[0] === 'string') return n.parts[0];
+    if (n.k !== 'name') {
+      if (['str', 'call', 'mem'].includes(n.k)) return this.expr(n, env);
+      this.fail(`${does} takes a field name: ${does}(todos, ${does === 'sort' ? 'title) or sort(todos, price, desc)' : 'title, words)'}`, n);
+      return '';
+    }
+    if (n.name === 'item') return '';
+    const fields = this.typeOf(list, env).of?.f;
+    if (fields ? n.name in fields : this.typeOf(n, env).t !== 'text') return n.name;
+    if (this.quietRef(n, env)) return this.expr(n, env);
+    if (fields) this.fail(`these items have no field "${n.name}". Fields: ${Object.keys(fields).join(', ')}`, n);
+    return n.name;
   }
 
   /** A string with holes: a template when every hole is a plain reference, else a concat. @param {Ast} n @param {Env} env */
@@ -533,12 +552,39 @@ class Compiler {
     return [{ op: 'increment', path, by: value }];
   }
 
+  /**
+   * How a value's text begins, as far as the source says: "https://…" for
+   * "{base}/x" and base + "/x" when base is that address.
+   * @param {Ast} n @param {number} [depth] @returns {string}
+   */
+  opens(n, depth = 0) {
+    if (!n || depth > 8) return '';
+    if (n.k === 'str') return typeof n.parts[0] === 'string' ? n.parts[0] : this.opens(n.parts[0], depth + 1);
+    if (n.k === 'bin' && n.op === '+') return this.opens(n.a, depth + 1);
+    if (n.k === 'bin' && ['or', 'and'].includes(n.op)) return [n.a, n.b].map((x) => this.opens(x, depth + 1)).find((s) => ADDRESS.test(s)) ?? '';
+    if (n.k === 'call') return n.args.map((/** @type {Ast} */ x) => this.opens(x, depth + 1)).find((/** @type {string} */ s) => ADDRESS.test(s)) ?? '';
+    if (n.k === 'name') return this.opens(/** @type {Ast} */ (this.vars.get(n.name)?.node?.value), depth + 1);
+    return '';
+  }
+
+  /** The same address as one string that starts with it, or undefined when it can change or be one of several. @param {Ast} n @returns {any[] | undefined} */
+  address(n) {
+    if (n.k === 'str') return typeof n.parts[0] === 'string' ? n.parts : join(this.address(n.parts[0]), n.parts.slice(1));
+    if (n.k === 'bin' && n.op === '+') return join(this.address(n.a), n.b.k === 'str' ? n.b.parts : [n.b]);
+    const v = n.k === 'name' ? this.vars.get(n.name) : undefined;
+    return v?.node && !v.changed ? this.address(v.node.value) : undefined;
+  }
+
   /** x <~ "https://…" fetches; x <~ "words" asks a model. @param {Ast} s @param {Env} env @returns {any[]} */
   wait(s, env) {
     const path = this.place(s.target, env);
     /** @type {any[]} */
     const before = [];
-    const source = s.from.k === 'str' ? s.from : { ...s.from, k: 'str', parts: [s.from] };
+    const found = ADDRESS.test(this.opens(s.from));
+    const parts = found ? this.address(s.from) : undefined;
+    if (found && !parts) this.fail('a web address has to be written out where it is used, with the parts that change in { }: x <~ "https://…/{city}"', s.from);
+    if (parts?.[0].startsWith('http://')) this.fail('a web address starts with https://', s.from);
+    const source = parts ? { ...s.from, k: 'str', parts } : s.from.k === 'str' ? s.from : { ...s.from, k: 'str', parts: [s.from] };
     // Prompts and urls only read references, so anything worked out is worked out first.
     const template = source.parts
       .map((/** @type {any} */ part) => {
@@ -550,8 +596,8 @@ class Compiler {
         return `{{${spot}}}`;
       })
       .join('');
-    if (isData(s.from) && s.shape?.k !== 'list') this.fail('say what each row holds, with the fields you use: rows <~ "/data/….json" as [{ name, amount: number }]', s);
-    if (isUrl(s.from) || isData(s.from)) return [...before, { wait: { kind: 'http', url: template }, land: { op: 'set', path, value: { $ref: '$result' } } }];
+    if (isData(source) && s.shape?.k !== 'list') this.fail('say what each row holds, with the fields you use: rows <~ "/data/….json" as [{ name, amount: number }]', s);
+    if (isUrl(source) || isData(source)) return [...before, { wait: { kind: 'http', url: template }, land: { op: 'set', path, value: { $ref: '$result' } } }];
     const schema = s.shape ? shapeSchema(s.shape) : { type: 'string' };
     const whole = schema.type === 'object';
     const output = whole ? schema : { type: 'object', properties: { value: schema }, required: ['value'] };
@@ -1147,6 +1193,10 @@ function holds(n, kinds) {
   return kinds.includes(n.k) || Object.values(n).some((c) => holds(c, kinds));
 }
 
+/** What a wait fetches rather than asks a model. */
+const ADDRESS = /^(https?:\/\/|\/data\/)/;
+/** @param {any[] | undefined} start @param {any[]} rest */
+const join = (start, rest) => start && [...start, ...rest];
 /** @param {Ast} n */
 const isUrl = (n) => n.k === 'str' && typeof n.parts[0] === 'string' && n.parts[0].startsWith('https://');
 /** Rows the person added, or that came with the site. @param {Ast} n */

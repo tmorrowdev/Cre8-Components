@@ -272,10 +272,15 @@ function Radios({ p, node, ctx }: Role) {
   );
 }
 
+const SERIES_COLORS = ['--primary', '--chart-2', '--chart-4', '--chart-1', '--chart-3'];
+const SERIES_DASHES = [undefined, '6 4', '2 3', '10 4 2 4'];
+/** The theme's greys run out and sit close together, so lines differ in dash as well. */
+export const seriesLook = (n: number) => ({ color: `var(${SERIES_COLORS[n % SERIES_COLORS.length]})`, dash: SERIES_DASHES[n % SERIES_DASHES.length] });
+
 function Chart({ p }: Role) {
   const { labels = [], datasets = [] } = p.data ?? {};
   const rows = labels.map((label: unknown, i: number) => ({ label: String(label), ...Object.fromEntries(datasets.map((d: any, n: number) => [`s${n}`, Number(d.data?.[i] ?? 0)])) }));
-  const config = Object.fromEntries(datasets.map((d: any, n: number) => [`s${n}`, { label: d.label, color: n ? `var(--chart-${n + 2})` : 'var(--primary)' }]));
+  const config = Object.fromEntries(datasets.map((d: any, n: number) => [`s${n}`, { label: d.label, color: seriesLook(n).color }]));
   const whole = p.options?.scales?.y?.ticks?.precision === 0;
   const most = Math.max(...datasets.flatMap((d: any) => (d.data ?? []).map((n: unknown) => Math.abs(Number(n)) || 0)));
   const axes = [
@@ -298,7 +303,7 @@ function Chart({ p }: Role) {
         <LineChart data={rows} accessibilityLayer>
           {axes}
           {datasets.map((_: unknown, n: number) => (
-            <Line key={n} dataKey={`s${n}`} stroke={`var(--color-s${n})`} strokeWidth={2} dot={rows.length < 13} type="monotone" />
+            <Line key={n} dataKey={`s${n}`} stroke={`var(--color-s${n})`} strokeWidth={2} strokeDasharray={seriesLook(n).dash} dot={rows.length < 13} type="monotone" />
           ))}
         </LineChart>
       )}

@@ -2,6 +2,7 @@
 // hands the finished program to ProgramRuntime, which renders it with cre8-wc.
 
 import '/cre8-wc/cdn/cre8-wc.esm.js';
+import { createAccess } from '/access.js';
 import { ProgramRuntime } from '/core/runtime.js';
 import { compilePartial, compileTelos } from '/core/telos.js';
 import { validateProgram } from '/core/validate.js';
@@ -35,7 +36,8 @@ const els = {
 
 const info = await (await fetch('/api/info')).json();
 
-let token = sessionStorage.getItem('cre8-runtime-token') ?? '';
+const send = createAccess();
+const JSON_HEADERS = { 'content-type': 'application/json' };
 const threadId = crypto.randomUUID();
 /** AG-UI message history for this thread. */
 const messages = [];
@@ -48,7 +50,7 @@ let drawing = false;
 // ── the app runtime ───────────────────────────────────────────────────────
 
 async function postJson(url, body) {
-  const res = await fetch(url, { method: 'POST', headers: headers(), body: JSON.stringify(body) });
+  const res = await send(url, { method: 'POST', headers: JSON_HEADERS, body: JSON.stringify(body) });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(data.error ?? `Request failed (${res.status})`);
   return data.result;
@@ -107,7 +109,7 @@ function chooseFiles(kind) {
   els.files.onchange = async () => {
     for (const file of els.files.files) {
       try {
-        const res = await fetch('/api/files', { method: 'POST', headers: { ...headers(), 'content-type': file.type }, body: file });
+        const res = await send('/api/files', { method: 'POST', headers: { 'content-type': file.type }, body: file });
         const data = await res.json().catch(() => ({}));
         if (!res.ok) throw new Error(data.error ?? 'That picture could not be added.');
         if (kind === 'logo') supplied = supplied.filter((f) => f.kind !== 'logo');
@@ -126,7 +128,7 @@ $('data-files').addEventListener('change', async ({ target }) => {
   target.value = '';
   if (!file) return;
   try {
-    const res = await fetch(`/api/data?name=${encodeURIComponent(file.name)}`, { method: 'POST', headers: { ...headers(), 'content-type': 'text/plain' }, body: file });
+    const res = await send(`/api/data?name=${encodeURIComponent(file.name)}`, { method: 'POST', headers: { 'content-type': 'text/plain' }, body: file });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(data.error ?? 'That file could not be added.');
     const { url, kept, total } = data.result;
@@ -210,19 +212,9 @@ function logTool({ tool, kind, ok, message, ms }) {
 
 // ── asking for a program over AG-UI ───────────────────────────────────────
 
-function headers() {
-  const h = { 'content-type': 'application/json', accept: 'text/event-stream' };
-  if (token) h.authorization = `Bearer ${token}`;
-  return h;
-}
-
 async function build() {
   const request = String(els.prompt.value ?? '').trim();
   if (!request || busy) return;
-  if (info.needsToken && !token) {
-    token = prompt('This server needs its access token') ?? '';
-    sessionStorage.setItem('cre8-runtime-token', token);
-  }
   drawing = !runtime.program;
   setBusy(true);
   hideNotice();
@@ -243,7 +235,7 @@ async function build() {
 
   const mine = (run = new AbortController());
   try {
-    await runAgent({ body, headers: headers(), signal: mine.signal, onEvent: onAgentEvent });
+    await runAgent({ body, headers: { ...JSON_HEADERS, accept: 'text/event-stream' }, signal: mine.signal, onEvent: onAgentEvent, fetch: send });
   } catch (error) {
     step(error.message, 'error');
     showNotice(error.message, 'error');

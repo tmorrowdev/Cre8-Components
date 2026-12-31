@@ -2,6 +2,7 @@
 // of these side by side and passes what happens in one to the other.
 
 import '/cre8-wc/cdn/cre8-wc.esm.js';
+import { createAccess } from '/access.js';
 import { ProgramRuntime } from '/core/runtime.js';
 import { compileTelos } from '/core/telos.js';
 import { validateProgram } from '/core/validate.js';
@@ -15,9 +16,9 @@ root.dataset.library = name;
 let repeating = false;
 const tell = (type, detail) => window.dispatchEvent(new CustomEvent(type, { detail }));
 
+const send = createAccess();
 async function post(url, body) {
-  const token = sessionStorage.getItem('cre8-runtime-token');
-  const res = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json', ...(token ? { authorization: `Bearer ${token}` } : {}) }, body: JSON.stringify(body) });
+  const res = await send(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(data.error ?? `Request failed (${res.status})`);
   return data.result;

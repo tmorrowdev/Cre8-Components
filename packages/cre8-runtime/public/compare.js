@@ -70,7 +70,7 @@ await Promise.all(
             });
             view.addEventListener('telos-error', ({ detail }) => ($('what').textContent = `${frame.title}: ${detail}`));
             view.addEventListener('hashchange', () => {
-              if (other().location.hash !== view.location.hash) other().location.replace(view.location.hash);
+              if (other().location.hash !== view.location.hash) other().location.hash = view.location.hash;
             });
             if (view.telos) resolve();
             else view.addEventListener('telos-ready', resolve, { once: true });
