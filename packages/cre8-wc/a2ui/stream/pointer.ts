@@ -72,6 +72,11 @@ export function parsePointer(pointer: string): string[] {
   return pointer.slice(1).split('/').map(unescapeToken);
 }
 
+/** A value the data itself holds, never one inherited from Object.prototype. */
+function own(from: Record<string, unknown>, key: string): unknown {
+  return Object.prototype.hasOwnProperty.call(from, key) ? from[key] : undefined;
+}
+
 export function pointerGet(root: unknown, pointer: string): unknown {
   let cur: unknown = root;
   for (const token of parsePointer(pointer)) {
@@ -81,7 +86,7 @@ export function pointerGet(root: unknown, pointer: string): unknown {
       if (!Number.isInteger(i)) return undefined;
       cur = cur[i];
     } else if (typeof cur === 'object') {
-      cur = (cur as Record<string, unknown>)[token];
+      cur = own(cur as Record<string, unknown>, token);
     } else {
       return undefined;
     }
@@ -98,6 +103,7 @@ export function pointerGet(root: unknown, pointer: string): unknown {
 export function pointerSet(root: Record<string, unknown>, pointer: string, value: unknown): unknown {
   const tokens = parsePointer(pointer);
   if (tokens.length === 0) return value;
+  if (tokens.includes('__proto__')) throw new Error(`pointer "${pointer}": "__proto__" cannot be written to`);
 
   let cur: unknown = root;
   for (let i = 0; i < tokens.length - 1; i++) {
@@ -105,7 +111,7 @@ export function pointerSet(root: Record<string, unknown>, pointer: string, value
     const container = cur as Record<string, unknown> | unknown[];
     const existing = Array.isArray(container)
       ? (container as unknown[])[Number(token)]
-      : (container as Record<string, unknown>)[token];
+      : own(container as Record<string, unknown>, token);
 
     if (existing === undefined || existing === null || typeof existing !== 'object') {
       const next: unknown = /^\d+$/.test(tokens[i + 1]) ? [] : {};
@@ -138,7 +144,7 @@ export function pointerRemove(root: Record<string, unknown>, pointer: string): v
     if (cur === null || typeof cur !== 'object') return;
     cur = Array.isArray(cur)
       ? (cur as unknown[])[Number(tokens[i])]
-      : (cur as Record<string, unknown>)[tokens[i]];
+      : own(cur as Record<string, unknown>, tokens[i]);
   }
   if (cur === null || typeof cur !== 'object') return;
   const last = tokens[tokens.length - 1];

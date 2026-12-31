@@ -49,7 +49,9 @@ export function compileTelos(source, { partial = false } = {}) {
     return { ok: true, program: { ...program, source } };
   } catch (error) {
     if (error instanceof TelosError) return { ok: false, errors: [error.message] };
-    throw error;
+    // Whoever wrote the source can repair an error; an exception would end the build.
+    if (error instanceof RangeError) return { ok: false, errors: ['this is nested too deeply: use fewer brackets inside brackets'] };
+    return { ok: false, errors: [`this could not be compiled (${/** @type {Error} */ (error).message}): write it another way`] };
   }
 }
 
@@ -387,7 +389,7 @@ class Compiler {
   text(n, env) {
     const parts = n.parts.map((/** @type {any} */ p) => (typeof p === 'string' ? p : this.shown(p, env)));
     if (parts.length === 1) return typeof parts[0] === 'string' ? parts[0] : { $fn: 'string', args: parts };
-    if (parts.every((/** @type {any} */ p) => typeof p === 'string' || p.$ref)) return parts.map((/** @type {any} */ p) => (typeof p === 'string' ? p : `{{${p.$ref}}}`)).join('');
+    if (parts.every((/** @type {any} */ p) => typeof p === 'string' || p?.$ref)) return parts.map((/** @type {any} */ p) => (typeof p === 'string' ? p : `{{${p.$ref}}}`)).join('');
     return { $fn: 'concat', args: parts };
   }
 
@@ -802,6 +804,10 @@ class Compiler {
 
   /** An action with consequences: it says what will happen, and runs on the second press. @param {Ast} m @param {Env} env */
   askFirst(m, env) {
+    if (!m.body && m.label.k === 'name' && this.actions.has(m.label.name)) {
+      const { name } = m.label;
+      m = { ...m, label: { ...m.label, k: 'str', parts: [humanize(name)] }, body: [{ ...m, k: 'run', name }] };
+    }
     const own = env.item && !env.list?.startsWith('/_');
     const words = m.label.k === 'str' ? m.label.parts.filter((/** @type {any} */ p) => typeof p === 'string').join(' ') : 'act';
     const key = slug(`${words}_${++this.hoisted}`);

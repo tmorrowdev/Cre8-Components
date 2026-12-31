@@ -31,6 +31,7 @@ import { pointerGet } from './pointer.js';
  * @property {string} [outerPath]  pointer to the item around the current one
  * @property {string} [itemPath]   pointer to the current item, e.g. "/todos/2"
  * @property {number} [index]
+ * @property {boolean} [gone]      the item was deleted while an answer was on its way
  * @property {unknown} [event]
  * @property {unknown} [result]
  */
@@ -58,7 +59,7 @@ const truthy = (v) => (Array.isArray(v) ? v.length > 0 : Boolean(v));
 const pick = (item, key) =>
   key === undefined || key === null || key === ''
     ? item
-    : item && typeof item === 'object'
+    : item && typeof item === 'object' && Object.hasOwn(item, String(key))
       ? /** @type {Record<string, unknown>} */ (item)[String(key)]
       : undefined;
 

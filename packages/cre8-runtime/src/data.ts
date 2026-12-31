@@ -42,7 +42,7 @@ export function parseTable(text: string, name: string): Row[] {
   if (/^[[{]/.test(body)) {
     let parsed: unknown;
     try {
-      parsed = JSON.parse(body);
+      parsed = JSON.parse(body, keepLongNumbers);
     } catch {
       throw new Error('That file is not valid JSON.');
     }
@@ -54,11 +54,16 @@ export function parseTable(text: string, name: string): Row[] {
   const taken = new Set<string>();
   const columns = [...new Set(rows.slice(0, 200).flatMap((r) => Object.keys(r)))].map((key) => {
     const values = rows.map((r) => r[key]).filter((v) => v !== null && v !== undefined && v !== '');
-    // A leading zero means a code, such as a postcode, not an amount.
-    const numeric = values.length > 0 && values.every((v) => typeof v === 'number' || (typeof v === 'string' && /^-?(0|[1-9]\d*)(\.\d+)?$/.test(v.trim())));
+    // A leading zero means a code, such as a postcode, not an amount. So does a number too long to hold exactly.
+    const numeric = values.length > 0 && values.every((v) => typeof v === 'number' || (typeof v === 'string' && /^-?(0|[1-9]\d*)(\.\d+)?$/.test(v.trim()) && Math.abs(Number(v)) <= Number.MAX_SAFE_INTEGER));
     return { key, field: fieldName(key, taken), numeric };
   });
   return rows.map((r) => Object.fromEntries(columns.map(({ key, field, numeric }) => [field, numeric ? (r[key] === '' || r[key] == null ? null : Number(r[key])) : (r[key] ?? '')])));
+}
+
+/** JSON.parse rounds a long id; its own text does not. */
+function keepLongNumbers(_key: string, value: unknown, context?: { source?: string }): unknown {
+  return typeof value === 'number' && Math.abs(value) > Number.MAX_SAFE_INTEGER && /^-?\d+$/.test(context?.source ?? '') ? context?.source : value;
 }
 
 export function addData(text: string, name: string): { url: string; kept: number; total: number } {
@@ -83,10 +88,13 @@ function describe(url: string): string {
   return `"${url}": ${about}. ${rows.length} rows.\n${Object.keys(rows[0]).map((f) => `  ${f}: ${kind(f)}`).join('\n')}\n  first rows: ${JSON.stringify(rows.slice(0, 3)).slice(0, 700)}`;
 }
 
+/** "my data" or "this repo", but not "my data plan" or "this project", which are about something else. */
+const ABOUT_HERE = /\b(my|our|this) ((own )?data(?! (usage|plan|limit|allowance|cap)\b)|(git )?(workspace|repo(sitory)?)\b)(?!\w)/i;
+
 /** The request, with what the model needs to know about the data it names, or about this workspace when it asks for "my data". */
 export function describeData(request: string, source = ''): string {
   const named = [...new Set([...`${request}\n${source}`.matchAll(/\/data\/[a-z0-9-]+\.json/g)].map((m) => m[0]))];
-  const own = !named.length && /\b(my|our|this) (\w+ )?(data|workspace|repo(sitory)?|project)\b/i.test(request) && fs.existsSync(DATA_DIR);
+  const own = !named.length && ABOUT_HERE.test(request) && fs.existsSync(DATA_DIR);
   const urls = own ? fs.readdirSync(DATA_DIR).filter((f) => f.endsWith('.json')).map((f) => `/data/${f}`) : named;
   const known = urls.flatMap((url) => {
     try {

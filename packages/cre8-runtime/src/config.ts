@@ -11,6 +11,8 @@ export const CRE8_WC_DIR = path.resolve(process.env.CRE8_WC_DIR ?? path.join(PAC
 export const PORT = Number(process.env.PORT ?? 8790);
 /** Loopback by default: the tool endpoints spend your model credits. */
 export const HOST = process.env.HOST ?? '127.0.0.1';
+/** Other names this server is reached by, such as behind a proxy: "apps.example, www.apps.example". */
+export const HOST_NAMES = (process.env.CRE8_RUNTIME_HOSTS ?? '').split(',').map((h) => h.trim().toLowerCase()).filter(Boolean);
 /** Optional shared secret. When set, every /agui and /api/tools call must send it. */
 export const ACCESS_TOKEN = process.env.CRE8_RUNTIME_TOKEN ?? '';
 

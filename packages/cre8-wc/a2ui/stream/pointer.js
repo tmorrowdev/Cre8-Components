@@ -60,6 +60,10 @@ export function parsePointer(pointer) {
     }
     return pointer.slice(1).split('/').map(unescapeToken);
 }
+/** A value the data itself holds, never one inherited from Object.prototype. */
+function own(from, key) {
+    return Object.prototype.hasOwnProperty.call(from, key) ? from[key] : undefined;
+}
 export function pointerGet(root, pointer) {
     let cur = root;
     for (const token of parsePointer(pointer)) {
@@ -72,7 +76,7 @@ export function pointerGet(root, pointer) {
             cur = cur[i];
         }
         else if (typeof cur === 'object') {
-            cur = cur[token];
+            cur = own(cur, token);
         }
         else {
             return undefined;
@@ -90,13 +94,15 @@ export function pointerSet(root, pointer, value) {
     const tokens = parsePointer(pointer);
     if (tokens.length === 0)
         return value;
+    if (tokens.includes('__proto__'))
+        throw new Error(`pointer "${pointer}": "__proto__" cannot be written to`);
     let cur = root;
     for (let i = 0; i < tokens.length - 1; i++) {
         const token = tokens[i];
         const container = cur;
         const existing = Array.isArray(container)
             ? container[Number(token)]
-            : container[token];
+            : own(container, token);
         if (existing === undefined || existing === null || typeof existing !== 'object') {
             const next = /^\d+$/.test(tokens[i + 1]) ? [] : {};
             if (Array.isArray(container))
@@ -134,7 +140,7 @@ export function pointerRemove(root, pointer) {
             return;
         cur = Array.isArray(cur)
             ? cur[Number(tokens[i])]
-            : cur[tokens[i]];
+            : own(cur, tokens[i]);
     }
     if (cur === null || typeof cur !== 'object')
         return;

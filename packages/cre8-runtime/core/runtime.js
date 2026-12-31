@@ -43,10 +43,16 @@ export class ProgramRuntime {
     /** @type {import('./library.js').View | undefined} */
     this.view = undefined;
     this.library = options.library;
-    /** States an "undo" can go back to, newest last. @type {string[]} */
+    /** What an "undo" puts back: the values each action changed, newest last. @type {string[]} */
     this.past = [];
     /** @type {ReturnType<typeof setInterval>[]} */
     this.clocks = [];
+    /** Counts apps, so an answer meant for an earlier one is ignored. */
+    this.turn = 0;
+    /** What last ran on opening, so an edit elsewhere does not run it again. @type {string | undefined} */
+    this.opened = undefined;
+    /** @type {ReturnType<typeof setTimeout> | undefined} */
+    this.opening = undefined;
   }
 
   /** The program's ui as it stands: roles, with every value filled in. */
@@ -61,6 +67,8 @@ export class ProgramRuntime {
   }
 
   stop() {
+    this.turn++;
+    this.hold();
     for (const clock of this.clocks) clearInterval(clock);
     this.clocks = [];
     this.past = [];
@@ -70,15 +78,69 @@ export class ProgramRuntime {
 
   /** Mount a program, replacing whatever was running. @param {Program} program */
   load(program) {
+    this.start(program);
+    this.open();
+  }
+
+  /** @param {Program} program */
+  start(program) {
     this.program = program;
     this.state = JSON.parse(JSON.stringify(program.state ?? {}));
     applyDerived(program, this.state);
     this.stop();
     this.mount();
     this.options.onState?.(this.state);
+    this.tick();
+  }
 
-    for (const name of program.init ?? []) void this.run(name, {});
-    for (const { seconds, tool } of program.every ?? []) this.clocks.push(setInterval(() => void this.run(tool, {}, true), seconds * 1000));
+  open() {
+    const program = /** @type {Program} */ (this.program);
+    this.opened = opening(program);
+    for (const name of program.init ?? []) void this.run(name, {}, true);
+  }
+
+  tick() {
+    for (const clock of this.clocks) clearInterval(clock);
+    this.clocks = (this.program?.every ?? []).map(({ seconds, tool }) => setInterval(() => void this.run(tool, {}, true), seconds * 1000));
+  }
+
+  /**
+   * The person changed the source of the running app. What they typed and what
+   * was loaded stays, unless its starting value was edited. The opening steps can
+   * cost money, so they run again only if they changed, once typing pauses.
+   * @param {Program} program @param {number} [pause]
+   */
+  edit(program, pause = 800) {
+    this.hold();
+    const old = this.program;
+    if (!old || !this.view) {
+      this.start(program);
+      this.opened = undefined;
+    } else {
+      const initial = JSON.parse(JSON.stringify(program.state ?? {}));
+      const was = old.state ?? {};
+      for (const key of Object.keys(this.state)) if (!(key in initial)) delete this.state[key];
+      for (const key of Object.keys(initial)) {
+        if (!(key in this.state) || JSON.stringify(initial[key]) !== JSON.stringify(was[key])) this.state[key] = initial[key];
+      }
+      this.past = [];
+      if ('undoable' in initial) this.state.undoable = false;
+      this.program = program;
+      this.commit();
+      this.tick();
+    }
+    if (opening(program) === this.opened) return;
+    this.opening = setTimeout(() => {
+      // A new turn: answers to the old opening steps no longer count.
+      this.turn++;
+      this.state = { ...this.state, ...('busy' in this.state ? { busy: {} } : {}) };
+      this.open();
+    }, pause);
+  }
+
+  /** Do not run the edited opening steps yet. */
+  hold() {
+    clearTimeout(this.opening);
   }
 
   mount() {
@@ -147,9 +209,7 @@ export class ProgramRuntime {
       undo: () => {
         const before = this.past.pop();
         if (!before) return;
-        const { busy, _said } = this.state;
-        for (const key of Object.keys(this.state)) delete this.state[key];
-        Object.assign(this.state, JSON.parse(before), busy === undefined ? {} : { busy }, _said === undefined ? {} : { _said });
+        Object.assign(this.state, JSON.parse(before));
         this.undid = true;
       },
       copy: (/** @type {string} */ text) => {
@@ -160,25 +220,40 @@ export class ProgramRuntime {
     };
   }
 
-  /** @param {string} name @param {Partial<import('./expr.js').Scope>} scope @param {boolean} [clock]  run by "every", so not something to undo */
+  /** @param {string} name @param {Partial<import('./expr.js').Scope>} scope @param {boolean} [clock]  run by "every" or on opening, so not something to undo */
   async run(name, scope, clock = false) {
     if (!this.program) return;
     const before = 'undoable' in this.state && !clock ? JSON.stringify(this.state) : undefined;
     this.undid = false;
+    const { turn, state } = this;
+    const current = () => this.turn === turn;
+    /** @type {<T extends (...args: any[]) => any>(f: T) => T} */
+    const whileCurrent = (f) => /** @type {any} */ ((/** @type {any[]} */ ...args) => (current() ? f(...args) : undefined));
+    const { services } = this.options;
+    const effects = this.effects();
+    /** @type {Set<string>} */
+    const touched = new Set();
+    /** @param {() => Promise<unknown>} ask */
+    const wait = async (ask) => {
+      if (!current()) throw new Error('This app was replaced.');
+      return ask();
+    };
     await runTool(
       {
         program: this.program,
-        state: this.state,
-        services: this.options.services,
-        effects: this.effects(),
-        commit: () => this.commit(),
-        log: (entry) => this.options.onLog?.(entry),
+        state,
+        services: { llm: (request) => wait(() => services.llm(request)), http: (url) => wait(() => services.http(url)) },
+        effects: { undo: whileCurrent(effects.undo), say: whileCurrent(effects.say), copy: whileCurrent(effects.copy), save: whileCurrent(effects.save) },
+        commit: whileCurrent(() => this.commit()),
+        log: whileCurrent((entry) => this.options.onLog?.(entry)),
+        touched,
       },
       name,
       scope
     );
-    if (before === undefined) return;
-    if (!this.undid && meaning(before) !== meaning(JSON.stringify(this.state))) this.past = [...this.past.slice(-19), before];
+    if (before === undefined || !current()) return;
+    const undo = this.undid ? undefined : changed(JSON.parse(before), state, touched);
+    if (undo) this.past = [...this.past.slice(-19), undo];
     if (this.state.undoable !== this.past.length > 0) {
       this.state.undoable = this.past.length > 0;
       this.commit();
@@ -205,8 +280,35 @@ export class ProgramRuntime {
   }
 }
 
-/** State without its bookkeeping: opening an "are you sure" is not a change to undo. @param {string} json */
-const meaning = (json) => JSON.stringify(JSON.parse(json, (key, value) => (key.startsWith('_') || key === 'busy' || key === 'undoable' || key === 'error' ? undefined : value)));
+/**
+ * The values an action replaced, as JSON, or undefined when it changed nothing
+ * that counts: opening an "are you sure" is not a change to undo.
+ * @param {Record<string, unknown>} before @param {Record<string, unknown>} after @param {Set<string>} touched
+ */
+function changed(before, after, touched) {
+  const plain = (/** @type {unknown} */ value) => JSON.stringify(value, (key, v) => (key.startsWith('_') ? undefined : v));
+  const keys = [...touched].filter((key) => !key.startsWith('_') && !['busy', 'undoable', 'error'].includes(key) && plain(before[key]) !== plain(after[key]));
+  return keys.length ? JSON.stringify(Object.fromEntries([...keys, 'error'].map((key) => [key, before[key] ?? null]))) : undefined;
+}
+
+/** What runs when a program opens, and the starting values it reads or writes. @param {Program} program */
+function opening(program) {
+  /** @type {Map<string, unknown>} */
+  const reached = new Map();
+  const visit = (/** @type {string} */ name) => {
+    if (reached.has(name)) return;
+    const tool = program.tools?.find((t) => t.name === name);
+    reached.set(name, tool);
+    JSON.stringify(tool, (key, value) => {
+      if (key === 'tool' && typeof value === 'string') visit(value);
+      return value;
+    });
+  };
+  for (const name of program.init ?? []) visit(name);
+  const steps = JSON.stringify([...reached]);
+  const values = Object.entries({ ...program.state, ...program.derived }).filter(([key]) => new RegExp(`/${key.replace(/^\//, '').replace(/[^\w]/g, '\\$&')}\\b`).test(steps));
+  return reached.size ? steps + JSON.stringify(values) : '';
+}
 
 /** A value as the text of a file: csv for a list of records, otherwise words or JSON. @param {unknown} value @param {string} file */
 export function fileText(value, file) {

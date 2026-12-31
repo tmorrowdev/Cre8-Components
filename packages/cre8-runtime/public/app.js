@@ -163,6 +163,10 @@ function partialSource(args) {
 
 function loadProgram(program) {
   runtime.load(program);
+  showProgram(program);
+}
+
+function showProgram(program) {
   els.source.value = program.source ?? '';
   els.sourceErrors.textContent = '';
   els.title.textContent = program.title ?? 'Your app';
@@ -424,9 +428,13 @@ els.source.addEventListener('input', () => {
   const result = compile(els.source.value);
   if (result.ok) {
     const caret = els.source.selectionStart;
-    loadProgram(result.program);
+    runtime.edit(result.program);
+    showProgram(result.program);
     els.source.setSelectionRange(caret, caret);
-  } else els.sourceErrors.textContent = result.errors.join('\n');
+  } else {
+    runtime.hold();
+    els.sourceErrors.textContent = result.errors.join('\n');
+  }
 });
 $('compare').addEventListener('click', () => {
   localStorage.setItem('telos-compare', els.source.value);

@@ -16,7 +16,7 @@
  */
 
 import { evaluate, interpolate, resolvePath } from './expr.js';
-import { pointerGet, pointerRemove, pointerSet } from './pointer.js';
+import { parsePointer, pointerGet, pointerRemove, pointerSet } from './pointer.js';
 
 export const TOOL_KINDS = ['state', 'llm', 'http'];
 export const STEP_OPS = ['set', 'append', 'prepend', 'remove', 'removeWhere', 'toggle', 'increment', 'merge', 'call', 'if', 'guard', 'undo', 'say', 'copy', 'save'];
@@ -38,10 +38,68 @@ const MAX_CALL_DEPTH = 6;
  *   commit: () => void,
  *   effects?: { undo: () => void, say: (text: string) => void, copy: (text: string) => void, save: (value: unknown, file: string) => void },
  *   log?: (entry: { tool: string, kind: string, ok: boolean, message?: string, ms?: number }) => void,
+ *   touched?: Set<string>,
+ *   waits?: number,
  * }} RunContext
  */
 
 class GuardStop extends Error {}
+/** A called tool stopped or failed and has said why; the tools that called it stop too. */
+class Stopped extends GuardStop {}
+
+/** Write to state, noting which part of it this run changed. @param {RunContext} ctx @param {string} path @param {unknown} value */
+function write(ctx, path, value) {
+  ctx.touched?.add(parsePointer(path)[0]);
+  pointerSet(ctx.state, path, value);
+}
+
+/**
+ * Remember which things a pointer passes through ("/days/1/tasks/2"), and find
+ * them again after a wait: lists may have been added to, cut, sorted or copied.
+ * @param {Record<string, unknown>} state @param {string | undefined} path @returns {() => string | undefined}
+ */
+function follow(state, path) {
+  if (!path) return () => path;
+  const tokens = parsePointer(path);
+  const met = tokens.map((_, i) => pointerGet(state, pointer(tokens.slice(0, i + 1))));
+  return () => {
+    const now = [...tokens];
+    for (let i = 0; i < tokens.length; i++) {
+      const list = pointerGet(state, pointer(now.slice(0, i)));
+      if (!Array.isArray(list)) continue;
+      const was = met[i];
+      const text = JSON.stringify(was);
+      const same = (/** @type {unknown} */ v) => JSON.stringify(v) === text;
+      let at = was !== null && typeof was === 'object' ? list.indexOf(was) : -1;
+      if (at < 0) at = Number(tokens[i]) in list && same(list[Number(tokens[i])]) ? Number(tokens[i]) : list.findIndex(same);
+      if (at < 0) return undefined;
+      now[i] = String(at);
+    }
+    return pointer(now);
+  };
+}
+/** @param {string[]} tokens */
+const pointer = (tokens) => tokens.map((t) => `/${t.replace(/~/g, '~0').replace(/\//g, '~1')}`).join('');
+
+/**
+ * Hold on to a scope's item across a wait. The scope that comes back points at
+ * where the item is now, or says it is gone. Without a wait nothing else can
+ * have moved it.
+ * @param {RunContext} ctx @param {Scope} scope @returns {() => Scope}
+ */
+function keepPlace(ctx, scope) {
+  const { state, waits } = ctx;
+  const item = follow(state, scope.itemPath);
+  const outer = follow(state, scope.outerPath);
+  return () => {
+    if (ctx.waits === waits) return scope;
+    const itemPath = item();
+    const index = itemPath && itemPath !== scope.itemPath ? Number(parsePointer(itemPath).at(-1)) : scope.index;
+    return { ...scope, itemPath, outerPath: outer(), index, gone: scope.gone || (!!scope.itemPath && !itemPath) };
+  };
+}
+/** A write to an item that is gone has nowhere to land. @param {string | undefined} path @param {Scope} scope */
+const lost = (path, scope) => !!scope.gone && /^\$(item|up)(\/|$)/.test(path ?? '');
 
 /** Recompute `derived` values into state, in declaration order. @param {Program} program @param {Record<string, unknown>} state */
 export function applyDerived(program, state) {
@@ -63,7 +121,7 @@ export async function runTool(ctx, name, extra = {}, depth = 0) {
   const tool = (ctx.program.tools ?? []).find((t) => t.name === name);
   if (!tool) throw new Error(`no tool named "${name}"`);
   /** @type {Scope} */
-  const scope = { ...extra, state: ctx.state };
+  let scope = { ...extra, state: ctx.state };
   const errorPath = tool.errorPath ?? '/error';
   const started = Date.now();
 
@@ -80,18 +138,24 @@ export async function runTool(ctx, name, extra = {}, depth = 0) {
     pointerSet(ctx.state, errorPath, '');
     ctx.commit();
 
+    const place = keepPlace(ctx, scope);
+    ctx.waits = (ctx.waits ?? 0) + 1;
     let result;
-    if (tool.kind === 'llm') {
-      result = await ctx.services.llm({ tool: name, prompt: interpolate(tool.prompt ?? '', scope), output: tool.output });
-    } else if (tool.kind === 'http') {
-      result = await ctx.services.http(interpolate(tool.url ?? '', scope));
-    } else {
-      throw new Error(`unknown tool kind "${tool.kind}"`);
+    try {
+      if (tool.kind === 'llm') {
+        result = await ctx.services.llm({ tool: name, prompt: interpolate(tool.prompt ?? '', scope), output: tool.output });
+      } else if (tool.kind === 'http') {
+        result = await ctx.services.http(interpolate(tool.url ?? '', scope));
+      } else {
+        throw new Error(`unknown tool kind "${tool.kind}"`);
+      }
+    } finally {
+      scope = place();
     }
 
     /** @type {Scope} */
     const resultScope = { ...scope, state: ctx.state, result };
-    if (tool.resultPath) pointerSet(ctx.state, resolvePath(tool.resultPath, resultScope), result);
+    if (tool.resultPath && !lost(tool.resultPath, scope)) write(ctx, resolvePath(tool.resultPath, resultScope), result);
     await runSteps(ctx, tool.then ?? [], resultScope, depth);
     ctx.log?.({ tool: name, kind: tool.kind, ok: true, ms: Date.now() - started });
   } catch (error) {
@@ -99,9 +163,10 @@ export async function runTool(ctx, name, extra = {}, depth = 0) {
     if (!(error instanceof GuardStop)) {
       ctx.log?.({ tool: name, kind: tool.kind, ok: false, message, ms: Date.now() - started });
     }
-    pointerSet(ctx.state, errorPath, message);
+    if (!(error instanceof Stopped)) pointerSet(ctx.state, errorPath, message);
+    if (depth > 0) throw new Stopped(message);
   } finally {
-    if (tool.loadingPath && tool.kind !== 'state') {
+    if (tool.loadingPath && tool.kind !== 'state' && !lost(tool.loadingPath, scope)) {
       try {
         pointerSet(ctx.state, resolvePath(tool.loadingPath, scope), false);
       } catch {
@@ -116,9 +181,10 @@ export async function runTool(ctx, name, extra = {}, depth = 0) {
 async function runSteps(ctx, steps, scope, depth) {
   for (const step of steps) {
     const s = { ...scope, state: ctx.state };
+    if (lost(step.path, s)) continue;
     switch (step.op) {
       case 'set':
-        pointerSet(ctx.state, resolvePath(need(step.path), s), copy(evaluate(step.value, s)));
+        write(ctx, resolvePath(need(step.path), s), copy(evaluate(step.value, s)));
         break;
       case 'append':
       case 'prepend': {
@@ -128,18 +194,21 @@ async function runSteps(ctx, steps, scope, depth) {
         const value = copy(evaluate(step.value, s));
         if (step.op === 'append') next.push(value);
         else next.unshift(value);
-        pointerSet(ctx.state, p, next);
+        write(ctx, p, next);
         break;
       }
-      case 'remove':
-        pointerRemove(ctx.state, resolvePath(need(step.path), s));
+      case 'remove': {
+        const p = resolvePath(need(step.path), s);
+        ctx.touched?.add(parsePointer(p)[0]);
+        pointerRemove(ctx.state, p);
         break;
+      }
       case 'removeWhere': {
         const p = resolvePath(need(step.path), s);
         const list = pointerGet(ctx.state, p);
         if (Array.isArray(list)) {
-          pointerSet(
-            ctx.state,
+          write(
+            ctx,
             p,
             list.filter((item, index) => !evaluate(step.where, { ...s, item, index, itemPath: `${p}/${index}`, outerPath: s.itemPath }))
           );
@@ -148,28 +217,34 @@ async function runSteps(ctx, steps, scope, depth) {
       }
       case 'toggle': {
         const p = resolvePath(need(step.path), s);
-        pointerSet(ctx.state, p, !pointerGet(ctx.state, p));
+        write(ctx, p, !pointerGet(ctx.state, p));
         break;
       }
       case 'increment': {
         const p = resolvePath(need(step.path), s);
         const by = step.by === undefined ? 1 : Number(evaluate(step.by, s)) || 0;
-        pointerSet(ctx.state, p, (Number(pointerGet(ctx.state, p)) || 0) + by);
+        write(ctx, p, (Number(pointerGet(ctx.state, p)) || 0) + by);
         break;
       }
       case 'merge': {
         const p = resolvePath(need(step.path), s);
         const current = pointerGet(ctx.state, p);
         const value = evaluate(step.value, s);
-        pointerSet(ctx.state, p, { ...(isObject(current) ? current : {}), ...(isObject(value) ? copy(value) : {}) });
+        write(ctx, p, { ...(isObject(current) ? current : {}), ...(isObject(value) ? copy(value) : {}) });
         break;
       }
-      case 'call':
-        await runTool(ctx, need(step.tool, 'tool'), { item: s.item, itemPath: s.itemPath, outerPath: s.outerPath, index: s.index, event: s.event }, depth + 1);
+      case 'call': {
+        const place = keepPlace(ctx, scope);
+        await runTool(ctx, need(step.tool, 'tool'), { item: s.item, itemPath: s.itemPath, outerPath: s.outerPath, index: s.index, event: s.event, gone: s.gone }, depth + 1);
+        scope = place();
         break;
-      case 'if':
+      }
+      case 'if': {
+        const place = keepPlace(ctx, scope);
         await runSteps(ctx, truthy(evaluate(step.cond, s)) ? step.then ?? [] : step.else ?? [], scope, depth);
+        scope = place();
         break;
+      }
       case 'undo':
         ctx.effects?.undo();
         break;

@@ -65,6 +65,7 @@ billed to the provider key the gateway holds.
 | `PORT` / `HOST` | `8790` / `127.0.0.1` | Loopback by default, because the endpoints spend model credits |
 | `LITELLM_BASE_URL` / `LITELLM_API_KEY` | `http://127.0.0.1:4000` / from `.env` | The gateway and its key |
 | `CRE8_RUNTIME_TOKEN` | unset | Shared secret for `/agui` and `/api/tools/*`. Set it before listening on anything but loopback |
+| `CRE8_RUNTIME_HOSTS` | unset | Other names the site is reached by, separated by commas. Needed behind a proxy: a server on loopback answers only to `localhost`, `127.0.0.1` and these |
 | `CRE8_RUNTIME_MODEL` | `gpt-6.2-sol` | Model that builds programs |
 | `CRE8_RUNTIME_TOOL_MODEL` | `gpt-6-luna` | Model that answers a program's `llm` tools |
 | `CRE8_RUNTIME_EFFORT` / `CRE8_RUNTIME_TOOL_EFFORT` | `none` / `none` | How much each model thinks first: `none` (off), `low`, `medium`, `high`, `xhigh` or `max` |
@@ -329,6 +330,8 @@ pnpm --filter @tmorrow/cre8-runtime test
 - `site.test.ts`: sections, backgrounds, pictures, logos, and drawing while the source arrives.
 - `dom.test.ts`: each example mounted with the real cre8-wc bundle under jsdom, with typing and clicks simulated.
 - `links.test.ts`: the `&` mark, the flow and network layouts, and reading data files.
+- `safety.test.ts`: errors that can be repaired, stops, late answers, undo, editing without repeated calls, and imported numbers.
+- `server.test.ts`: requests from other websites and unknown host names are refused.
 - `agent.test.ts`: the build loop against a scripted stream (unknown tool, rejected submit, repair, accepted submit), checking every emitted event against the AG-UI schemas.
 
 ## Comparing Telos with A2UI JSON

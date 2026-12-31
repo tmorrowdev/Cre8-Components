@@ -30,6 +30,11 @@ const MANNER = /^([#*?])(code|prose|steps|slides|talk|tabs)(?=[ \t]+[A-Za-z_"'[]
 const CONNECT = /^(&+)(web|flow)?(?=\s)/;
 const OPS = ['---', '..', '<~', '->', '+=', '-=', '==', '!=', '<=', '>=', '<', '>', '=', '+', '-', '/', '%', '(', ')', '[', ']', '{', '}', ',', ':', ';', '.', '|'];
 
+/** The one name that would reach past the app's own data. @param {number} line @param {number} col @returns {never} */
+const reserved = (line, col) => {
+  throw new TelosError('"__proto__" cannot be used as a name', line, col);
+};
+
 /** @param {string} src @param {number} [line] @param {number} [col] @returns {Token[]} */
 export function lex(src, line = 1, col = 1) {
   /** @type {Token[]} */
@@ -78,6 +83,7 @@ export function lex(src, line = 1, col = 1) {
     }
     m = /^[A-Za-z_]\w*/.exec(rest);
     if (m) {
+      if (m[0] === '__proto__') reserved(line, col);
       out.push({ k: KEYWORDS.has(m[0]) ? 'key' : 'name', v: m[0], space, ...at });
       move(m[0].length);
       continue;
@@ -205,7 +211,7 @@ class Parser {
       } else if (this.is('mark', '!') && this.is('op', '{', this.peek())) {
         this.p++;
         out.push(this.node('start', at, { body: this.block() }));
-      } else if (this.is('mark', '!') && this.is('name', undefined, this.peek()) && ['nl', 'end'].includes(this.peek(2).k)) {
+      } else if (!section && this.is('mark', '!') && at.raw === '!' && this.is('name', undefined, this.peek()) && ['nl', 'end'].includes(this.peek(2).k)) {
         this.p += 2;
         out.push(this.node('start', at, { body: [this.node('run', at, { name: this.t[this.p - 1].v })] }));
       } else if (this.is('name', 'every') && !this.is('op', undefined, this.peek())) {
@@ -466,7 +472,7 @@ class Parser {
     }
     if (this.is('key', 'yes') || this.is('key', 'no')) {
       this.p++;
-      if (this.eat('op', '/')) this.p++;
+      if (this.eat('op', '/') && !this.eat('key', 'no') && !this.eat('key', 'yes')) this.fail(`expected yes/no, found ${this.show()}`);
       return this.node('bool', at, {});
     }
     const w = this.word('as a type');
@@ -486,7 +492,8 @@ class Parser {
   /** @param {string} why @returns {string} */
   word(why) {
     if (this.is('name') || this.is('key') || this.is('str')) {
-      const { k, v } = this.t[this.p++];
+      const { k, v, line, col } = this.t[this.p++];
+      if (k === 'str' && v[0] === '__proto__') reserved(line, col);
       return k === 'str' ? String(v[0]) : v;
     }
     return this.fail(`expected a word ${why}, found ${this.show()}`);

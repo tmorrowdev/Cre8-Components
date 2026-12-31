@@ -22,7 +22,8 @@ import { EventEncoder } from '@ag-ui/encoder';
 import express, { type NextFunction, type Request, type Response } from 'express';
 import fs from 'node:fs';
 import path from 'node:path';
-import { ACCESS_TOKEN, BUILD_MODEL, CRE8_WC_DIR, DECISION_MODEL, GATEWAY_KEY, GATEWAY_URL, HOST, PACKAGE_DIR, PICTURES_DIR, PORT } from './config.js';
+import { ACCESS_TOKEN, BUILD_MODEL, CRE8_WC_DIR, DECISION_MODEL, GATEWAY_KEY, GATEWAY_URL, HOST, HOST_NAMES, PACKAGE_DIR, PICTURES_DIR, PORT } from './config.js';
+import { refusal } from './callers.js';
 import { libraryVersion } from './catalog.js';
 import { addData, describeData } from './data.js';
 import { decideDirection } from './direction.js';
@@ -35,6 +36,11 @@ const flushTelemetry = startTelemetry();
 
 const app = express();
 app.disable('x-powered-by');
+app.use((req, res, next) => {
+  const error = refusal({ method: req.method, host: req.get('host'), origin: req.get('origin') }, HOST, HOST_NAMES);
+  if (error) return void res.status(403).json({ error });
+  next();
+});
 app.use(express.json({ limit: '1mb' }));
 
 let client: Anthropic | undefined;
